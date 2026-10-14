@@ -205,6 +205,18 @@ class Alerts(MgrModule):
                          diff: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         # message
         self.log.debug('_send_alert_smtp')
+        recipients = [addr.strip() for addr in self.smtp_destination.split(',')
+                      if addr.strip()]
+        if not recipients:
+            self.log.warning('No valid smtp_destination addresses configured')
+            return {
+                'ALERTS_SMTP_ERROR': {
+                    'severity': 'warning',
+                    'summary': 'unable to send alert email: no recipients configured',
+                    'count': 1,
+                    'detail': ['smtp_destination is empty or invalid']
+                }
+            }
         message = ('From: {from_name} <{sender}>\n'
                    'Subject: {status}\n'
                    'To: {target}\n'
@@ -215,7 +227,7 @@ class Alerts(MgrModule):
                        sender=self.smtp_sender,
                        from_name=self.smtp_from_name,
                        status=status['status'],
-                       target=self.smtp_destination,
+                       target=', '.join(recipients),
                        message_id=make_msgid(),
                        date=formatdate()))
 
@@ -248,7 +260,7 @@ class Alerts(MgrModule):
                 server = smtplib.SMTP(self.smtp_host, self.smtp_port)
             if self.smtp_password:
                 server.login(self.smtp_user, self.smtp_password)
-            server.sendmail(self.smtp_sender, self.smtp_destination.split(','), message)
+            server.sendmail(self.smtp_sender, recipients, message)
             server.quit()
         except Exception as e:
             return {
@@ -259,5 +271,5 @@ class Alerts(MgrModule):
                     'detail': [str(e)]
                 }
             }
-        self.log.debug('Sent email to %s' % self.smtp_destination)
+        self.log.debug('Sent email to %s' % ', '.join(recipients))
         return None
