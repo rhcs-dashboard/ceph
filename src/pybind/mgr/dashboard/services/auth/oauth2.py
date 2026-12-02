@@ -41,10 +41,17 @@ class OAuth2(SSOAuth):
     sso = True
 
     class OAuth2Config(BaseAuth.Config):
-        roles_path: str
+        roles_path: Optional[str]
+        issuer_url: Optional[str]
+        client_id: Optional[str]
+        ssl_verify: Optional[bool]
 
-    def __init__(self, roles_path=None):
+    def __init__(self, roles_path=None, issuer_url=None, client_id=None, ssl_verify=None):
         self.roles_path = roles_path
+        # Explicit overrides; None means "take from oauth2-proxy orch spec".
+        self.issuer_url = issuer_url
+        self.client_id = client_id
+        self.ssl_verify = ssl_verify
 
     def get_roles_path(self):
         return self.roles_path
@@ -55,32 +62,37 @@ class OAuth2(SSOAuth):
 
     def to_dict(self) -> 'OAuth2.OAuth2Config':
         return {
-            'roles_path': self.roles_path
+            'roles_path': self.roles_path,
+            'issuer_url': self.issuer_url,
+            'client_id': self.client_id,
+            'ssl_verify': self.ssl_verify,
         }
 
     @classmethod
-    def from_dict(cls, s_dict: 'OAuth2.OAuth2Config') -> 'OAuth2':
-        try:
-            return OAuth2(s_dict['roles_path'])
-        except KeyError:
-            return OAuth2(None)
+    def from_dict(cls, s_dict: Optional[Dict[str, Any]]) -> 'OAuth2':
+        if not isinstance(s_dict, dict):
+            s_dict = {}
+        return OAuth2(
+            roles_path=s_dict.get('roles_path'),
+            issuer_url=s_dict.get('issuer_url'),
+            client_id=s_dict.get('client_id'),
+            ssl_verify=s_dict.get('ssl_verify'),
+        )
 
     @classmethod
     def get_auth_name(cls):
         return cls.__name__.lower()
 
     @classmethod
-    def resolve_idp_settings(cls) -> Dict[str, Any]:
-        """Resolve issuer_url, client_id, ssl_verify from the oauth2-proxy orch spec."""
-        now = time.time()
-        with _idp_cache_lock:
-            if _idp_cache['issuer_url'] and now - _idp_cache['fetched_at'] < _IDP_CACHE_TTL:
-                return {
-                    'issuer_url': _idp_cache['issuer_url'],
-                    'client_id': _idp_cache['client_id'],
-                    'ssl_verify': _idp_cache['ssl_verify'],
-                }
+    def _oauth2_config(cls) -> 'OAuth2':
+        try:
+            return mgr.SSO_DB.oauth2
+        except AttributeError:
+            cfg = mgr.SSO_DB.config
+            return cfg if isinstance(cfg, OAuth2) else OAuth2()
 
+    @classmethod
+    def _read_orch_spec(cls) -> Dict[str, Any]:
         from ..orchestrator import OrchClient
 
         try:
@@ -110,15 +122,80 @@ class OAuth2(SSOAuth):
             raise cherrypy.HTTPError(
                 500, 'OAuth2 SSO misconfigured: oauth2-proxy missing issuer or client_id'
             )
-
-        settings = {
+        return {
             'issuer_url': issuer_url.rstrip('/'),
             'client_id': client_id,
             'ssl_verify': not ssl_insecure,
         }
-        with _idp_cache_lock:
-            _idp_cache.update(fetched_at=now, **settings)
-        return settings
+
+    @classmethod
+    def resolve_idp_settings(cls) -> Dict[str, Any]:
+        """
+        Resolve issuer_url, client_id, ssl_verify.
+
+        Explicit OAuth2 overrides win; otherwise values come from the
+        oauth2-proxy orchestrator spec (cached 60s).
+        """
+        cfg = cls._oauth2_config()
+        now = time.time()
+
+        need_orch = (
+            cfg.issuer_url is None
+            or cfg.client_id is None
+            or cfg.ssl_verify is None
+        )
+        orch: Dict[str, Any] = {}
+        if need_orch:
+            with _idp_cache_lock:
+                cache_hit = (
+                    _idp_cache['issuer_url']
+                    and now - _idp_cache['fetched_at'] < _IDP_CACHE_TTL
+                )
+                if cache_hit:
+                    orch = {
+                        'issuer_url': _idp_cache['issuer_url'],
+                        'client_id': _idp_cache['client_id'],
+                        'ssl_verify': _idp_cache['ssl_verify'],
+                    }
+            if not orch:
+                orch = cls._read_orch_spec()
+                with _idp_cache_lock:
+                    _idp_cache.update(fetched_at=now, **orch)
+
+        issuer_url = cfg.issuer_url.rstrip('/') if cfg.issuer_url else orch['issuer_url']
+        client_id = cfg.client_id if cfg.client_id is not None else orch['client_id']
+        ssl_verify = cfg.ssl_verify if cfg.ssl_verify is not None else orch['ssl_verify']
+        return {
+            'issuer_url': issuer_url,
+            'client_id': client_id,
+            'ssl_verify': ssl_verify,
+        }
+
+    @classmethod
+    def effective_settings_with_sources(cls) -> Dict[str, Any]:
+        """Return effective IdP settings and where each value comes from."""
+        cfg = cls._oauth2_config()
+        orch: Optional[Dict[str, Any]] = None
+        try:
+            orch = cls._read_orch_spec()
+        except Exception:  # pylint: disable=broad-except
+            orch = None
+
+        def entry(override, orch_key):
+            if override is not None:
+                value = override.rstrip('/') if orch_key == 'issuer_url' and isinstance(
+                    override, str) else override
+                return {'value': value, 'source': 'override'}
+            if orch and orch.get(orch_key) is not None:
+                return {'value': orch[orch_key], 'source': 'oauth2-proxy'}
+            return {'value': None, 'source': 'unset'}
+
+        return {
+            'roles_path': cfg.roles_path,
+            'issuer_url': entry(cfg.issuer_url, 'issuer_url'),
+            'client_id': entry(cfg.client_id, 'client_id'),
+            'ssl_verify': entry(cfg.ssl_verify, 'ssl_verify'),
+        }
 
     @classmethod
     def clear_idp_cache(cls) -> None:

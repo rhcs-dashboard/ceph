@@ -44,18 +44,42 @@ class SsoDB(object):
     VERSION = 1
     SSODB_CONFIG_KEY = "ssodb_v"
 
-    def __init__(self, version, protocol: AuthType, config: BaseAuth):
+    def __init__(self, version, protocol: AuthType, saml2: Saml2, oauth2: OAuth2):
         self.version = version
         self.protocol = protocol
-        self.config = config
+        self.saml2 = saml2
+        self.oauth2 = oauth2
         self.lock = threading.RLock()
+
+    @property
+    def config(self) -> BaseAuth:
+        """Active protocol's config (kept for existing callers)."""
+        if self.protocol == AuthType.OAUTH2:
+            return self.oauth2
+        if self.protocol == AuthType.SAML2:
+            return self.saml2
+        return self.saml2
+
+    @config.setter
+    def config(self, value: BaseAuth) -> None:
+        # Tests and legacy callers may assign the active config object.
+        if isinstance(value, OAuth2):
+            self.oauth2 = value
+            return
+        if isinstance(value, Saml2):
+            self.saml2 = value
+            return
+        if self.protocol == AuthType.OAUTH2:
+            self.oauth2 = value  # type: ignore
+        else:
+            self.saml2 = value  # type: ignore
 
     def save(self):
         with self.lock:
             db = {
                 'protocol': self.protocol,
-                'saml2': self.config.to_dict(),
-                'oauth2': self.config.to_dict(),
+                'saml2': self.saml2.to_dict(),
+                'oauth2': self.oauth2.to_dict(),
                 'version': self.version
             }
             mgr.set_store(self.ssodb_config_key(), json.dumps(db))
@@ -71,6 +95,20 @@ class SsoDB(object):
         if self.VERSION != 1:
             raise NotImplementedError()
 
+    @staticmethod
+    def _load_section(protocol_cls, data) -> BaseAuth:
+        """Load one protocol section; tolerate wrong-typed legacy data."""
+        if not isinstance(data, dict):
+            data = {}
+        try:
+            return protocol_cls.from_dict(data)
+        except Exception:  # pylint: disable=broad-except
+            logger.warning(
+                'Ignoring invalid %s SSO config section; using defaults',
+                protocol_cls.__name__
+            )
+            return protocol_cls.from_dict({})
+
     @classmethod
     def load(cls):
         logger.info("Loading SSO DB version=%s", cls.VERSION)
@@ -78,8 +116,7 @@ class SsoDB(object):
         json_db = mgr.get_store(cls.ssodb_config_key(), None)
         if json_db is None:
             logger.debug("No DB v%s found, creating new...", cls.VERSION)
-            db = cls(cls.VERSION, AuthType.LOCAL, Saml2({}))
-            # check if we can update from a previous version database
+            db = cls(cls.VERSION, AuthType.LOCAL, Saml2({}), OAuth2())
             db.check_and_update_db()
             return db
 
@@ -89,12 +126,24 @@ class SsoDB(object):
         if protocol == '':
             protocol = AuthType.LOCAL
         protocol = AuthType(protocol)
-        config: BaseAuth = BaseAuth.from_protocol(protocol).from_dict(dict_db.get(protocol))
-        return cls(dict_db['version'], protocol, config)
+        saml2 = cls._load_section(Saml2, dict_db.get('saml2'))
+        oauth2 = cls._load_section(OAuth2, dict_db.get('oauth2'))
+        return cls(dict_db['version'], protocol, saml2, oauth2)  # type: ignore
 
 
 def load_sso_db():
     mgr.SSO_DB = SsoDB.load()  # type: ignore
+
+
+def _parse_ssl_verify(value: Optional[str]) -> Optional[bool]:
+    if value is None or value == '':
+        return None
+    lowered = str(value).strip().lower()
+    if lowered in ('true', '1', 'yes', 'on'):
+        return True
+    if lowered in ('false', '0', 'no', 'off'):
+        return False
+    raise ValueError(f'invalid ssl_verify value: {value!r}')
 
 
 @DBCLICommand.Write("dashboard sso enable oauth2")
@@ -124,12 +173,42 @@ def enable_sso(_, roles_path: Optional[str] = None):
     if roles_path:
         try:
             jmespath.compile(roles_path)
-            mgr.SSO_DB.config.roles_path = roles_path
+            mgr.SSO_DB.oauth2.roles_path = roles_path
         except (JMESPathError, SyntaxError):
             return HandleCommandResult(stdout='Syntax invalid for "roles_path"')
     mgr.SSO_DB.save()
     mgr.set_module_option('sso_oauth2', True)
     return HandleCommandResult(stdout='SSO is "enabled" with "OAuth2" protocol.')
+
+
+@DBCLICommand.Write("dashboard sso setup oauth2")
+def setup_oauth2(_, issuer_url: Optional[str] = None, client_id: Optional[str] = None,
+                 ssl_verify: Optional[str] = None):
+    """Set explicit OAuth2 IdP overrides (or clear by omitting / empty)."""
+    try:
+        ssl_verify_bool = _parse_ssl_verify(ssl_verify)
+    except ValueError as exc:
+        return HandleCommandResult(retval=-errno.EINVAL, stderr=str(exc))
+
+    oauth2 = mgr.SSO_DB.oauth2
+    if issuer_url is not None:
+        oauth2.issuer_url = issuer_url.strip().rstrip('/') or None
+    if client_id is not None:
+        oauth2.client_id = client_id.strip() or None
+    if ssl_verify is not None:
+        oauth2.ssl_verify = ssl_verify_bool
+    mgr.SSO_DB.save()
+    OAuth2.clear_idp_cache()
+    return HandleCommandResult(
+        stdout=json.dumps(OAuth2.effective_settings_with_sources(), indent=2)
+    )
+
+
+@DBCLICommand.Read("dashboard sso show oauth2")
+def show_oauth2(_):
+    return HandleCommandResult(
+        stdout=json.dumps(OAuth2.effective_settings_with_sources(), indent=2)
+    )
 
 
 SSO_COMMANDS = [
@@ -208,7 +287,7 @@ def handle_sso_command(cmd):
             'use `ceph dashboard sso setup saml2`'
 
     if cmd['prefix'] == 'dashboard sso show saml2':
-        return 0, json.dumps(mgr.SSO_DB.config.to_dict()), ''
+        return 0, json.dumps(mgr.SSO_DB.saml2.to_dict()), ''
 
     if cmd['prefix'] == 'dashboard sso setup saml2':
         ret = _handle_saml_setup(cmd)
@@ -220,7 +299,7 @@ def handle_sso_command(cmd):
 def _is_sso_configured():
     configured = True
     try:
-        Saml2Settings(mgr.SSO_DB.config.onelogin_settings)
+        Saml2Settings(mgr.SSO_DB.saml2.onelogin_settings)
     except (AttributeError, Saml2Error):
         configured = False
     return configured
@@ -232,7 +311,7 @@ def _handle_saml_setup(cmd):
         ret = -errno.EINVAL, '', err
     else:
         _set_saml_settings(cmd, sp_x_509_cert, sp_private_key, has_sp_cert)
-        ret = 0, json.dumps(mgr.SSO_DB.config.onelogin_settings), ''
+        ret = 0, json.dumps(mgr.SSO_DB.saml2.onelogin_settings), ''
     return ret
 
 
@@ -314,7 +393,7 @@ def _set_saml_settings(cmd, sp_x_509_cert, sp_private_key, has_sp_cert):
         }
     }
     settings = Saml2Parser.merge_settings(settings, idp_settings)
-    mgr.SSO_DB.config.onelogin_settings = settings
+    mgr.SSO_DB.saml2.onelogin_settings = settings
     mgr.SSO_DB.protocol = AuthType.SAML2
     mgr.SSO_DB.save()
 

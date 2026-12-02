@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """OAuth2 / OIDC SSO unit tests (not gated on python3-saml)."""
 
+import json
 import time
 import unittest
 from unittest.mock import MagicMock, patch
@@ -474,3 +475,102 @@ class OAuth2CurrentUserTest(unittest.TestCase, KVStoreMockMixin):
         self.assertEqual({r.name for r in user.roles}, {'read-only'})
         local = mgr.ACCESS_CTRL_DB.get_user('collision-sub')
         self.assertEqual({r.name for r in local.roles}, {'administrator'})
+
+
+class SsoDBSeparationTest(unittest.TestCase, KVStoreMockMixin):
+    """Phase 2: SAML2 and OAuth2 settings stay separate across protocol switches."""
+
+    def setUp(self):
+        self.mock_kv_store()
+        from dashboard.services.sso import load_sso_db
+        load_sso_db()
+
+    def test_save_load_keeps_both_sections(self):
+        from dashboard.services.sso import SsoDB, load_sso_db
+        from dashboard.services.auth import Saml2
+
+        mgr.SSO_DB.saml2 = Saml2({'sp': {'entityId': 'https://dash/saml'}})
+        mgr.SSO_DB.oauth2 = OAuth2(
+            roles_path='roles', issuer_url='https://idp.example', client_id='ceph')
+        mgr.SSO_DB.protocol = AuthType.OAUTH2
+        mgr.SSO_DB.save()
+
+        load_sso_db()
+        self.assertEqual(mgr.SSO_DB.protocol, AuthType.OAUTH2)
+        self.assertEqual(mgr.SSO_DB.oauth2.issuer_url, 'https://idp.example')
+        self.assertEqual(mgr.SSO_DB.oauth2.client_id, 'ceph')
+        self.assertEqual(
+            mgr.SSO_DB.saml2.onelogin_settings['sp']['entityId'],
+            'https://dash/saml'
+        )
+
+    def test_switch_protocols_preserves_both(self):
+        from dashboard.services.auth import Saml2
+        from dashboard.services.sso import load_sso_db
+
+        mgr.SSO_DB.saml2 = Saml2({'kept': True})
+        mgr.SSO_DB.oauth2 = OAuth2(roles_path='realm_access.roles')
+        mgr.SSO_DB.protocol = AuthType.SAML2
+        mgr.SSO_DB.save()
+
+        mgr.SSO_DB.protocol = AuthType.OAUTH2
+        mgr.SSO_DB.save()
+        load_sso_db()
+        self.assertEqual(mgr.SSO_DB.oauth2.roles_path, 'realm_access.roles')
+        self.assertEqual(mgr.SSO_DB.saml2.onelogin_settings, {'kept': True})
+
+        mgr.SSO_DB.protocol = AuthType.SAML2
+        mgr.SSO_DB.save()
+        load_sso_db()
+        self.assertEqual(mgr.SSO_DB.protocol, AuthType.SAML2)
+        self.assertEqual(mgr.SSO_DB.oauth2.roles_path, 'realm_access.roles')
+
+    def test_legacy_shared_blob_tolerated(self):
+        """Old save wrote the same config object into both keys."""
+        from dashboard.services.sso import SsoDB, load_sso_db
+
+        legacy = {
+            'protocol': 'oauth2',
+            'saml2': {'roles_path': 'roles'},  # wrong type for saml2
+            'oauth2': {'roles_path': 'roles'},
+            'version': 1,
+        }
+        self.set_key(SsoDB.ssodb_config_key(), json.dumps(legacy))
+        load_sso_db()
+        self.assertEqual(mgr.SSO_DB.protocol, AuthType.OAUTH2)
+        self.assertEqual(mgr.SSO_DB.oauth2.roles_path, 'roles')
+        # wrong-typed saml2 section falls back to defaults
+        self.assertEqual(mgr.SSO_DB.saml2.onelogin_settings, {})
+
+    def test_overrides_take_precedence(self):
+        mgr.SSO_DB.oauth2 = OAuth2(
+            issuer_url='https://override.example',
+            client_id='override-client',
+            ssl_verify=False,
+        )
+        with patch.object(
+                OAuth2, '_read_orch_spec',
+                return_value={
+                    'issuer_url': 'https://orch.example',
+                    'client_id': 'orch-client',
+                    'ssl_verify': True,
+                }):
+            settings = OAuth2.resolve_idp_settings()
+        self.assertEqual(settings['issuer_url'], 'https://override.example')
+        self.assertEqual(settings['client_id'], 'override-client')
+        self.assertFalse(settings['ssl_verify'])
+
+    def test_show_reports_sources(self):
+        mgr.SSO_DB.oauth2 = OAuth2(issuer_url='https://override.example')
+        with patch.object(
+                OAuth2, '_read_orch_spec',
+                return_value={
+                    'issuer_url': 'https://orch.example',
+                    'client_id': 'orch-client',
+                    'ssl_verify': True,
+                }):
+            shown = OAuth2.effective_settings_with_sources()
+        self.assertEqual(shown['issuer_url']['source'], 'override')
+        self.assertEqual(shown['client_id']['source'], 'oauth2-proxy')
+        self.assertEqual(shown['ssl_verify']['source'], 'oauth2-proxy')
+        self.assertEqual(shown['client_id']['value'], 'orch-client')

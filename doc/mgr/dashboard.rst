@@ -892,6 +892,25 @@ To enable SSO:
 
    ceph dashboard sso enable oauth2
 
+By default the dashboard reads the IdP ``issuer_url``, ``client_id`` and TLS
+verification setting from the deployed ``oauth2-proxy`` service spec. To
+override any of them explicitly:
+
+.. prompt:: bash $
+
+   ceph dashboard sso setup oauth2 --issuer_url https://idp.example/realms/ceph \
+     --client_id ceph-dashboard --ssl_verify true
+
+To inspect the effective settings and whether each value comes from the
+``oauth2-proxy`` spec or an override:
+
+.. prompt:: bash $
+
+   ceph dashboard sso show oauth2
+
+SAML2 and OAuth2 configuration are stored separately, so enabling one
+protocol no longer overwrites the other's saved settings.
+
 Automatic SSO Disable on Service Failure
 """""""""""""""""""""""""""""""""""""""""
 

@@ -9,6 +9,12 @@
   the mgr dashboard port in the meantime. Leftover SSO user rows can be
   removed with ``ceph dashboard ac-user-delete``.
 
+* mgr/dashboard: SAML2 and OAuth2 SSO settings are stored separately, so
+  switching protocols no longer overwrites the other. Admins can set
+  explicit OAuth2 IdP overrides with ``ceph dashboard sso setup oauth2``
+  and inspect effective values (and their source) with
+  ``ceph dashboard sso show oauth2``.
+
 * RBD: The ``schedule_time`` field in the output of
   ``rbd mirror snapshot schedule status`` and
   ``rbd trash purge schedule status`` has been renamed to
