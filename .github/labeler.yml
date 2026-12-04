@@ -218,6 +218,12 @@ cephfs:
   - src/test/libcephfs/**
   - src/tools/cephfs/**
   - src/tools/cephfs_mirror/**
+  - src/pybind/mgr/dashboard/controllers/cephfs.py
+  - src/pybind/mgr/dashboard/services/cephfs.py
+  - src/pybind/mgr/dashboard/tests/test_cephfs.py
+  - src/pybind/mgr/dashboard/frontend/src/app/ceph/cephfs/**
+  - src/pybind/mgr/dashboard/frontend/src/app/shared/api/cephfs*
+  - src/pybind/mgr/dashboard/frontend/cypress/e2e/filesystems/**
 
 CI:
   - .github/**
@@ -283,6 +289,12 @@ rbd:
   - systemd/ceph-rbd-mirror*
   - systemd/rbdmap.service.in
   - udev/50-rbd.rules
+  - src/pybind/mgr/dashboard/controllers/rbd*
+  - src/pybind/mgr/dashboard/services/rbd.py
+  - src/pybind/mgr/dashboard/tests/test_rbd*
+  - src/pybind/mgr/dashboard/frontend/src/app/ceph/block/rbd*
+  - src/pybind/mgr/dashboard/frontend/src/app/ceph/block/mirroring/**
+  - src/pybind/mgr/dashboard/frontend/src/app/shared/api/rbd*
 
 nvmeof:
   - qa/suites/nvmeof/**
@@ -296,6 +308,11 @@ nvmeof:
   - src/pybind/mgr/cephadm/services/nvmeof.py
   - src/pybind/mgr/cephadm/templates/services/nvmeof/**
   - src/pybind/mgr/nvmeof/**
+  - src/pybind/mgr/dashboard/controllers/nvmeof.py
+  - src/pybind/mgr/dashboard/services/nvmeof*
+  - src/pybind/mgr/dashboard/tests/test_nvmeof*
+  - src/pybind/mgr/dashboard/frontend/src/app/ceph/block/nvme*
+  - src/pybind/mgr/dashboard/frontend/src/app/shared/api/nvmeof*
   - src/tools/ceph-dencoder/nvmeof*
 
 rgw:
@@ -304,6 +321,12 @@ rgw:
   - qa/tasks/rgw*
   - qa/tasks/s3*
   - src/pybind/mgr/rgw/**
+  - src/pybind/mgr/dashboard/controllers/rgw*
+  - src/pybind/mgr/dashboard/services/rgw*
+  - src/pybind/mgr/dashboard/tests/test_rgw*
+  - src/pybind/mgr/dashboard/frontend/src/app/ceph/rgw/**
+  - src/pybind/mgr/dashboard/frontend/src/app/shared/api/rgw*
+  - src/pybind/mgr/dashboard/frontend/cypress/e2e/rgw/**
   - src/cls/cmpomap/**
   - src/cls/fifo/**
   - src/cls/otp/**
@@ -338,6 +361,8 @@ nfs:
   - src/pybind/mgr/cephadm/templates/services/nfs/ganesha.conf.j2
   - src/pybind/mgr/dashboard/controllers/nfs.py
   - src/pybind/mgr/dashboard/tests/test_nfs.py
+  - src/pybind/mgr/dashboard/frontend/src/app/ceph/nfs/**
+  - src/pybind/mgr/dashboard/frontend/src/app/shared/api/nfs.service*
   - qa/tasks/cephfs/test_nfs.py
   - doc/mgr/nfs.rst
   - doc/cephfs/nfs.rst
@@ -351,6 +376,8 @@ smb:
   - src/pybind/mgr/cephadm/tests/services/test_smb.py
   - src/pybind/mgr/dashboard/controllers/smb.py
   - src/pybind/mgr/dashboard/tests/test_smb.py
+  - src/pybind/mgr/dashboard/frontend/src/app/ceph/smb/**
+  - src/pybind/mgr/dashboard/frontend/src/app/shared/api/smb.service*
   - qa/tasks/smb.py
   - qa/workunits/smb/**
   - qa/suites/orch/cephadm/smb/**
@@ -364,6 +391,12 @@ monitoring:
   - src/pybind/mgr/cephadm/templates/services/grafana/**
   - src/pybind/mgr/cephadm/templates/services/prometheus/**
   - src/pybind/mgr/dashboard/ci/check_grafana_dashboards.py
+  - src/pybind/mgr/dashboard/controllers/prometheus.py
+  - src/pybind/mgr/dashboard/controllers/grafana.py
+  - src/pybind/mgr/dashboard/tests/test_prometheus.py
+  - src/pybind/mgr/dashboard/tests/test_grafana.py
+  - src/pybind/mgr/dashboard/frontend/src/app/ceph/cluster/prometheus/**
+  - src/pybind/mgr/dashboard/frontend/src/app/shared/api/prometheus.service*
   - src/pybind/mgr/prometheus/**
   - monitoring/**  
  

@@ -7,14 +7,108 @@ COPYING*                                        @ceph/doc-writers
 README*                                         @ceph/doc-writers
 *.rst                                           @ceph/doc-writers
 
-# Dashboard team to review dashboard related code
-/src/pybind/mgr/dashboard                       @ceph/dashboard
-/qa/suites/rados/dashboard                      @ceph/dashboard
-/qa/tasks/mgr/test_dashboard.py                 @ceph/dashboard
-/qa/tasks/mgr/test_module_selftest.py           @ceph/dashboard
-/qa/tasks/mgr/dashboard                         @ceph/dashboard
-/monitoring                                     @ceph/dashboard
-/doc/mgr/dashboard.rst                          @ceph/dashboard @ceph/doc-writers
+# Dashboard team to review dashboard related code (catch-all / Core Dashboard)
+/src/pybind/mgr/dashboard                                                       @ceph/dashboard @nizamial09 @afreen23 @nmunet
+/qa/suites/rados/dashboard                                                      @ceph/dashboard
+/qa/tasks/mgr/test_dashboard.py                                                 @ceph/dashboard
+/qa/tasks/mgr/test_module_selftest.py                                           @ceph/dashboard
+/qa/tasks/mgr/dashboard                                                         @ceph/dashboard
+/monitoring                                                                     @ceph/dashboard @aaSharma14 @AnuragRaut08 @sagargopale2233
+/doc/mgr/dashboard.rst                                                          @ceph/dashboard @ceph/doc-writers
+
+# Dashboard component owners (last matching rule wins)
+# Pool
+/src/pybind/mgr/dashboard/controllers/pool.py                                   @abhidesai6 @devikab25
+/src/pybind/mgr/dashboard/tests/test_pool.py                                    @abhidesai6 @devikab25
+/src/pybind/mgr/dashboard/frontend/src/app/ceph/pool/                           @abhidesai6 @devikab25
+/src/pybind/mgr/dashboard/frontend/src/app/shared/api/pool.service*             @abhidesai6 @devikab25
+/src/pybind/mgr/dashboard/frontend/cypress/e2e/pools/                           @abhidesai6 @devikab25
+
+# OSD
+/src/pybind/mgr/dashboard/controllers/osd.py                                    @sagargopale2233 @devikab25
+/src/pybind/mgr/dashboard/services/osd.py                                       @sagargopale2233 @devikab25
+/src/pybind/mgr/dashboard/tests/test_osd.py                                     @sagargopale2233 @devikab25
+/src/pybind/mgr/dashboard/frontend/src/app/ceph/cluster/osd/                    @sagargopale2233 @devikab25
+/src/pybind/mgr/dashboard/frontend/src/app/shared/api/osd.service*              @sagargopale2233 @devikab25
+/src/pybind/mgr/dashboard/frontend/cypress/e2e/cluster/osds*                    @sagargopale2233 @devikab25
+
+# RGW
+/src/pybind/mgr/dashboard/controllers/rgw*                                      @aaSharma14 @nmunet @abhidesai6
+/src/pybind/mgr/dashboard/services/rgw*                                         @aaSharma14 @nmunet @abhidesai6
+/src/pybind/mgr/dashboard/tests/test_rgw*                                       @aaSharma14 @nmunet @abhidesai6
+/src/pybind/mgr/dashboard/frontend/src/app/ceph/rgw/                            @aaSharma14 @nmunet @abhidesai6
+/src/pybind/mgr/dashboard/frontend/src/app/shared/api/rgw*                      @aaSharma14 @nmunet @abhidesai6
+/src/pybind/mgr/dashboard/frontend/cypress/e2e/rgw/                             @aaSharma14 @nmunet @abhidesai6
+
+# CephFS
+/src/pybind/mgr/dashboard/controllers/cephfs.py                                 @dnyanee1997 @Pegonzal @aaSharma14
+/src/pybind/mgr/dashboard/services/cephfs.py                                    @dnyanee1997 @Pegonzal @aaSharma14
+/src/pybind/mgr/dashboard/tests/test_cephfs.py                                  @dnyanee1997 @Pegonzal @aaSharma14
+/src/pybind/mgr/dashboard/frontend/src/app/ceph/cephfs/                         @dnyanee1997 @Pegonzal @aaSharma14
+/src/pybind/mgr/dashboard/frontend/src/app/shared/api/cephfs*                   @dnyanee1997 @Pegonzal @aaSharma14
+/src/pybind/mgr/dashboard/frontend/cypress/e2e/filesystems/                     @dnyanee1997 @Pegonzal @aaSharma14
+
+# SMB
+/src/pybind/mgr/dashboard/controllers/smb.py                                    @dnyanee1997 @Pegonzal @pujaoshahu
+/src/pybind/mgr/dashboard/tests/test_smb.py                                     @dnyanee1997 @Pegonzal @pujaoshahu
+/src/pybind/mgr/dashboard/frontend/src/app/ceph/smb/                            @dnyanee1997 @Pegonzal @pujaoshahu
+/src/pybind/mgr/dashboard/frontend/src/app/shared/api/smb.service*              @dnyanee1997 @Pegonzal @pujaoshahu
+
+# NFS
+/src/pybind/mgr/dashboard/controllers/nfs.py                                    @dnyanee1997 @afreen23
+/src/pybind/mgr/dashboard/tests/test_nfs.py                                     @dnyanee1997 @afreen23
+/src/pybind/mgr/dashboard/frontend/src/app/ceph/nfs/                            @dnyanee1997 @afreen23
+/src/pybind/mgr/dashboard/frontend/src/app/shared/api/nfs.service*              @dnyanee1997 @afreen23
+
+# NVMe-oF
+/src/pybind/mgr/dashboard/controllers/nvmeof.py                                 @pujaoshahu @sagargopale2233 @afreen23
+/src/pybind/mgr/dashboard/services/nvmeof*                                      @pujaoshahu @sagargopale2233 @afreen23
+/src/pybind/mgr/dashboard/tests/test_nvmeof*                                    @pujaoshahu @sagargopale2233 @afreen23
+/src/pybind/mgr/dashboard/frontend/src/app/ceph/block/nvme*                     @pujaoshahu @sagargopale2233 @afreen23
+/src/pybind/mgr/dashboard/frontend/src/app/ceph/block/gateway-group-query-handler.service.ts @pujaoshahu @sagargopale2233 @afreen23
+/src/pybind/mgr/dashboard/frontend/src/app/shared/api/nvmeof*                   @pujaoshahu @sagargopale2233 @afreen23
+
+# RBD
+/src/pybind/mgr/dashboard/controllers/rbd*                                      @abhidesai6 @nizamial09 @afreen23
+/src/pybind/mgr/dashboard/services/rbd.py                                       @abhidesai6 @nizamial09 @afreen23
+/src/pybind/mgr/dashboard/tests/test_rbd*                                       @abhidesai6 @nizamial09 @afreen23
+/src/pybind/mgr/dashboard/frontend/src/app/ceph/block/rbd*                      @abhidesai6 @nizamial09 @afreen23
+/src/pybind/mgr/dashboard/frontend/src/app/ceph/block/mirroring/                @abhidesai6 @nizamial09 @afreen23
+/src/pybind/mgr/dashboard/frontend/src/app/shared/api/rbd*                      @abhidesai6 @nizamial09 @afreen23
+/src/pybind/mgr/dashboard/frontend/cypress/e2e/block/                           @abhidesai6 @nizamial09 @afreen23
+
+# Monitoring (Alerts / Grafana)
+/src/pybind/mgr/dashboard/controllers/prometheus.py                             @aaSharma14 @AnuragRaut08 @sagargopale2233
+/src/pybind/mgr/dashboard/controllers/grafana.py                                @aaSharma14 @AnuragRaut08 @sagargopale2233
+/src/pybind/mgr/dashboard/tests/test_prometheus.py                              @aaSharma14 @AnuragRaut08 @sagargopale2233
+/src/pybind/mgr/dashboard/tests/test_grafana.py                                 @aaSharma14 @AnuragRaut08 @sagargopale2233
+/src/pybind/mgr/dashboard/frontend/src/app/ceph/cluster/prometheus/             @aaSharma14 @AnuragRaut08 @sagargopale2233
+/src/pybind/mgr/dashboard/frontend/src/app/shared/api/prometheus.service*       @aaSharma14 @AnuragRaut08 @sagargopale2233
+
+# Logs
+/src/pybind/mgr/dashboard/controllers/logs.py                                   @devikab25 @nizamial09 @aaSharma14
+/src/pybind/mgr/dashboard/controllers/loki.py                                   @devikab25 @nizamial09 @aaSharma14
+/src/pybind/mgr/dashboard/tests/test_loki.py                                    @devikab25 @nizamial09 @aaSharma14
+/src/pybind/mgr/dashboard/frontend/src/app/ceph/cluster/logs/                   @devikab25 @nizamial09 @aaSharma14
+/src/pybind/mgr/dashboard/frontend/src/app/shared/api/logs.service*             @devikab25 @nizamial09 @aaSharma14
+/src/pybind/mgr/dashboard/frontend/src/app/shared/api/logging.service*          @devikab25 @nizamial09 @aaSharma14
+
+# Security
+/src/pybind/mgr/dashboard/controllers/auth.py                                   @afreen23 @nizamial09 @nmunet
+/src/pybind/mgr/dashboard/controllers/_auth.py                                  @afreen23 @nizamial09 @nmunet
+/src/pybind/mgr/dashboard/controllers/oauth2.py                                 @afreen23 @nizamial09 @nmunet
+/src/pybind/mgr/dashboard/controllers/saml2.py                                  @afreen23 @nizamial09 @nmunet
+/src/pybind/mgr/dashboard/controllers/user.py                                   @afreen23 @nizamial09 @nmunet
+/src/pybind/mgr/dashboard/controllers/role.py                                   @afreen23 @nizamial09 @nmunet
+/src/pybind/mgr/dashboard/controllers/ceph_users.py                             @afreen23 @nizamial09 @nmunet
+/src/pybind/mgr/dashboard/services/access_control.py                            @afreen23 @nizamial09 @nmunet
+/src/pybind/mgr/dashboard/services/auth/                                        @afreen23 @nizamial09 @nmunet
+/src/pybind/mgr/dashboard/services/sso.py                                       @afreen23 @nizamial09 @nmunet
+/src/pybind/mgr/dashboard/tests/test_access_control.py                          @afreen23 @nizamial09 @nmunet
+/src/pybind/mgr/dashboard/tests/test_auth.py                                    @afreen23 @nizamial09 @nmunet
+/src/pybind/mgr/dashboard/tests/test_sso.py                                     @afreen23 @nizamial09 @nmunet
+/src/pybind/mgr/dashboard/frontend/src/app/core/auth/                           @afreen23 @nizamial09 @nmunet
+/src/pybind/mgr/dashboard/frontend/src/app/shared/api/auth.service*             @afreen23 @nizamial09 @nmunet
 
 # For Orchestrator related PRs
 /src/cephadm                                    @ceph/orchestrators
