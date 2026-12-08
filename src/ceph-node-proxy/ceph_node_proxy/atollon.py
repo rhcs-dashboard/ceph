@@ -2,9 +2,16 @@ import re
 from typing import Any, Dict, Optional
 
 from ceph_node_proxy.baseredfishsystem import BaseRedfishSystem
+from ceph_node_proxy.fcm_stats import list_local_nvme_serials
 from ceph_node_proxy.util import get_logger
 
 INVALID_SERIALS = ("unknown", "not available", "n/a", "")
+
+
+def valid_serial(serial: Any) -> Optional[str]:
+    if isinstance(serial, str) and serial.strip().lower() not in INVALID_SERIALS:
+        return serial.strip()
+    return None
 
 
 class AtollonRedfishProvider(BaseRedfishSystem):
@@ -17,6 +24,30 @@ class AtollonRedfishProvider(BaseRedfishSystem):
     def _update_storage(self) -> None:
         super()._update_storage()
         self.enrich_storage_from_controllers()
+        self.keep_locally_attached_drives()
+
+    def keep_locally_attached_drives(self) -> None:
+        """Drop Redfish drives that are not attached to this canister.
+
+        The Atollon BMC also lists virtual media and can list the peer
+        canister's drives; the host kernel only sees its own NVMe drives.
+        """
+        local_serials = list_local_nvme_serials()
+        if not local_serials:
+            return
+        storage = self._sys.get("storage", {})
+        for member, drives in storage.items():
+            attached = {}
+            for drive_key, drive_data in drives.items():
+                if valid_serial(drive_data.get("serial_number")) in local_serials:
+                    attached[drive_key] = drive_data
+                else:
+                    self.log.debug(
+                        f"Ignoring drive {drive_key} "
+                        f"(serial {drive_data.get('serial_number')}): "
+                        "not attached to this host"
+                    )
+            storage[member] = attached
 
     def enrich_storage_from_controllers(self) -> None:
         for member in self.endpoints["systems"].get_members_names():
@@ -32,8 +63,8 @@ class AtollonRedfishProvider(BaseRedfishSystem):
                     member_id = controller.get("MemberId")
                     if member_id is not None:
                         by_member_id[str(member_id)] = controller
-                    serial = controller.get("SerialNumber")
-                    if isinstance(serial, str) and serial.lower() not in INVALID_SERIALS:
+                    serial = valid_serial(controller.get("SerialNumber"))
+                    if serial:
                         by_serial[serial] = controller
                 for drive_key, drive_data in drives.items():
                     if drive_data.get("entity") != entity:
@@ -51,8 +82,8 @@ class AtollonRedfishProvider(BaseRedfishSystem):
         by_serial: Dict[str, Dict[str, Any]],
         by_member_id: Dict[str, Dict[str, Any]],
     ) -> Optional[Dict[str, Any]]:
-        serial = drive_data.get("serial_number")
-        if isinstance(serial, str) and serial.lower() not in INVALID_SERIALS:
+        serial = valid_serial(drive_data.get("serial_number"))
+        if serial:
             controller = by_serial.get(serial)
             if controller is not None:
                 return controller
@@ -79,6 +110,9 @@ class AtollonRedfishProvider(BaseRedfishSystem):
         firmware_version = controller.get("FirmwareVersion")
         if firmware_version is not None:
             drive_data["firmware_version"] = firmware_version
+        serial = valid_serial(controller.get("SerialNumber"))
+        if serial and not valid_serial(drive_data.get("serial_number")):
+            drive_data["serial_number"] = serial
         member_id = controller.get("MemberId")
         if member_id is not None:
             drive_data["slot"] = member_id

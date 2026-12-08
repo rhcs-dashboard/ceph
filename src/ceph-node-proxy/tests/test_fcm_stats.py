@@ -7,6 +7,7 @@ from ceph_node_proxy.fcm_stats import (
     fcm_usage_display,
     is_fcm_device,
     is_nvme_namespace_block_device,
+    list_local_nvme_serials,
     list_nvme_namespace_names,
     query_nvme_log_page,
     read_fcm_stats,
@@ -245,6 +246,29 @@ class TestListNVMeNamespaceNames:
             ),
         ):
             assert list_nvme_namespace_names() == ["nvme0n1"]
+
+
+class TestListLocalNVMeSerials:
+    def test_returns_controller_serials_and_skips_empty(self):
+        serials = {
+            "/sys/class/nvme/nvme0/serial": "03NK797YS344D57S01V",
+            "/sys/class/nvme/nvme1/serial": "24424BAA07A2",
+            "/sys/class/nvme/nvme2/serial": "",
+        }
+        with (
+            patch(
+                "ceph_node_proxy.fcm_stats.glob.glob",
+                return_value=list(serials),
+            ),
+            patch(
+                "ceph_node_proxy.fcm_stats.read_sysfs",
+                side_effect=serials.get,
+            ),
+        ):
+            assert list_local_nvme_serials() == {
+                "03NK797YS344D57S01V",
+                "24424BAA07A2",
+            }
 
 
 class TestCollectFCMStats:

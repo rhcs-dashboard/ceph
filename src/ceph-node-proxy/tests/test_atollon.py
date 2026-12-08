@@ -109,3 +109,62 @@ class TestAtollonRedfishProviderStorageOverrides:
         drive = atollon_redfish._sys["storage"]["Self"]["nvme_device2_nsid1"]
         assert drive["firmware_version"] == "000A5305"
         assert drive["slot"] == "2"
+        assert drive["serial_number"] == "03NK797YS344D57S056"
+
+
+class TestAtollonRedfishProviderLocalDrives:
+    @staticmethod
+    def drives():
+        return {
+            "Self": {
+                "nvme_device0_nsid1": {"serial_number": "03NK797YS344D57S01V "},
+                "nvme_device4_nsid1": {"serial_number": "24424BAA07A2"},
+                "nvme_device6_nsid1": {"serial_number": "03NK797YS344D57S04Z"},
+                "cdrom0": {"model": "Virtual Cdrom Device", "serial_number": "unknown"},
+            },
+        }
+
+    def test_keeps_only_drives_attached_to_this_host(self, atollon_redfish):
+        atollon_redfish._sys["storage"] = self.drives()
+        with patch(
+            "ceph_node_proxy.atollon.list_local_nvme_serials",
+            return_value={"03NK797YS344D57S01V", "24424BAA07A2"},
+        ):
+            atollon_redfish.keep_locally_attached_drives()
+
+        assert set(atollon_redfish._sys["storage"]["Self"]) == {
+            "nvme_device0_nsid1",
+            "nvme_device4_nsid1",
+        }
+
+    def test_keeps_all_drives_when_local_serials_unavailable(self, atollon_redfish):
+        atollon_redfish._sys["storage"] = self.drives()
+        with patch(
+            "ceph_node_proxy.atollon.list_local_nvme_serials",
+            return_value=set(),
+        ):
+            atollon_redfish.keep_locally_attached_drives()
+
+        assert atollon_redfish._sys["storage"] == self.drives()
+
+    def test_update_storage_filters_after_enrichment(self, atollon_redfish):
+        calls = []
+        with (
+            patch(
+                "ceph_node_proxy.atollon.BaseRedfishSystem._update_storage",
+                side_effect=lambda: calls.append("base"),
+            ),
+            patch.object(
+                atollon_redfish,
+                "enrich_storage_from_controllers",
+                side_effect=lambda: calls.append("enrich"),
+            ),
+            patch.object(
+                atollon_redfish,
+                "keep_locally_attached_drives",
+                side_effect=lambda: calls.append("filter"),
+            ),
+        ):
+            atollon_redfish._update_storage()
+
+        assert calls == ["base", "enrich", "filter"]

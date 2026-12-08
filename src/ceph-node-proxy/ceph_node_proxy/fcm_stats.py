@@ -8,6 +8,7 @@ from typing import Optional, TypedDict
 from ceph_node_proxy.util import get_logger
 
 SYSFS_BLOCK = "/sys/block"
+SYSFS_NVME_CLASS = "/sys/class/nvme"
 
 NVME_ADMIN_OPC_GET_LOG_PAGE = 0x02
 NVME_NSID_ALL = 0xFFFFFFFF
@@ -115,6 +116,16 @@ def list_nvme_namespace_names() -> list[str]:
         for path in glob.glob(f"{SYSFS_BLOCK}/nvme*")
         if is_nvme_namespace_block_device(os.path.basename(path))
     )
+
+
+def list_local_nvme_serials() -> set[str]:
+    """Serial numbers of the NVMe controllers attached to this host."""
+    serials = set()
+    for path in glob.glob(f"{SYSFS_NVME_CLASS}/nvme*/serial"):
+        serial = read_sysfs(path)
+        if serial:
+            serials.add(serial)
+    return serials
 
 
 def is_fcm_device(device: str) -> bool:
