@@ -35,6 +35,7 @@ Usage:
     if config:
         # Do something with the config
 """
+import io
 import logging
 import cherrypy
 import re
@@ -47,6 +48,7 @@ from cheroot import errors
 from cheroot.server import HTTPConnection
 from cheroot.wsgi import Server as WSGIServer
 from cheroot.ssl.builtin import BuiltinSSLAdapter
+from cheroot.makefile import SOCK_WRITE_BLOCKSIZE, StreamWriter
 from cherrypy._cptree import Tree
 from typing import Any, Tuple, Optional, Dict
 
@@ -102,7 +104,37 @@ class CherryPyErrorFilter(logging.Filter):
         return not any(m in msg for m in blocked)
 
 
-class DeferredHandshakeSSLAdapter(BuiltinSSLAdapter):
+class _SSLStreamWriter(StreamWriter):
+    """
+    Flushes with sendall(), which waits on a blocked socket up to its timeout.
+    cheroot's BufferedWriter drops the rest of its buffer when an SSL socket
+    would block, truncating large responses (cherrypy/cheroot#821, fix pending
+    in cherrypy/cheroot#822). Drop this once cheroot ships that fix.
+    """
+    _write_buf: bytearray
+
+    def __init__(self, sock: Any, mode: str = 'w',
+                 bufsize: int = io.DEFAULT_BUFFER_SIZE) -> None:
+        super().__init__(sock, mode, bufsize)
+        self._sendall = sock.sendall
+
+    def _flush_unlocked(self) -> None:
+        self._checkClosed('flush of closed file')
+        while self._write_buf:
+            chunk = bytes(self._write_buf[:SOCK_WRITE_BLOCKSIZE])
+            self._sendall(chunk)
+            del self._write_buf[:len(chunk)]
+
+
+class _SSLBuiltinAdapter(BuiltinSSLAdapter):
+    def makefile(self, sock: Any, mode: str = 'r',
+                 bufsize: int = io.DEFAULT_BUFFER_SIZE) -> Any:
+        if 'r' in mode:
+            return super().makefile(sock, mode, bufsize)
+        return _SSLStreamWriter(sock, mode, bufsize)
+
+
+class DeferredHandshakeSSLAdapter(_SSLBuiltinAdapter):
     """
     A BuiltinSSLAdapter that leaves the TLS handshake to the worker thread
     serving the connection.
@@ -282,7 +314,7 @@ class CherryPyMgr:
         )
 
         if ssl_info:
-            adapter_class = BuiltinSSLAdapter
+            adapter_class = _SSLBuiltinAdapter
             if ssl_info.get('defer_handshake'):
                 adapter_class = DeferredHandshakeSSLAdapter
                 server.ConnectionClass = DeferredHandshakeConnection

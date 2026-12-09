@@ -10,6 +10,7 @@ from unittest import mock
 import cherrypy
 import cherrypy_mgr
 import logging
+from cheroot.makefile import SOCK_WRITE_BLOCKSIZE
 
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
@@ -155,7 +156,7 @@ class TestCherryPyMgr(unittest.TestCase):
         self.mock_engine.start.assert_not_called()
         mock_server_adapter.return_value.start.assert_called_once()
 
-    @mock.patch('cherrypy_mgr.BuiltinSSLAdapter')
+    @mock.patch('cherrypy_mgr._SSLBuiltinAdapter')
     @mock.patch('cherrypy_mgr.ServerAdapter')
     @mock.patch('cherrypy_mgr.WSGIServer')
     def test_mount_with_ssl(self, mock_wsgi_server, mock_server_adapter, mock_builtin_ssl_adapter):
@@ -178,7 +179,7 @@ class TestCherryPyMgr(unittest.TestCase):
         self.assertEqual(server_instance.ssl_adapter, mock_builtin_ssl_adapter.return_value)
 
     @mock.patch('cherrypy_mgr.DeferredHandshakeSSLAdapter')
-    @mock.patch('cherrypy_mgr.BuiltinSSLAdapter')
+    @mock.patch('cherrypy_mgr._SSLBuiltinAdapter')
     @mock.patch('cherrypy_mgr.ServerAdapter')
     @mock.patch('cherrypy_mgr.WSGIServer')
     def test_mount_with_ssl_deferred_handshake(self, mock_wsgi_server, mock_server_adapter,
@@ -322,3 +323,79 @@ class TestDeferredHandshakeSSLAdapter(unittest.TestCase):
         self.assertTrue(client.recv(100).startswith(b'HTTP/1.1 400 Bad Request'))
         client.close()
         conn.socket.close()
+
+
+class TestSSLStreamWriter(unittest.TestCase):
+    def test_flushes_in_blocks_with_sendall(self):
+        server, client = socket.socketpair()
+        sock = mock.MagicMock(wraps=server)
+        writer = cherrypy_mgr._SSLStreamWriter(sock, 'wb')
+        data = b'x' * (SOCK_WRITE_BLOCKSIZE * 2 + 10)
+
+        writer.write(data)
+
+        sizes = [len(c.args[0]) for c in sock.sendall.call_args_list]
+        self.assertEqual(sizes, [SOCK_WRITE_BLOCKSIZE, SOCK_WRITE_BLOCKSIZE, 10])
+        self.assertEqual(writer.bytes_written, len(data))
+        server.close()
+        client.close()
+
+    def test_failed_write_raises_and_keeps_the_buffer(self):
+        server, client = socket.socketpair()
+        sock = mock.MagicMock(wraps=server)
+        sock.sendall.side_effect = ssl.SSLWantWriteError()
+        writer = cherrypy_mgr._SSLStreamWriter(sock, 'wb')
+
+        with self.assertRaises(ssl.SSLWantWriteError):
+            writer.write(b'payload')
+        self.assertEqual(bytes(writer._write_buf), b'payload')
+        server.close()
+        client.close()
+
+    def test_slow_tls_client_gets_the_whole_body(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cert, key = _self_signed_cert(tmp)
+            adapter = cherrypy_mgr._SSLBuiltinAdapter(cert, key)
+            listener = socket.create_server(('127.0.0.1', 0))
+            port = listener.getsockname()[1]
+            body = os.urandom(2 * 1024 * 1024)
+            received = bytearray()
+
+            def slow_client():
+                ctx = ssl.create_default_context(cafile=cert)
+                raw = socket.socket()
+                raw.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 4096)
+                raw.connect(('127.0.0.1', port))
+                with ctx.wrap_socket(raw, server_hostname='localhost') as tls:
+                    while len(received) < len(body):
+                        chunk = tls.recv(16384)
+                        if not chunk:
+                            break
+                        received.extend(chunk)
+
+            t = threading.Thread(target=slow_client)
+            t.start()
+            server_sock, _ = listener.accept()
+            server_sock.settimeout(10)
+            s, _ = adapter.wrap(server_sock)
+            s.settimeout(10)
+            wfile = adapter.makefile(s, 'wb')
+            self.assertIsInstance(wfile, cherrypy_mgr._SSLStreamWriter)
+
+            wfile.write(body)
+            t.join(30)
+
+            self.assertFalse(t.is_alive())
+            self.assertEqual(bytes(received), body)
+            s.close()
+            listener.close()
+
+    def test_adapters_use_the_stream_writer(self):
+        self.assertTrue(issubclass(cherrypy_mgr.DeferredHandshakeSSLAdapter,
+                                   cherrypy_mgr._SSLBuiltinAdapter))
+        server, client = socket.socketpair()
+        adapter = cherrypy_mgr._SSLBuiltinAdapter.__new__(cherrypy_mgr._SSLBuiltinAdapter)
+        self.assertIsInstance(adapter.makefile(server, 'wb'), cherrypy_mgr._SSLStreamWriter)
+        self.assertNotIsInstance(adapter.makefile(server, 'rb'), cherrypy_mgr._SSLStreamWriter)
+        server.close()
+        client.close()
