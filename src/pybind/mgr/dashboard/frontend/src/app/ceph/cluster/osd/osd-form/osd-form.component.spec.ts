@@ -1,7 +1,8 @@
 import { HttpClientTestingModule } from '@angular/common/http/testing';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, flush } from '@angular/core/testing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { CheckboxModule, NumberModule, RadioModule } from 'carbon-components-angular';
 
@@ -20,6 +21,7 @@ import {
 import { Permissions } from '~/app/shared/models/permissions';
 import { AuthStorageService } from '~/app/shared/services/auth-storage.service';
 import { SummaryService } from '~/app/shared/services/summary.service';
+import { TaskWrapperService } from '~/app/shared/services/task-wrapper.service';
 import { SharedModule } from '~/app/shared/shared.module';
 import { configureTestBed, FixtureHelper, FormHelper } from '~/testing/unit-test-helper';
 import { DevicesSelectionChangeEvent } from '../osd-devices-selection-groups/devices-selection-change-event.interface';
@@ -221,6 +223,20 @@ describe('OsdFormComponent', () => {
       expect(component.steps).toHaveLength(2);
       expect(component.steps.map((step) => step.label)).toEqual(['Deployment Options', 'Review']);
     });
+
+    it('should navigate away after a successful advanced mode submit', fakeAsync(() => {
+      const router = TestBed.inject(Router);
+      const navigateSpy = spyOn(router, 'navigate').and.returnValue(Promise.resolve(true));
+      spyOn(TestBed.inject(TaskWrapperService), 'wrapTaskAroundCall').and.returnValue(of(null));
+      component.simpleDeployment = false;
+
+      expect(() => {
+        component.submit();
+        flush();
+      }).not.toThrow();
+      expect(component.isSubmitLoading).toBe(false);
+      expect(navigateSpy).toHaveBeenCalledWith(['osd', { outlets: { modal: null } }]);
+    }));
 
     it('should expand and collapse steps when deployment mode changes', () => {
       component.form.get('deploymentMode').setValue('manual');
