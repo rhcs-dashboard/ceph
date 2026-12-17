@@ -106,7 +106,7 @@
   }
 
   @if (row?.info?.type && row.info.type !== 'subvolume') {
-    <cd-label [value]="row?.info?.type"></cd-label>
+    <cd-label [value]="$safeNavigationMigration(row?.info?.type)"></cd-label>
   }
 
   @if (row?.info?.state === unmanagedState) {
@@ -119,7 +119,7 @@
   @if (row?.info?.pool_namespace) {
     <cd-label
       value="namespaced"
-      [tooltipText]="row?.info?.pool_namespace"
+      [tooltipText]="$safeNavigationMigration(row?.info?.pool_namespace)"
     ></cd-label>
   }
 </ng-template>

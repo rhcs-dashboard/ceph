@@ -37,9 +37,9 @@
           </span>
           <span
             class="cds--type-body-compact-01"
-            [title]="formatDate(certificate?.expiry_date) || '-'"
+            [title]="formatDate($safeNavigationMigration(certificate?.expiry_date)) || '-'"
           >
-            {{ formatDate(certificate?.expiry_date) || '-' }}
+            {{ formatDate($safeNavigationMigration(certificate?.expiry_date)) || '-' }}
           </span>
         </div>
       </div>
@@ -63,7 +63,10 @@
               Status
             </span>
             <ng-container
-              *ngTemplateOutlet="statusTemplate; context: { status: certificate?.status }"
+              *ngTemplateOutlet="
+                statusTemplate;
+                context: { status: $safeNavigationMigration(certificate?.status) }
+              "
             ></ng-container>
           </div>
           @if (SERVICES_SUPPORTING_CERT_EDIT.includes(serviceType)) {

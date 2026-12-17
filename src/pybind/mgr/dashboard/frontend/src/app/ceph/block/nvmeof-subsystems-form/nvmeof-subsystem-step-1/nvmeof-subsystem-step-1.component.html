@@ -56,7 +56,10 @@
             />
           </cds-text-label>
           @if (nqnRef.isInvalid) {
-            @for (err of formGroup.get('nqn')?.errors | keyvalue; track err.key) {
+            @for (
+              err of $safeNavigationMigration(formGroup.get('nqn')?.errors) | keyvalue;
+              track err.key
+            ) {
               <span class="invalid-feedback">{{ INVALID_TEXTS[err.key] }}</span>
             }
           }

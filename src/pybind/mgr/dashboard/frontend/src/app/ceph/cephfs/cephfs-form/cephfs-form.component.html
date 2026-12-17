@@ -161,7 +161,7 @@
                   </option>
                 }
                 @for (pool of dataPools; track pool) {
-                  <option [value]="pool?.pool_name">
+                  <option [value]="$safeNavigationMigration(pool?.pool_name)">
                     {{ pool?.pool_name }}
                   </option>
                 }
@@ -233,7 +233,7 @@
                   </option>
                 }
                 @for (pool of metadatPools; track pool) {
-                  <option [value]="pool?.pool_name">
+                  <option [value]="$safeNavigationMigration(pool?.pool_name)">
                     {{ pool?.pool_name }}
                   </option>
                 }

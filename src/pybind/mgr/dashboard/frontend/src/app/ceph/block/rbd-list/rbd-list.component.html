@@ -139,7 +139,7 @@
   @if (row.cdExecuting) {
     <cds-inline-loading></cds-inline-loading>
   }
-  <span [ngClass]="column?.customTemplateConfig?.valueClass">
+  <span [ngClass]="$safeNavigationMigration(column?.customTemplateConfig?.valueClass)">
     @if (row?.cdLink) {
       <a
         [routerLink]="[row.cdLink]"

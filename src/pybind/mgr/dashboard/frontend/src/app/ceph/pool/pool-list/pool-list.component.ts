@@ -1,4 +1,4 @@
-import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { Component, OnInit, TemplateRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 
 import _ from 'lodash';
 import { BehaviorSubject } from 'rxjs';
@@ -49,6 +49,7 @@ interface PoolTaskMetadata {
     { provide: URLBuilderService, useValue: new URLBuilderService(BASE_URL) }
   ],
   styleUrls: ['./pool-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class PoolListComponent extends ListWithDetails implements OnInit {

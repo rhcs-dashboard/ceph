@@ -98,7 +98,10 @@
                             id="upgrade"
                             aria-label="Upgrade now"
                             (click)="upgradeNow(info.versions[info.versions.length - 1])"
-                            [disabled]="(healthData.mgr_map | mgrSummary)?.total <= 1"
+                            [disabled]="
+                              $safeNavigationMigration((healthData.mgr_map | mgrSummary)?.total) <=
+                              1
+                            "
                             type="button"
                             i18n
                           >

@@ -584,7 +584,7 @@
 <ng-template #loadingTemplate>
   <div class="cds-mt-5">
     <cds-progress-bar
-      [value]="executingTask?.progress"
+      [value]="$safeNavigationMigration(executingTask?.progress)"
       [label]="
         (executingTask?.name?.replace('progress/Multisite-Setup:', '') ?? '')
           .split('||')[0]

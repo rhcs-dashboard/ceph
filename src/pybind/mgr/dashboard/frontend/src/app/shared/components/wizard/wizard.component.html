@@ -2,7 +2,7 @@
   <cds-progress-indicator
     orientation="vertical"
     [steps]="stepsTitle"
-    [current]="currentStep?.stepIndex"
+    [current]="$safeNavigationMigration(currentStep?.stepIndex)"
   >
   </cds-progress-indicator>
 </div>

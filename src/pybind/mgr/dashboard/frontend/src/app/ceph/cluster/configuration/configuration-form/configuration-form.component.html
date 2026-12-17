@@ -154,7 +154,7 @@
                     controlName: section,
                     label: section,
                     id: section,
-                    control: configForm.get('values')?.get(section)
+                    control: $safeNavigationMigration(configForm.get('values')?.get(section))
                   }
                 "
               ></ng-container>
@@ -358,7 +358,7 @@
         [id]="id"
         [min]="minValue"
         [max]="maxValue"
-        [step]="getStep(type, control?.value) ?? 1"
+        [step]="getStep(type, $safeNavigationMigration(control?.value)) ?? 1"
         cdValidate
         #fieldValidate="cdValidate"
         [invalid]="fieldValidate.isInvalid"

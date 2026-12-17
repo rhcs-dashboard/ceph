@@ -55,9 +55,9 @@
             <cd-area-chart
               chartTitle="IOPS"
               i18n-chartTitle
-              [chartKey]="performanceTypes?.IOPS"
-              [dataUnit]="metricUnitMap?.iops"
-              [rawData]="chartDataSignal()?.iops"
+              [chartKey]="$safeNavigationMigration(performanceTypes?.IOPS)"
+              [dataUnit]="$safeNavigationMigration(metricUnitMap?.iops)"
+              [rawData]="$safeNavigationMigration(chartDataSignal()?.iops)"
             >
             </cd-area-chart>
           </div>
@@ -69,9 +69,9 @@
             <cd-area-chart
               chartTitle="Latency"
               i18n-chartTitle
-              [chartKey]="performanceTypes?.Latency"
-              [dataUnit]="metricUnitMap?.latency"
-              [rawData]="chartDataSignal()?.latency"
+              [chartKey]="$safeNavigationMigration(performanceTypes?.Latency)"
+              [dataUnit]="$safeNavigationMigration(metricUnitMap?.latency)"
+              [rawData]="$safeNavigationMigration(chartDataSignal()?.latency)"
             >
             </cd-area-chart>
           </div>
@@ -83,9 +83,9 @@
             <cd-area-chart
               chartTitle="Throughput"
               i18n-chartTitle
-              [chartKey]="performanceTypes?.Throughput"
-              [dataUnit]="metricUnitMap?.throughput"
-              [rawData]="chartDataSignal()?.throughput"
+              [chartKey]="$safeNavigationMigration(performanceTypes?.Throughput)"
+              [dataUnit]="$safeNavigationMigration(metricUnitMap?.throughput)"
+              [rawData]="$safeNavigationMigration(chartDataSignal()?.throughput)"
             >
             </cd-area-chart>
           </div>

@@ -550,7 +550,7 @@
   let-expanded="expanded"
   let-column="data.column"
 >
-  <span [ngClass]="column?.cellClass">{{ value }}</span>
+  <span [ngClass]="$safeNavigationMigration(column?.cellClass)">{{ value }}</span>
 </ng-template>
 
 <ng-template #tableActionTpl>
@@ -647,7 +647,7 @@
     <span
       [ngClass]="
         column?.customTemplateConfig?.executingClass
-          ? column?.customTemplateConfig.executingClass
+          ? $safeNavigationMigration(column?.customTemplateConfig.executingClass)
           : 'text-muted italic'
       "
       >({{ row.cdExecuting }})</span
@@ -720,7 +720,7 @@
   let-column="data.column"
   let-value="data.value"
 >
-  <span>{{ value | map: column?.customTemplateConfig }}</span>
+  <span>{{ value | map: $safeNavigationMigration(column?.customTemplateConfig) }}</span>
 </ng-template>
 
 <ng-template
@@ -760,7 +760,9 @@
     [title]="value"
     >{{
       value
-        | truncate: column?.customTemplateConfig?.length : column?.customTemplateConfig?.omission
+        | truncate
+          : $safeNavigationMigration(column?.customTemplateConfig?.length)
+          : $safeNavigationMigration(column?.customTemplateConfig?.omission)
     }}</span
   >
 </ng-template>
@@ -835,7 +837,12 @@
   let-row="data.row"
   let-column="data.column"
 >
-  @if (isCellEditing(row?.[identifier], column?.prop)) {
+  @if (
+    isCellEditing(
+      $safeNavigationMigration(row?.[identifier]),
+      $safeNavigationMigration(column?.prop)
+    )
+  ) {
     <form
       [formGroup]="formGroup"
       #formDir="ngForm"
@@ -853,9 +860,23 @@
               type="text"
               cdsText
               size="sm"
-              [id]="row?.[identifier] + '-' + column?.prop"
-              [formControlName]="row?.[identifier] + '-' + column?.prop"
-              (input)="valueChange(row?.[identifier], column?.prop, $event.target.value)"
+              [id]="
+                $safeNavigationMigration(row?.[identifier]) +
+                '-' +
+                $safeNavigationMigration(column?.prop)
+              "
+              [formControlName]="
+                $safeNavigationMigration(row?.[identifier]) +
+                '-' +
+                $safeNavigationMigration(column?.prop)
+              "
+              (input)="
+                valueChange(
+                  $safeNavigationMigration(row?.[identifier]),
+                  $safeNavigationMigration(column?.prop),
+                  $event.target.value
+                )
+              "
               [invalid]="
                 formGroup.controls[row?.[identifier] + '-' + column?.prop]?.invalid &&
                 formGroup.controls[row?.[identifier] + '-' + column?.prop]?.dirty
@@ -864,11 +885,23 @@
           </cds-text-label>
           <ng-template #errorTpl>
             @for (
-              errorKey of formGroup?.get(row?.[identifier] + '-' + column?.prop)?.errors | keyvalue;
+              errorKey of $safeNavigationMigration(
+                formGroup?.get(
+                  $safeNavigationMigration(row?.[identifier]) +
+                    '-' +
+                    $safeNavigationMigration(column?.prop)
+                )?.errors
+              ) | keyvalue;
               track $index
             ) {
               @if (
-                formGroup?.showError(row?.[identifier] + '-' + column?.prop, formDir, errorKey.key)
+                formGroup?.showError(
+                  $safeNavigationMigration(row?.[identifier]) +
+                    '-' +
+                    $safeNavigationMigration(column?.prop),
+                  formDir,
+                  errorKey.key
+                )
               ) {
                 <ng-container i18n>
                   {{
@@ -891,7 +924,7 @@
               size="sm"
               id="cell-inline-save-btn"
               type="button"
-              (click)="saveCellItem(row, column?.prop)"
+              (click)="saveCellItem(row, $safeNavigationMigration(column?.prop))"
             >
               <cd-icon type="check"></cd-icon>
             </cds-icon-button>
@@ -900,7 +933,7 @@
               size="sm"
               id="cell-inline-cancel-btn"
               type="button"
-              (click)="cancelCellEdit(row[identifier], column?.prop)"
+              (click)="cancelCellEdit(row[identifier], $safeNavigationMigration(column?.prop))"
             >
               <cd-icon type="destroy"></cd-icon>
             </cds-icon-button>
@@ -946,9 +979,13 @@
   ) {
     <a [routerLink]="row[column.customTemplateConfig?.customRowProperty]">{{ value }}</a>
   } @else if (column.customTemplateConfig?.redirectLink) {
-    <a [routerLink]="column.customTemplateConfig?.redirectLink | redirectLinkResolver: value">{{
-      value
-    }}</a>
+    <a
+      [routerLink]="
+        $safeNavigationMigration(column.customTemplateConfig?.redirectLink)
+          | redirectLinkResolver: value
+      "
+      >{{ value }}</a
+    >
   } @else {
     {{ value }}
   }

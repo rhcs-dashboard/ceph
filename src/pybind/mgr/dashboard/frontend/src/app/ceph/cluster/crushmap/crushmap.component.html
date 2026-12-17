@@ -59,7 +59,7 @@
                 <span
                   class="node-name"
                   [ngClass]="{ 'type-osd': data?.type === 'osd' }"
-                  [innerHTML]="data?.name"
+                  [innerHTML]="$safeNavigationMigration(data?.name)"
                 ></span>
               </ng-template>
               @for (node of nodes; track node.id) {
