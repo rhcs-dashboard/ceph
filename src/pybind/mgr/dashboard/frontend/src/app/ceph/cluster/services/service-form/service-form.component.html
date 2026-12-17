@@ -1296,9 +1296,7 @@
           </div>
         }
         <!-- Credentials -->
-        @if (
-          ['V2c', 'V3'].includes($safeNavigationMigration(serviceForm.controls.snmp_version?.value))
-        ) {
+        @if (['V2c', 'V3'].includes(serviceForm.controls.snmp_version?.value)) {
           <fieldset>
             <legend i18n>Credentials</legend>
             <!-- snmp v2c snmp_community -->

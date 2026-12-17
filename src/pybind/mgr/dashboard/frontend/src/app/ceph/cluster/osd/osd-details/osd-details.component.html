@@ -14,8 +14,8 @@
       >
       <ng-template ngbNavContent>
         <cd-device-list
-          [osdId]="$safeNavigationMigration(osd?.id)"
-          [hostname]="$safeNavigationMigration(selection?.host?.name)"
+          [osdId]="osd?.id ?? null"
+          [hostname]="selection?.host?.name"
           [osdList]="true"
         ></cd-device-list>
       </ng-template>
@@ -27,8 +27,7 @@
         >Attributes (OSD map)</a
       >
       <ng-template ngbNavContent>
-        <cd-table-key-value [data]="$safeNavigationMigration(osd?.details?.osd_map)">
-        </cd-table-key-value>
+        <cd-table-key-value [data]="osd?.details?.osd_map"> </cd-table-key-value>
       </ng-template>
     </ng-container>
     <ng-container ngbNavItem="metadata">
@@ -41,7 +40,7 @@
         @if (osd?.details?.osd_metadata) {
           <cd-table-key-value
             (fetchData)="refresh()"
-            [data]="$safeNavigationMigration(osd?.details?.osd_metadata)"
+            [data]="osd?.details?.osd_metadata"
           >
           </cd-table-key-value>
         } @else {
@@ -60,7 +59,7 @@
         >Device health</a
       >
       <ng-template ngbNavContent>
-        <cd-smart-list [osdId]="$safeNavigationMigration(osd?.id)"></cd-smart-list>
+        <cd-smart-list [osdId]="osd?.id ?? null"></cd-smart-list>
       </ng-template>
     </ng-container>
     <ng-container ngbNavItem="performance-counter">
@@ -73,7 +72,7 @@
         @if (osd?.details) {
           <cd-table-performance-counter
             serviceType="osd"
-            [serviceId]="$safeNavigationMigration(osd?.id)"
+            [serviceId]="osd?.id"
           >
           </cd-table-performance-counter>
         }

@@ -46,7 +46,7 @@
     } @else if (expandedRow?.alert_count > 1) {
       <cd-table
         *cdTableDetail
-        [data]="$safeNavigationMigration($safeNavigationMigration(expandedRow?.subalerts))"
+        [data]="expandedRow?.subalerts"
         [columns]="innerColumns"
         identifier="fingerprint"
         [forceIdentifier]="true"

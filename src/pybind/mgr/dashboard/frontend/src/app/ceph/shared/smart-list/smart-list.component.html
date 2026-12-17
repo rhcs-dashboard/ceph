@@ -39,9 +39,7 @@
                   >{{ device.value.userMessage }}</cd-alert-panel
                 >
               } @else {
-                @if (
-                  $safeNavigationMigration(device.value.info?.smart_status) | pipeFunction: isEmpty
-                ) {
+                @if (device.value.info?.smart_status | pipeFunction: isEmpty) {
                   <cd-alert-panel
                     id="alert-self-test-unknown"
                     size="slim"

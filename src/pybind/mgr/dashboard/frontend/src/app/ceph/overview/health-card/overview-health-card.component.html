@@ -4,8 +4,7 @@
 @let telemetryEnabled = telemetryEnabled$ | async;
 @let pgAlertCount = pgAlertCount$ | async;
 
-@let colorClass =
-  'overview-health-card-status--' + $safeNavigationMigration(vm?.clusterHealth?.icon);
+@let colorClass = 'overview-health-card-status--' + vm?.clusterHealth?.icon;
 
 <cd-productive-card class="overview-health-card">
   <!-- ----------------------HEALTH CARD HEADER ---------------->
@@ -92,7 +91,7 @@
       [ngClass]="colorClass"
     >
       {{ vm?.clusterHealth?.title }}
-      <cd-icon [type]="$safeNavigationMigration(vm?.clusterHealth?.icon)"></cd-icon>
+      <cd-icon [type]="vm?.clusterHealth?.icon"></cd-icon>
     </p>
     <p class="cds--type-label-01 overview-health-card-secondary-text">
       {{ vm?.clusterHealth?.message }}
@@ -105,9 +104,7 @@
     <!-- CEPH VERSION -->
     <p class="cds--type-label-02">
       <span i18n>Ceph version:&nbsp;</span>
-      <span class="cds--type-heading-compact-01">{{
-        $safeNavigationMigration(data?.summary?.version) | cephVersion
-      }}</span
+      <span class="cds--type-heading-compact-01">{{ data?.summary?.version | cephVersion }}</span
       >&nbsp;
       @if (data?.upgrade?.versions?.length) {
         <a
@@ -175,7 +172,7 @@
         [class.overview-health-card-tab-selected]="activeSection === 'system'"
       >
         <div class="cds-mb-1">
-          <cd-icon [type]="$safeNavigationMigration(vm?.overallSystemSev)"></cd-icon>
+          <cd-icon [type]="vm?.overallSystemSev"></cd-icon>
         </div>
         <cds-tooltip-definition
           [highContrast]="true"
@@ -234,7 +231,7 @@
         [class.overview-health-card-tab-selected]="activeSection === 'resiliency'"
       >
         <div class="cds-mb-1">
-          <cd-icon [type]="$safeNavigationMigration(vm?.resiliencyHealth?.icon)"></cd-icon>
+          <cd-icon [type]="vm?.resiliencyHealth?.icon"></cd-icon>
         </div>
         <cds-tooltip-definition
           [highContrast]="true"
@@ -283,7 +280,7 @@
                 [class.border-subtle-right]="!isLast"
               >
                 <span class="overview-health-card-icon-and-text">
-                  <cd-icon [type]="$safeNavigationMigration(vm?.[item.key]?.severity)"></cd-icon>
+                  <cd-icon [type]="vm?.[item.key]?.severity"></cd-icon>
                   <span
                     class="cds--type-body-compact-01"
                     [data-test-id]="item.label"
@@ -358,7 +355,7 @@
         <div class="overview-health-card-tab-content overview-health-card-tab-content-item-row">
           <div>
             <span class="overview-health-card-icon-and-text">
-              <cd-icon [type]="$safeNavigationMigration(vm?.resiliencyHealth?.icon)"></cd-icon>
+              <cd-icon [type]="vm?.resiliencyHealth?.icon"></cd-icon>
               <span class="cds--type-body-compact-01">
                 {{ vm?.resiliencyHealth?.title }}
               </span>
@@ -399,8 +396,8 @@
             <div class="overview-health-card-tab-content-item-row">
               <ibm-gauge-chart
                 class="overview-health-card-resiliency-chart"
-                [options]="$safeNavigationMigration(vm?.pgs?.activeCleanChartOptions)"
-                [data]="$safeNavigationMigration(vm?.pgs?.activeCleanChartData)"
+                [options]="vm?.pgs?.activeCleanChartOptions"
+                [data]="vm?.pgs?.activeCleanChartData"
               ></ibm-gauge-chart>
               <div class="overview-health-card-resiliency-chart-text">
                 <p

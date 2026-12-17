@@ -2,8 +2,8 @@
   <div>
     <ng-container>
       <cd-progress
-        [value]="$safeNavigationMigration(executingTask?.progress)"
-        [label]="$safeNavigationMigration(executingTask?.description)"
+        [value]="executingTask?.progress"
+        [label]="executingTask?.description"
         [status]="upgradeStatus.in_progress ? 'in-progress' : 'paused'"
         [subLabel]="upgradeStatus.which"
         [completedItems]="upgradeStatus.services_complete"

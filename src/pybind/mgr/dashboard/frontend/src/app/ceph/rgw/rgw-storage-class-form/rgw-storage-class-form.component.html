@@ -106,7 +106,7 @@
               </option>
               @for (zone of zones; track zone) {
                 <option
-                  [value]="$safeNavigationMigration(zone?.name)"
+                  [value]="zone?.name"
                   [selected]="zone.name === storageClassForm.getValue('zone')"
                   i18n
                 >
@@ -654,12 +654,7 @@
                               <cds-text-label
                                 labelInputID="source_id"
                                 i18n
-                                [helperText]="
-                                  getAclHelperText(
-                                    $safeNavigationMigration(acl.get('type')?.value),
-                                    'source'
-                                  )
-                                "
+                                [helperText]="getAclHelperText(acl.get('type')?.value, 'source')"
                                 [invalid]="
                                   acl.get('source_id')?.invalid && acl.get('source_id')?.touched
                                 "
@@ -673,12 +668,7 @@
                                         : ''
                                 "
                               >
-                                {{
-                                  getAclLabel(
-                                    'source',
-                                    $safeNavigationMigration(acl.get('type')?.value)
-                                  )
-                                }}
+                                {{ getAclLabel('source', acl.get('type')?.value) }}
                                 <input
                                   cdsText
                                   type="text"
@@ -700,10 +690,7 @@
                                 labelInputID="dest_id"
                                 i18n
                                 [helperText]="
-                                  getAclHelperText(
-                                    $safeNavigationMigration(acl.get('type')?.value),
-                                    'destination'
-                                  )
+                                  getAclHelperText(acl.get('type')?.value, 'destination')
                                 "
                                 [invalid]="
                                   acl.get('dest_id')?.invalid && acl.get('dest_id')?.touched
@@ -718,12 +705,7 @@
                                         : ''
                                 "
                               >
-                                {{
-                                  getAclLabel(
-                                    'destination',
-                                    $safeNavigationMigration(acl.get('type')?.value)
-                                  )
-                                }}
+                                {{ getAclLabel('destination', acl.get('type')?.value) }}
                                 <input
                                   cdsText
                                   type="text"

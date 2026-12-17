@@ -115,7 +115,7 @@
                     type="text"
                     id="domain_settings"
                     formControlName="domain_settings"
-                    [value]="$safeNavigationMigration(domainSettingsObject?.realm)"
+                    [value]="domainSettingsObject?.realm ?? ''"
                     (click)="editDomainSettingsModal()"
                     [invalid]="
                       !smbForm.controls.domain_settings.valid &&

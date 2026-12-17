@@ -263,7 +263,7 @@
 </ng-template>
 
 <ng-template #dropdownTemplate>
-  @for (data of $safeNavigationMigration(dropdownData?.total.category) | keyvalue; track data) {
+  @for (data of dropdownData?.total.category | keyvalue; track data) {
     <li class="list-group-item">
       <div class="d-flex pb-2 pt-2">
         <div class="ms-5 me-auto">

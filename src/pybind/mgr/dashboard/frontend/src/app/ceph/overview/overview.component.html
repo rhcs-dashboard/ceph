@@ -48,13 +48,13 @@
       [columnNumbers]="{ lg: 16 }"
     >
       <cd-overview-storage-card
-        [totalCapacity]="$safeNavigationMigration(storageCard?.totalCapacity)"
-        [usedCapacity]="$safeNavigationMigration(storageCard?.usedCapacity)"
+        [totalCapacity]="storageCard?.totalCapacity"
+        [usedCapacity]="storageCard?.usedCapacity"
         [consumptionTrendData]="storageCard?.consumptionTrendData ?? []"
         [consumptionStats]="storageCard?.consumptionStats ?? []"
         [breakdownData]="storageCard?.breakdownData ?? []"
         [isBreakdownLoaded]="storageCard?.isBreakdownLoaded ?? false"
-        [threshold]="$safeNavigationMigration(storageCard?.threshold)"
+        [threshold]="storageCard?.threshold"
         [savings]="savingsState?.savings ?? null"
         [isSavingsLoaded]="savingsState?.isSavingsLoaded ?? false"
         [storageEmptyState]="storageEmptyState"
@@ -78,7 +78,7 @@
 </main>
 @if (isHealthPanelOpen && health?.incidents > 0) {
   <cd-side-panel
-    [headerText]="'Health incidents (' + $safeNavigationMigration(health?.incidents) + ')'"
+    [headerText]="'Health incidents (' + health?.incidents + ')'"
     [expanded]="isHealthPanelOpen"
     size="md"
     (closed)="toggleHealthPanel()"
@@ -96,7 +96,7 @@
       @for (check of health?.checks; track check.name) {
         <div>
           <div class="overview-check-header">
-            <cd-icon [type]="$safeNavigationMigration(check?.icon)"></cd-icon>
+            <cd-icon [type]="check?.icon"></cd-icon>
             <span class="cds--type-body-compact-01 overview-check-name">
               {{ check?.name }}
             </span>
@@ -111,7 +111,7 @@
 }
 @if (isPGStatePanelOpen) {
   <cd-side-panel
-    [headerText]="'Placement groups  (' + $safeNavigationMigration(health?.pgs?.total) + ')'"
+    [headerText]="'Placement groups  (' + (health?.pgs?.total ?? 0) + ')'"
     [expanded]="isPGStatePanelOpen"
     size="md"
     (closed)="togglePGStatesPanel()"
@@ -142,7 +142,7 @@
         }
       </div>
       <cd-table
-        [data]="$safeNavigationMigration(health?.pgs?.states)"
+        [data]="health?.pgs?.states"
         [columns]="pgTableColumns"
         [showColumnToggle]="false"
         size="xs"

@@ -10,7 +10,7 @@
   (submitRequested)="onSubmit()"
   (closeRequested)="closeModal()"
 >
-  <cd-tearsheet-step [stepValid]="$safeNavigationMigration(form?.valid)">
+  <cd-tearsheet-step [stepValid]="form?.valid">
     <form
       name="form"
       #formDir="ngForm"

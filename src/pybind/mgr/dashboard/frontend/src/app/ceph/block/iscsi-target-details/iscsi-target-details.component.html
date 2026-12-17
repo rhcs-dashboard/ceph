@@ -14,15 +14,15 @@
     >
       {{ node?.data?.cdIcon }}
       <svg
-        [cdsIcon]="$safeNavigationMigration(node?.data?.cdIcon)"
+        [cdsIcon]="node?.data?.cdIcon"
         [size]="icons.size16"
       ></svg>
       <span>{{ node?.name }}</span>
       &nbsp;
       <cds-tag
         [class]="{
-          'tag-success': ['logged_in'].includes($safeNavigationMigration(node?.status)),
-          'tag-danger': ['logged_out'].includes($safeNavigationMigration(node?.status))
+          'tag-success': ['logged_in'].includes(node?.status),
+          'tag-danger': ['logged_out'].includes(node?.status)
         }"
       >
         {{ node?.status }}

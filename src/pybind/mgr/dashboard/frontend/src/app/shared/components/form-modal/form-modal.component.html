@@ -83,8 +83,8 @@
               [for]="field.name"
               [id]="field.name"
               [formControlName]="field.name"
-              [options]="$safeNavigationMigration(field?.typeConfig?.options)"
-              [placeholder]="$safeNavigationMigration(field?.typeConfig?.placeholder)"
+              [options]="field?.typeConfig?.options"
+              [placeholder]="field?.typeConfig?.placeholder"
               [invalid]="getError(field)"
               [invalidText]="getError(field)"
               [cdRequiredField]="field?.required === true ? field.label : ''"
@@ -117,7 +117,7 @@
               [appendInline]="false"
               cdDynamicInputCombobox
               (updatedItems)="onLabelsUpdated(field, $event)"
-              [items]="$safeNavigationMigration(field?.typeConfig?.options)"
+              [items]="field?.typeConfig?.options"
               [cdRequiredField]="field?.required === true ? field.label : ''"
               i18n
             >
