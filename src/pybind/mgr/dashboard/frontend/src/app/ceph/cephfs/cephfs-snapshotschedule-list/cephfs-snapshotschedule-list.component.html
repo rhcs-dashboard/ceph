@@ -50,10 +50,10 @@
   <ng-template #fullpathForSelectionTpl>
     @if (row.pathForSelection) {
       <cd-copy-2-clipboard-button
-        [source]="row.pathForSelection?.split?.('@')?.[0]"
+        [source]="$safeNavigationMigration(row.pathForSelection?.split?.('@')?.[0])"
         [byId]="false"
         [size]="lg"
-        [text]="row.pathForSelection?.split?.('@')?.[0]"
+        [text]="$safeNavigationMigration(row.pathForSelection?.split?.('@')?.[0])"
       >
       </cd-copy-2-clipboard-button>
     }

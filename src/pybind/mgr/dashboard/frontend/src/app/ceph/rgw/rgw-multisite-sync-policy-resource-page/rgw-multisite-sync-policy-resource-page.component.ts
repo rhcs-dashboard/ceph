@@ -5,7 +5,8 @@ import {
   OnInit,
   TemplateRef,
   ViewChild,
-  ViewEncapsulation
+  ViewEncapsulation,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -47,6 +48,7 @@ enum MultisiteResourceType {
   templateUrl: './rgw-multisite-sync-policy-resource-page.component.html',
   styleUrls: ['./rgw-multisite-sync-policy-resource-page.component.scss'],
   encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class RgwMultisiteSyncPolicyResourcePageComponent implements OnInit, OnDestroy {
@@ -224,14 +226,13 @@ export class RgwMultisiteSyncPolicyResourcePageComponent implements OnInit, OnDe
     );
 
     this.sub.add(
-      combineLatest([
-        this.route.parent?.paramMap ?? this.route.paramMap,
-        this.route.parent?.queryParamMap ?? this.route.queryParamMap
-      ]).subscribe(([pm, queryPm]: [ParamMap, ParamMap]) => {
-        this.groupName = pm.get('groupName') || '';
-        this.bucketName = queryPm.get('bucketName') || '';
-        this.loadData();
-      })
+      combineLatest([this.route.paramMap, this.route.queryParamMap]).subscribe(
+        ([pm, queryPm]: [ParamMap, ParamMap]) => {
+          this.groupName = pm.get('groupName') || '';
+          this.bucketName = queryPm.get('bucketName') || '';
+          this.loadData();
+        }
+      )
     );
   }
 

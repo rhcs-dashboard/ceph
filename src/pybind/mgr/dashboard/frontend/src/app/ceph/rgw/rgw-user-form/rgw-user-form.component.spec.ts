@@ -386,7 +386,9 @@ describe('RgwUserFormComponent', () => {
           max_read_ops: 1,
           max_write_ops: 1,
           max_read_bytes: 1,
-          max_write_bytes: 1
+          max_write_bytes: 1,
+          max_list_ops: 1,
+          max_delete_ops: 1
         });
         component.editing = false;
         formHelper.setValue('user_id', 'userid', true);

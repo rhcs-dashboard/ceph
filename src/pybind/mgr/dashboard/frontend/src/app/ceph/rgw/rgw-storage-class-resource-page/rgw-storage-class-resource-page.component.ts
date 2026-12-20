@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { finalize } from 'rxjs/operators';
@@ -45,6 +45,7 @@ type StorageClassSectionDetails = Partial<StorageClassDetails> & {
   selector: 'cd-rgw-storage-class-resource-page',
   templateUrl: './rgw-storage-class-resource-page.component.html',
   styleUrls: ['./rgw-storage-class-resource-page.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class RgwStorageClassResourcePageComponent implements OnInit, OnDestroy {
@@ -75,7 +76,7 @@ export class RgwStorageClassResourcePageComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.sub.add(
-      this.route.parent?.paramMap.subscribe((pm: ParamMap) => {
+      this.route.paramMap.subscribe((pm: ParamMap) => {
         this.zonegroupName = pm.get('zonegroup_name') ?? '';
         this.placementTarget = pm.get('placement_target') ?? '';
         this.storageClassName = pm.get('storage_class') ?? '';

@@ -106,7 +106,7 @@
               </option>
               @for (zone of zones; track zone) {
                 <option
-                  [value]="zone?.name"
+                  [value]="$safeNavigationMigration(zone?.name)"
                   [selected]="zone.name === storageClassForm.getValue('zone')"
                   i18n
                 >

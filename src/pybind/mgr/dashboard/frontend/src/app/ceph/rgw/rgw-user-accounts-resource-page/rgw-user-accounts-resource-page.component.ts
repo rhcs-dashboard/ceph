@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { Account } from '../models/rgw-user-accounts';
@@ -9,6 +9,7 @@ import { DimlessBinaryPipe } from '~/app/shared/pipes/dimless-binary.pipe';
   selector: 'cd-rgw-user-accounts-resource-page',
   templateUrl: './rgw-user-accounts-resource-page.component.html',
   styleUrls: ['./rgw-user-accounts-resource-page.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class RgwUserAccountsResourcePageComponent implements OnInit, OnDestroy {
@@ -31,7 +32,7 @@ export class RgwUserAccountsResourcePageComponent implements OnInit, OnDestroy {
     this.section = this.route.snapshot.data['section'] ?? 'overview';
 
     this.sub.add(
-      this.route.parent?.data.subscribe((data) => {
+      this.route.data.subscribe((data) => {
         this.isOverviewLoading = false;
         const account = (data?.account ?? null) as Account | null;
         this.applyAccount(account);

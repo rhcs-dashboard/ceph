@@ -5,7 +5,8 @@ import {
   TemplateRef,
   ViewChild,
   ViewEncapsulation,
-  inject
+  inject,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BehaviorSubject, forkJoin, Observable, of, Subscription } from 'rxjs';
@@ -118,6 +119,7 @@ const SNAPSHOT_STATUS_CLASSES: Record<SnapshotReplicationStatus, string> = {
   templateUrl: './cephfs-mirroring-fs-mirror-paths.component.html',
   styleUrls: ['./cephfs-mirroring-fs-mirror-paths.component.scss'],
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None
 })
 export class CephfsMirroringFsMirrorPathsComponent implements OnInit, OnDestroy {
@@ -318,12 +320,12 @@ export class CephfsMirroringFsMirrorPathsComponent implements OnInit, OnDestroy 
 
   private fetchFsName(): void {
     this.subscriptions.add(
-      this.route.parent?.paramMap.subscribe((paramMap) => {
+      this.route.paramMap.subscribe((paramMap) => {
         this.fsName = paramMap.get('fsName') || '';
         if (this.fsName) {
           this.loadMirrorPaths();
         }
-      }) || new Subscription()
+      })
     );
   }
 

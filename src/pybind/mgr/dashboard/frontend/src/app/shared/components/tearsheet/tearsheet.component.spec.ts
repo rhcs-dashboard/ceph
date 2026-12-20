@@ -1,5 +1,5 @@
 import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
-import { Component, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import { AbstractControl, FormControl, FormGroup, Validators } from '@angular/forms';
 import { SharedModule } from '../../shared.module';
@@ -30,6 +30,7 @@ import { delay } from 'rxjs/operators';
       </cd-tearsheet-step>
     </cd-tearsheet>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 class MockHostComponent {

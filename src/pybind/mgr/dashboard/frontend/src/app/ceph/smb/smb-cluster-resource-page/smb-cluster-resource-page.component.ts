@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { OverviewField } from '~/app/shared/components/resource-overview-card/resource-overview-card.component';
@@ -9,6 +9,7 @@ import { CLIENT_COMPAT, SMBCluster } from '../smb.model';
   selector: 'cd-smb-cluster-resource-page',
   templateUrl: './smb-cluster-resource-page.component.html',
   styleUrls: ['./smb-cluster-resource-page.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class SmbClusterResourcePageComponent implements OnInit, OnDestroy {
@@ -34,7 +35,7 @@ export class SmbClusterResourcePageComponent implements OnInit, OnDestroy {
     );
 
     this.sub.add(
-      this.route.parent?.paramMap.subscribe((pm: ParamMap) => {
+      this.route.paramMap.subscribe((pm: ParamMap) => {
         this.clusterId = pm.get('cluster_id') ?? '';
         this.isOverviewLoading = !!this.clusterId;
         this.loadError = false;

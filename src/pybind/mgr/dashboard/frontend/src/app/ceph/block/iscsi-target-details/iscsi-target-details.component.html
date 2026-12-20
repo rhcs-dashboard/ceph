@@ -14,7 +14,7 @@
     >
       {{ node?.data?.cdIcon }}
       <svg
-        [cdsIcon]="node?.data?.cdIcon"
+        [cdsIcon]="$safeNavigationMigration(node?.data?.cdIcon)"
         [size]="icons.size16"
       ></svg>
       <span>{{ node?.name }}</span>

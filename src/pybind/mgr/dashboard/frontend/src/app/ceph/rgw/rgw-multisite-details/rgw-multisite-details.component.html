@@ -115,7 +115,7 @@
                       <svg
                         [cdsIcon]="icons.danger"
                         [size]="icons.size16"
-                        [title]="node?.data?.warning_message"
+                        [title]="$safeNavigationMigration(node?.data?.warning_message)"
                         class="cds-danger-color"
                       ></svg>
                     </span>
@@ -166,7 +166,10 @@
                   type="button"
                   class="btn btn-light ms-1"
                   (click)="openModal(node, true)"
-                  [disabled]="getDisable(node?.data?.type) || node?.data?.secondary_zone"
+                  [disabled]="
+                    getDisable($safeNavigationMigration(node?.data?.type)) ||
+                    node?.data?.secondary_zone
+                  "
                 >
                   <svg
                     [cdsIcon]="icons.edit"

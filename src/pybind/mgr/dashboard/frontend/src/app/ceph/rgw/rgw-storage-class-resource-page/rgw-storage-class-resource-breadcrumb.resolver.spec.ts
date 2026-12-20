@@ -21,29 +21,9 @@ describe('RgwStorageClassResourceBreadcrumbResolver', () => {
   });
 
   describe('resolve', () => {
-    it('should extract storage_class from parent params first', () => {
+    it('should extract storage_class from the (inherited) route params', () => {
       // Arrange
       const route = {
-        parent: {
-          params: { storage_class: 'parent-sc-name' }
-        },
-        params: { storage_class: 'child-sc-name' } // Should be ignored
-      } as unknown as ActivatedRouteSnapshot;
-
-      // Act
-      const result = resolver.resolve(route);
-
-      // Assert
-      expect(result).toEqual([{ text: 'parent-sc-name', path: '/mock/full/path' }]);
-      expect(resolver.getFullPath).toHaveBeenCalledWith(route);
-    });
-
-    it('should extract storage_class from route params if parent params are missing', () => {
-      // Arrange
-      const route = {
-        parent: {
-          params: {} // Empty parent params
-        },
         params: { storage_class: 'child-sc-name' }
       } as unknown as ActivatedRouteSnapshot;
 
@@ -53,26 +33,11 @@ describe('RgwStorageClassResourceBreadcrumbResolver', () => {
       // Assert
       expect(result).toEqual([{ text: 'child-sc-name', path: '/mock/full/path' }]);
       expect(resolver.getFullPath).toHaveBeenCalledWith(route);
-    });
-
-    it('should extract storage_class from route params if parent is completely null', () => {
-      // Arrange
-      const route = {
-        parent: null,
-        params: { storage_class: 'child-sc-name' }
-      } as unknown as ActivatedRouteSnapshot;
-
-      // Act
-      const result = resolver.resolve(route);
-
-      // Assert
-      expect(result).toEqual([{ text: 'child-sc-name', path: '/mock/full/path' }]);
     });
 
     it('should return an empty string if storage_class is missing entirely', () => {
       // Arrange
       const route = {
-        parent: { params: {} },
         params: {}
       } as unknown as ActivatedRouteSnapshot;
 

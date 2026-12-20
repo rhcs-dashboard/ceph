@@ -1,4 +1,4 @@
-import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { Component, OnInit, TemplateRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { forkJoin, of } from 'rxjs';
 import { catchError, map, switchMap } from 'rxjs/operators';
@@ -19,6 +19,7 @@ import { ICON_TYPE, EMPTY_STATE_IMAGE } from '~/app/shared/enum/icons.enum';
   selector: 'cd-nvmeof-gateway-subsystem',
   templateUrl: './nvmeof-gateway-subsystem.component.html',
   styleUrls: ['./nvmeof-gateway-subsystem.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class NvmeofGatewaySubsystemComponent implements OnInit {
@@ -61,7 +62,7 @@ export class NvmeofGatewaySubsystemComponent implements OnInit {
       }
     ];
 
-    this.route.parent?.params.subscribe((params) => {
+    this.route.params.subscribe((params) => {
       if (params['group']) {
         this.groupName = params['group'];
         this.getSubsystemsData();

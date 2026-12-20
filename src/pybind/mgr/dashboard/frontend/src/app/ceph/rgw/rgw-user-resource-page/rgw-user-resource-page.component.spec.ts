@@ -58,9 +58,7 @@ describe('RgwUserResourcePageComponent', () => {
 
   const activatedRouteMock = {
     snapshot: { data: { section: 'overview' } },
-    parent: {
-      data: of({ user: mockUser })
-    }
+    data: of({ user: mockUser })
   };
 
   class MockDimlessBinaryPipe {

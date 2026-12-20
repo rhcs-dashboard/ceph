@@ -1,22 +1,14 @@
 {
   "extends": "../tsconfig.json",
   "exclude": [],
-  "include": [
-    "**/*.ts",
-    "plugins/index.js"
-  ],
+  "include": ["**/*.ts", "plugins/index.js"],
   "compilerOptions": {
     "module": "commonjs",
     "moduleResolution": "node",
-    "typeRoots": [
-      "../node_modules",
-      "../node_modules/@types"
-    ],
+    "typeRoots": ["../node_modules", "../node_modules/@types"],
     "sourceMap": false,
-    "types": [
-      "cypress",
-      "cypress-axe"
-    ],
+    "rootDir": "../",
+    "types": ["cypress", "cypress-axe"],
     "target": "ES2022",
     "skipLibCheck": true
   }

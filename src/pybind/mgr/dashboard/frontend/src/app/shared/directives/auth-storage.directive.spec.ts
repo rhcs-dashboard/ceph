@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { Permissions } from '~/app/shared/models/permissions';
@@ -10,6 +10,7 @@ import { AuthStorageDirective } from './auth-storage.directive';
     id="permitted"
     *cdScope="condition; matchAll: matchAll"
   ></div>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class AuthStorageDirectiveTestComponent {

@@ -1,4 +1,11 @@
-import { Component, EventEmitter, HostListener, Input, Output } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  HostListener,
+  Input,
+  Output,
+  ChangeDetectionStrategy
+} from '@angular/core';
 
 import { detect } from 'detect-browser';
 
@@ -15,6 +22,7 @@ const CLIPBOARD_SUCCESS_MESSAGE = $localize`Copied text to the clipboard success
   selector: 'cd-copy-2-clipboard-button',
   templateUrl: './copy2clipboard-button.component.html',
   styleUrls: ['./copy2clipboard-button.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class Copy2ClipboardButtonComponent {

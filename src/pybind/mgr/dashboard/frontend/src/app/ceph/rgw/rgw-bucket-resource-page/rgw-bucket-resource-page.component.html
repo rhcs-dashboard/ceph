@@ -124,12 +124,20 @@
             @if (selection.lifecycle_progress?.length > 0 && lifecycleProgress?.bucket) {
               <div class="cds-mt-5">
                 <cds-tooltip
-                  [description]="lifecycleProgressMap.get(lifecycleProgress.status)?.description"
+                  [description]="
+                    $safeNavigationMigration(
+                      lifecycleProgressMap.get(lifecycleProgress.status)?.description
+                    )
+                  "
                   [align]="'right-end'"
                 >
                   <cds-tag
                     size="md"
-                    [type]="lifecycleProgressMap.get(lifecycleProgress.status)?.color"
+                    [type]="
+                      $safeNavigationMigration(
+                        lifecycleProgressMap.get(lifecycleProgress.status)?.color
+                      )
+                    "
                   >
                     {{ lifecycleProgress.status }}
                   </cds-tag>
@@ -177,7 +185,7 @@
                 class="cds-mt-5"
                 display="multi"
               >
-                {{ replicationData?.policy | json }}
+                {{ $safeNavigationMigration(replicationData?.policy) | json }}
               </cds-code-snippet>
             }
           </cds-tab>

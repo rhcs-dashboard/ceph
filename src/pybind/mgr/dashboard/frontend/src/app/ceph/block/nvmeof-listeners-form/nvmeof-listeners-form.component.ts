@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Step } from 'carbon-components-angular';
 import { NvmeofService } from '~/app/shared/api/nvmeof.service';
 import { FinishedTask } from '~/app/shared/models/finished-task';
@@ -10,6 +10,7 @@ import { ActivatedRoute, Router } from '@angular/router';
   selector: 'cd-nvmeof-listeners-form',
   templateUrl: './nvmeof-listeners-form.component.html',
   styleUrls: ['./nvmeof-listeners-form.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class NvmeofListenersFormComponent implements OnInit {
@@ -38,11 +39,9 @@ export class NvmeofListenersFormComponent implements OnInit {
     this.route.queryParams.subscribe((params) => {
       this.group = params?.['group'];
     });
-    // subsystem_nqn can be in route.params (create/:subsystem_nqn/listener)
-    // or route.parent.params (subsystems/:subsystem_nqn > add/listener)
-    const params = this.route.snapshot.params;
-    const parentParams = this.route.parent?.snapshot.params;
-    this.subsystemNQN = params?.['subsystem_nqn'] || parentParams?.['subsystem_nqn'];
+    // subsystem_nqn is defined either on this route (create/:subsystem_nqn/listener)
+    // or on an ancestor (subsystems/:subsystem_nqn > add/listener); both are inherited.
+    this.subsystemNQN = this.route.snapshot.params?.['subsystem_nqn'];
   }
 
   onSubmit(payload: { listeners: ListenerItem[] }) {

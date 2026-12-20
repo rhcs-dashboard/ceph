@@ -12,7 +12,7 @@
 
     @case ('service-instances') {
       <cd-service-daemon-list
-        [serviceName]="service?.service_name"
+        [serviceName]="$safeNavigationMigration(service?.service_name)"
         mode="daemons"
       >
       </cd-service-daemon-list>
@@ -22,8 +22,8 @@
       @if (hasCertificate) {
         <cd-service-certificate-details
           [certificate]="certificate"
-          [serviceName]="service?.service_name"
-          [serviceType]="service?.service_type"
+          [serviceName]="$safeNavigationMigration(service?.service_name)"
+          [serviceType]="$safeNavigationMigration(service?.service_type)"
           (editService)="onEditService($event)"
         >
         </cd-service-certificate-details>
@@ -32,7 +32,7 @@
 
     @case ('events') {
       <cd-service-daemon-list
-        [serviceName]="service?.service_name"
+        [serviceName]="$safeNavigationMigration(service?.service_name)"
         mode="events"
       >
       </cd-service-daemon-list>

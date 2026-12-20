@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Step } from 'carbon-components-angular';
 import { NvmeofService, SubsystemInitiatorRequest } from '~/app/shared/api/nvmeof.service';
 import { FinishedTask } from '~/app/shared/models/finished-task';
@@ -27,6 +27,7 @@ const STEP_LABELS = {
   selector: 'cd-nvmeof-initiators-form',
   templateUrl: './nvmeof-initiators-form.component.html',
   styleUrls: ['./nvmeof-initiators-form.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class NvmeofInitiatorsFormComponent implements OnInit {
@@ -58,13 +59,8 @@ export class NvmeofInitiatorsFormComponent implements OnInit {
       this.group = params.get('group');
     });
     this.allowAllHosts = !this.getDisableAllowAllState();
-    this.route.parent.params.subscribe((params: Params) => {
-      if (params.subsystem_nqn) {
-        this.subsystemNQN = params.subsystem_nqn;
-      }
-    });
     this.route.params.subscribe((params: Params) => {
-      if (!this.subsystemNQN && params.subsystem_nqn) {
+      if (params.subsystem_nqn) {
         this.subsystemNQN = params.subsystem_nqn;
       }
       this.fetchExistingHosts();

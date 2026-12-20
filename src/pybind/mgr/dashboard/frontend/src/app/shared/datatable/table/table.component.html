@@ -864,7 +864,13 @@
           </cds-text-label>
           <ng-template #errorTpl>
             @for (
-              errorKey of formGroup?.get(row?.[identifier] + '-' + column?.prop)?.errors | keyvalue;
+              errorKey of $safeNavigationMigration(
+                formGroup?.get(
+                  $safeNavigationMigration(row?.[identifier]) +
+                    '-' +
+                    $safeNavigationMigration(column?.prop)
+                )?.errors
+              ) | keyvalue;
               track $index
             ) {
               @if (

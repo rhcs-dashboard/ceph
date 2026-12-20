@@ -37,7 +37,7 @@ describe('RgwDaemonResourcePageComponent', () => {
         provide: ActivatedRoute,
         useValue: {
           snapshot: { data: { section: 'overview' } },
-          parent: { data: of({ daemon }) }
+          data: of({ daemon })
         }
       }
     ]

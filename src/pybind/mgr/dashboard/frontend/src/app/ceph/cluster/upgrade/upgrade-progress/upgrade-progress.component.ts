@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { Observable, ReplaySubject, Subscription } from 'rxjs';
 import { NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -22,6 +22,7 @@ import { UpgradeStatusInterface } from '~/app/shared/models/upgrade.interface';
   selector: 'cd-upgrade-progress',
   templateUrl: './upgrade-progress.component.html',
   styleUrls: ['./upgrade-progress.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class UpgradeProgressComponent implements OnInit, OnDestroy {

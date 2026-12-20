@@ -3,7 +3,6 @@ import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
-import { BlockUIModule } from 'ng-block-ui';
 import {
   PlaceholderModule,
   IconModule,
@@ -13,6 +12,7 @@ import {
 } from 'carbon-components-angular';
 
 import { ContextComponent } from '~/app/core/context/context.component';
+import { BlockingOverlayComponent } from '~/app/shared/components/blocking-overlay/blocking-overlay.component';
 import { SharedModule } from '~/app/shared/shared.module';
 import { ErrorComponent } from './error/error.component';
 import { BlankLayoutComponent } from './layouts/blank-layout/blank-layout.component';
@@ -22,7 +22,6 @@ import { NavigationModule } from './navigation/navigation.module';
 
 @NgModule({
   imports: [
-    BlockUIModule.forRoot(),
     CommonModule,
     NavigationModule,
     NgbDropdownModule,
@@ -33,7 +32,8 @@ import { NavigationModule } from './navigation/navigation.module';
     ThemeModule,
     ButtonModule,
     TagModule,
-    ContextComponent
+    ContextComponent,
+    BlockingOverlayComponent
   ],
   exports: [NavigationModule, ContextComponent],
   declarations: [

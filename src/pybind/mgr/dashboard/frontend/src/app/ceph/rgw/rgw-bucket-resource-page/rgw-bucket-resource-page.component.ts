@@ -1,4 +1,11 @@
-import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewEncapsulation } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  OnDestroy,
+  OnInit,
+  ViewEncapsulation,
+  ChangeDetectionStrategy
+} from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 
 import { Subscription } from 'rxjs';
@@ -31,6 +38,7 @@ const DEFAULT_LIFECYCLE_PROGRESS: LifecycleProgress = {
   styleUrls: ['./rgw-bucket-resource-page.component.scss'],
   providers: [CdDatePipe],
   encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class RgwBucketResourcePageComponent implements OnInit, OnDestroy {
@@ -84,7 +92,7 @@ export class RgwBucketResourcePageComponent implements OnInit, OnDestroy {
     this.section = this.route.snapshot.data['section'] ?? '';
 
     this.sub.add(
-      this.route.parent?.paramMap.subscribe((pm: ParamMap) => {
+      this.route.paramMap.subscribe((pm: ParamMap) => {
         this.bid = pm.get('bid') ?? '';
         this.owner = pm.get('owner') ?? '';
         this.updateBucketDetails();

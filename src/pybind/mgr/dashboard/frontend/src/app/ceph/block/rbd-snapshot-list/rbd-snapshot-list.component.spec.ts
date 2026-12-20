@@ -58,10 +58,10 @@ describe('RbdSnapshotListComponent', () => {
     declarations: [
       RbdSnapshotListComponent,
       RbdTabsComponent,
-      MockComponent(RbdSnapshotFormModalComponent),
-      BaseModal
+      MockComponent(RbdSnapshotFormModalComponent)
     ],
     imports: [
+      BaseModal,
       BrowserAnimationsModule,
       ComponentsModule,
       DataTableModule,

@@ -1,0 +1,15 @@
+@if (overlay.active()) {
+  <div
+    class="cd-blocking-overlay"
+    role="alert"
+    aria-live="assertive"
+  >
+    <cds-loading
+      [isActive]="true"
+      [overlay]="true"
+    ></cds-loading>
+    @if (overlay.message()) {
+      <p class="cd-blocking-overlay__message cds--type-body-02">{{ overlay.message() }}</p>
+    }
+  </div>
+}

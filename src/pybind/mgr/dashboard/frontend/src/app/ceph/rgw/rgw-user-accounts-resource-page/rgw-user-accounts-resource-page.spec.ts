@@ -18,35 +18,33 @@ describe('RgwUserAccountsResourcePageComponent', () => {
         {
           provide: ActivatedRoute,
           useValue: {
-            parent: {
-              data: of({
-                account: {
-                  id: 'RGW11111111111111111',
-                  tenant: '',
-                  name: 'account1',
-                  email: 'account1@ceph.com',
-                  quota: {
-                    enabled: false,
-                    check_on_raw: false,
-                    max_size: -1,
-                    max_size_kb: -1,
-                    max_objects: -1
-                  },
-                  bucket_quota: {
-                    enabled: false,
-                    check_on_raw: false,
-                    max_size: -1,
-                    max_size_kb: -1,
-                    max_objects: -1
-                  },
-                  max_users: 1000,
-                  max_roles: 1000,
-                  max_groups: 1000,
-                  max_buckets: 1000,
-                  max_access_keys: 4
-                }
-              })
-            },
+            data: of({
+              account: {
+                id: 'RGW11111111111111111',
+                tenant: '',
+                name: 'account1',
+                email: 'account1@ceph.com',
+                quota: {
+                  enabled: false,
+                  check_on_raw: false,
+                  max_size: -1,
+                  max_size_kb: -1,
+                  max_objects: -1
+                },
+                bucket_quota: {
+                  enabled: false,
+                  check_on_raw: false,
+                  max_size: -1,
+                  max_size_kb: -1,
+                  max_objects: -1
+                },
+                max_users: 1000,
+                max_roles: 1000,
+                max_groups: 1000,
+                max_buckets: 1000,
+                max_access_keys: 4
+              }
+            }),
             snapshot: {
               data: {
                 section: 'overview'

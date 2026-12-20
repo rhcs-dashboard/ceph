@@ -32,7 +32,7 @@
           *cdTableDetail
           [selection]="expandedRow"
           [permissions]="permissions"
-          [group]="expandedRow?.gw_group"
+          [group]="$safeNavigationMigration(expandedRow?.gw_group)"
         >
         </cd-nvmeof-subsystems-details>
       </cd-table>
