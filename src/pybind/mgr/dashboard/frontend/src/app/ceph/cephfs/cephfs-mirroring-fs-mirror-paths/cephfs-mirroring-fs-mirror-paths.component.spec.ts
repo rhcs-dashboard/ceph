@@ -187,9 +187,7 @@ describe('CephfsMirroringFsMirrorPathsComponent', () => {
         {
           provide: ActivatedRoute,
           useValue: {
-            parent: {
-              paramMap: of(convertToParamMap({ fsName: 'test-fs' }))
-            }
+            paramMap: of(convertToParamMap({ fsName: 'test-fs' }))
           }
         },
         {
