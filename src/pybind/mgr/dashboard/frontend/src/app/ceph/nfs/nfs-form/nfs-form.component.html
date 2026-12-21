@@ -109,10 +109,7 @@
               cdRequiredField="Volume"
               id="fs_name"
               (change)="volumeChangeHandler()"
-              [invalid]="
-                nfsForm.controls.fsal.controls.fs_name.invalid &&
-                nfsForm.controls.fsal.controls.fs_name.dirty
-              "
+              [invalid]="fsal.controls.fs_name.invalid && fsal.controls.fs_name.dirty"
               [invalidText]="fsNameError"
               [skeleton]="allFsNames === null"
               i18n
@@ -154,10 +151,7 @@
               label="User"
               cdRequiredField="User"
               id="user_id"
-              [invalid]="
-                nfsForm.controls.fsal.controls.user_id.invalid &&
-                nfsForm.controls.fsal.controls.user_id.dirty
-              "
+              [invalid]="fsal.controls.user_id.invalid && fsal.controls.user_id.dirty"
               [invalidText]="userIdError"
               [skeleton]="allRGWUsers === null"
               i18n

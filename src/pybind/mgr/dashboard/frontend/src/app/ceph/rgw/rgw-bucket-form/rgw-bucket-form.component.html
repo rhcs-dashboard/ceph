@@ -141,12 +141,7 @@
           cdRequiredField="Account user"
           i18n
           >Account user
-          @if (accountusers === null) {
-            <option [ngValue]="null">Loading...</option>
-          }
-          @if (accountusers !== null) {
-            <option value="">-- Select a user --</option>
-          }
+          <option value="">-- Select a user --</option>
           @for (user of accountUsers; track user) {
             <option [value]="user.uid">
               {{ user.uid }}
@@ -700,7 +695,7 @@
             class="textarea-field"
             id="bucket_policy"
             formControlName="bucket_policy"
-            (change)="textAreaOnChange('bucket_policy')"
+            (change)="textAreaOnChange(this.bucketPolicyTextArea)"
             cols="200"
             #bucketPolicyTextArea
           ></textarea>
@@ -786,7 +781,7 @@
               class="textarea-field"
               id="lifecycle"
               formControlName="lifecycle"
-              (change)="textAreaOnChange('lifecycle')"
+              (change)="textAreaOnChange(this.lifecycleTextArea)"
               cols="200"
               #lifecycleTextArea
             ></textarea>

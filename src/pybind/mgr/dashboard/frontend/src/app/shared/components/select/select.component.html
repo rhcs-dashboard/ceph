@@ -59,13 +59,7 @@
       tabindex="0"
       (keydown.enter)="addCustomOption()"
     >
-      <div class="select-menu-item-icon">
-        <i
-          [ngClass]="[icons.tag]"
-          aria-hidden="true"
-        ></i>
-        &nbsp;
-      </div>
+      <div class="select-menu-item-icon">&nbsp;</div>
       <div class="select-menu-item-content">{{ messages.add }} '{{ filter.value }}'</div>
     </div>
   }

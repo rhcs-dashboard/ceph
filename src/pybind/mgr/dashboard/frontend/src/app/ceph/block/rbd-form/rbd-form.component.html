@@ -77,7 +77,7 @@
       <!-- Pool -->
       <div
         class="form-item"
-        (change)="onPoolChange($event.target.value)"
+        (change)="onPoolChange($any($event.target).value)"
       >
         @if (mode === 'editing' || !poolPermission.read) {
           <cds-text-label
@@ -307,7 +307,7 @@
             [showTitle]="false"
             spacingClass="mt-2"
             actionName="Set mode"
-            (action)="onAlertAction($event)"
+            (action)="onAlertAction()"
           >
             You need to set&nbsp;<b>mirror mode</b>&nbsp;in the selected pool to enable mirroring.
           </cd-alert-panel>
@@ -340,7 +340,7 @@
               [showTitle]="false"
               spacingClass="mt-2"
               actionName="Set mode"
-              (action)="onAlertAction($event)"
+              (action)="onAlertAction()"
               i18n
             >
               You need to set mode as&nbsp;<b>Image</b>&nbsp;in the selected pool to enable snapshot

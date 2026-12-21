@@ -86,12 +86,12 @@ export class MultiClusterComponent implements OnInit, OnDestroy {
   poolCapacityLabels: string[] = [];
   poolThroughputLabels: string[] = [];
 
-  capacityValues: string[] = [];
-  iopsValues: string[] = [];
-  throughputValues: string[] = [];
-  poolIOPSValues: string[] = [];
-  poolCapacityValues: string[] = [];
-  poolThroughputValues: string[] = [];
+  capacityValues: [number, string][][] = [];
+  iopsValues: [number, string][][] = [];
+  throughputValues: [number, string][][] = [];
+  poolIOPSValues: [number, string][][] = [];
+  poolCapacityValues: [number, string][][] = [];
+  poolThroughputValues: [number, string][][] = [];
   showDeletionMessage = false;
   isClusterAdded = false;
   selectedQueries: any;
@@ -502,8 +502,8 @@ export class MultiClusterComponent implements OnInit, OnDestroy {
     return labels;
   }
 
-  getQueryValues(query: any, count = this.COUNT_OF_UTILIZATION_CHARTS) {
-    let values = [];
+  getQueryValues(query: any, count = this.COUNT_OF_UTILIZATION_CHARTS): [number, string][][] {
+    const values: [number, string][][] = [];
     for (let i = 0; i < count; i++) {
       if (query[i]) values.push(query[i]?.values);
     }

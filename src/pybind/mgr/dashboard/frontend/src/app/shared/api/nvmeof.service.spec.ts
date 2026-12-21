@@ -372,8 +372,8 @@ describe('NvmeofService', () => {
   describe('createListeners', () => {
     it('should call createListener for each listener in the array', () => {
       const listeners = [
-        { content: 'ceph-node-01', addr: '192.168.1.1' },
-        { content: 'ceph-node-02', addr: '192.168.1.2' }
+        { content: 'ceph-node-01', addr: '192.168.1.1', selected: false },
+        { content: 'ceph-node-02', addr: '192.168.1.2', selected: false }
       ];
 
       service.createListeners('nqn.test', 'default', listeners).subscribe();
@@ -398,7 +398,7 @@ describe('NvmeofService', () => {
     });
 
     it('should call createListener for a single listener', () => {
-      const listeners = [{ content: 'ceph-node-01', addr: '192.168.1.1' }];
+      const listeners = [{ content: 'ceph-node-01', addr: '192.168.1.1', selected: false }];
 
       service.createListeners('nqn.test', 'group1', listeners).subscribe();
 

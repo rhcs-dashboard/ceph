@@ -40,7 +40,7 @@ export class VerticalNavigationComponent implements OnInit {
     this.emitActiveItem.emit(item);
   }
 
-  trackByFn(item: number) {
+  trackByFn(item: string) {
     return item;
   }
 }

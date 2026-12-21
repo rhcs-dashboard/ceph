@@ -29,7 +29,7 @@ import { ActionLabelsI18n, URLVerbs } from '~/app/shared/constants/app.constants
 import { SMB_CONTEXT } from '~/app/shared/constants/smb.constant';
 import { Icons } from '~/app/shared/enum/icons.enum';
 
-import { FormArray, FormControl, UntypedFormControl, Validators } from '@angular/forms';
+import { FormArray, FormControl, FormGroup, UntypedFormControl, Validators } from '@angular/forms';
 import { CdForm } from '~/app/shared/forms/cd-form';
 import { CdFormBuilder } from '~/app/shared/forms/cd-form-builder';
 import { CdFormGroup } from '~/app/shared/forms/cd-form-group';
@@ -453,8 +453,8 @@ export class SmbClusterFormComponent extends CdForm implements OnInit {
     return this.smbForm.get('custom_dns') as FormArray;
   }
 
-  get public_addrs() {
-    return this.smbForm.get('public_addrs') as FormArray;
+  get public_addrs(): FormArray<FormGroup> {
+    return this.smbForm.get('public_addrs') as FormArray<FormGroup>;
   }
 
   addUserGroupSetting() {

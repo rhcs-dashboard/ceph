@@ -49,7 +49,7 @@
                   <div
                     cdsStack
                     orientation="vertical"
-                    gap="2"
+                    [gap]="2"
                   >
                     @if (status.is_paused) {
                       <span
@@ -80,17 +80,16 @@
                     <div
                       cdsStack
                       orientation="vertical"
-                      gap="4"
+                      [gap]="4"
                       class="cds-mt-3"
                     >
                       @if (info.versions.length > 0) {
-                        <div
-                          [cdsTip]="
+                        <cds-tooltip
+                          [description]="
                             ((healthData.mgr_map | mgrSummary)?.total ?? 0) <= 1
-                              ? 'To upgrade, you need minimum 2 mgr service instances.'
+                              ? minMgrTooltip
                               : ''
                           "
-                          i18n-cdsTip
                         >
                           <button
                             cdsButton="primary"
@@ -104,7 +103,7 @@
                           >
                             Upgrade to {{ info.versions[info.versions.length - 1] }}
                           </button>
-                        </div>
+                        </cds-tooltip>
                         <a
                           class="cds--link cds-mb-3"
                           (click)="startUpgradeModal()"
@@ -137,7 +136,7 @@
                       <div
                         cdsStack
                         orientation="vertical"
-                        gap="4"
+                        [gap]="4"
                         class="cds-mt-3"
                       >
                         <button
@@ -157,7 +156,7 @@
                       <div
                         cdsStack
                         orientation="vertical"
-                        gap="4"
+                        [gap]="4"
                         class="cds-mt-3 cds-mb-5"
                       >
                         <span
@@ -354,26 +353,11 @@
   }
 </main>
 
-<ng-template #loadingDetails>
-  @if (!errorMessage) {
-    <div class="w-50">
-      <span
-        class="text-info justify-content-center align-items-center"
-        i18n
-        >Fetching registry information
-        <cds-inline-loading></cds-inline-loading>
-      </span>
-    </div>
-  } @else {
-    <ng-template [ngTemplateOutlet]="upgradeInfoError"></ng-template>
-  }
-</ng-template>
-
 <ng-template #upgradeProgress>
   <div
     cdsStack
     orientation="vertical"
-    gap="4"
+    [gap]="4"
     class="cds-mt-3"
   >
     <h5

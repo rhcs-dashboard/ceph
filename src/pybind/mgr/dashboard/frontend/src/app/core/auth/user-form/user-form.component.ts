@@ -6,7 +6,7 @@ import {
   ViewEncapsulation,
   ChangeDetectionStrategy
 } from '@angular/core';
-import { Validators } from '@angular/forms';
+import { Validators, FormControl } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -72,6 +72,10 @@ export class UserFormComponent extends CdForm implements OnInit {
   passwordexp: boolean = false;
   isSSO = false;
   isAdminRoleProtected: boolean = false;
+
+  get pwdExpirationDateControl(): FormControl {
+    return this.userForm.get('pwdExpirationDate') as FormControl;
+  }
 
   constructor(
     private authService: AuthService,

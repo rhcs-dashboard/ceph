@@ -513,7 +513,8 @@ export class RgwMultisiteDetailsComponent extends CdForm implements OnDestroy, O
     };
   }
 
-  onNodeSelected(node: Node) {
+  onNodeSelected(selected: Node | Node[]) {
+    const node = _.castArray(selected)[0];
     this.metadataTitle = node?.value?.name;
     this.metadata = node?.value?.info;
     this.activeNodeId = node?.value?.id;

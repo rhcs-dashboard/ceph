@@ -29,6 +29,7 @@ export class UpgradeComponent implements OnInit, OnDestroy {
   info$: Observable<UpgradeInfoInterface>;
   permission: Permission;
   healthData$: Observable<any>;
+  minMgrTooltip = $localize`To upgrade, you need minimum 2 mgr service instances.`;
   daemons$: Observable<Daemon[]>;
   fsid$: Observable<any>;
   upgradableVersions: string[];

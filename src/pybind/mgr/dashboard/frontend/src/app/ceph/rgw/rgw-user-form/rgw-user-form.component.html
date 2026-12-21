@@ -134,7 +134,7 @@
       <cds-checkbox
         formControlName="show_tenant"
         id="show_tenant"
-        [readonly]="true"
+        [readOnly]="true"
         (checkedChange)="updateFieldsWhenTenanted()"
         >Show Tenant
       </cds-checkbox>
@@ -192,7 +192,7 @@
           formControlName="display_name"
           name="display_name"
           id="display_name"
-          [invalid]="userForm.showError('display_name', formDir)"
+          [invalid]="userForm.showError('display_name', frm)"
         />
       </cds-text-label>
       <ng-template #displayNameError>
@@ -884,7 +884,7 @@
                 >The value is not valid.</span
               >
             }
-            @if (userForm.showError('user_quota_max_size', formDir, 'pattern')) {
+            @if (userForm.showError('user_quota_max_size', frm, 'pattern')) {
               <span
                 class="invalid-feedback"
                 i18n
@@ -1020,7 +1020,7 @@
                 >The value is not valid.</span
               >
             }
-            @if (userForm.showError('bucket_quota_max_size', formDir, 'pattern')) {
+            @if (userForm.showError('bucket_quota_max_size', frm, 'pattern')) {
               <span
                 class="invalid-feedback"
                 i18n

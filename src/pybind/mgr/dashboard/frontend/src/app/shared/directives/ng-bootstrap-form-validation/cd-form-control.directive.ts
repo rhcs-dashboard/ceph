@@ -50,8 +50,6 @@ export function controlPath(name: string, parent: ControlContainer): string[] {
 export class CdFormControlDirective {
   @Input()
   formControlName: string;
-  @Input()
-  formControl: string;
 
   @HostBinding('class.is-valid')
   get validClass() {

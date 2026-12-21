@@ -61,7 +61,7 @@
 >
   <div
     [cdsStack]="'horizontal'"
-    gap="4"
+    [gap]="4"
   >
     @if (row.auth === authType.NO_AUTH) {
       <cd-icon type="warning"></cd-icon>
@@ -78,7 +78,7 @@
 >
   <div
     [cdsStack]="'horizontal'"
-    gap="4"
+    [gap]="4"
   >
     @if (row.enable_ha) {
       <cd-icon type="success"></cd-icon>

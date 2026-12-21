@@ -38,6 +38,8 @@ import {
   NfsClusterFormValue,
   Placement
 } from '../nfs.constant';
+import { ListItem } from 'carbon-components-angular';
+import _ from 'lodash';
 
 @Component({
   selector: 'cd-nfs-cluster-form',
@@ -311,8 +313,8 @@ export class NfsClusterFormComponent extends CdForm implements OnInit {
     this.bind_addrs.removeAt(index);
   }
 
-  multiSelector(event: ComboBoxContent[], field: Placement.Host | Placement.IngressHost) {
-    const values = event.map((item) => item.content);
+  multiSelector(event: ListItem | ListItem[], field: Placement.Host | Placement.IngressHost) {
+    const values = _.castArray(event).map((item) => item.content);
     switch (field) {
       case Placement.Host:
         this.selectedHosts = values;

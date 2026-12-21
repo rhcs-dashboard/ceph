@@ -1,5 +1,5 @@
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
-import { Icons } from '~/app/shared/enum/icons.enum';
+import { IconSize, Icons } from '~/app/shared/enum/icons.enum';
 
 @Component({
   selector: 'cd-rgw-sync-primary-zone',
@@ -10,6 +10,7 @@ import { Icons } from '~/app/shared/enum/icons.enum';
 })
 export class RgwSyncPrimaryZoneComponent {
   icons = Icons;
+  iconSize = IconSize;
 
   @Input()
   realm: string;

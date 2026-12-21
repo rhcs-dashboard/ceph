@@ -26,7 +26,7 @@
         <cds-select
           formControlName="selectedZonegroup"
           [disabled]="action === actionLabels.EDIT ? true : null"
-          (change)="onZoneGroupChange($event.target.value)"
+          (change)="onZoneGroupChange($any($event.target).value)"
           label="Zonegroup"
           i18n
           >Zonegroup
@@ -265,7 +265,7 @@
             <cds-select
               formControlName="placementTarget"
               name="placementTarget"
-              (change)="getZonePlacementData($event.target.value)"
+              (change)="getZonePlacementData($any($event.target).value)"
               label="Placement targets"
               i18n
               >Placement targets
@@ -342,7 +342,7 @@
             <div class="form-item">
               <cds-select
                 formControlName="storageClass"
-                (change)="getStorageClassData($event.target.value)"
+                (change)="getStorageClassData($any($event.target).value)"
                 label="Storage class"
                 i18n
                 >Storage class

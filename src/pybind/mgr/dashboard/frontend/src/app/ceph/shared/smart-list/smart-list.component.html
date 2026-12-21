@@ -32,14 +32,16 @@
           <ng-container ngbNavItem>
             <a ngbNavLink>{{ device.value.device }} ({{ device.value.identifier }})</a>
             <ng-template ngbNavContent>
-              @if (device.value.error) {
+              @let result = device.value;
+              @let dataResult = asDataResult(result);
+              @if (isErrorResult(result)) {
                 <cd-alert-panel
                   id="alert-error"
                   type="warning"
-                  >{{ device.value.userMessage }}</cd-alert-panel
+                  >{{ result.userMessage }}</cd-alert-panel
                 >
               } @else {
-                @if (device.value.info?.smart_status | pipeFunction: isEmpty) {
+                @if (dataResult.info?.smart_status | pipeFunction: isEmpty) {
                   <cd-alert-panel
                     id="alert-self-test-unknown"
                     size="slim"
@@ -51,7 +53,7 @@
                   >
                 } @else {
                   <!-- HDD/NVMe self test -->
-                  @if (device.value.info.smart_status.passed) {
+                  @if (dataResult.info.smart_status.passed) {
                     <cd-alert-panel
                       id="alert-self-test-passed"
                       size="slim"
@@ -75,8 +77,8 @@
                 }
               }
               @if (
-                !(device.value.info | pipeFunction: isEmpty) ||
-                !(device.value.smart | pipeFunction: isEmpty)
+                !(dataResult.info | pipeFunction: isEmpty) ||
+                !(dataResult.smart | pipeFunction: isEmpty)
               ) {
                 <nav
                   ngbNav
@@ -90,13 +92,13 @@
                       >Device Information</a
                     >
                     <ng-template ngbNavContent>
-                      @if (!(device.value.info | pipeFunction: isEmpty)) {
+                      @if (!(dataResult.info | pipeFunction: isEmpty)) {
                         <cd-table-key-value
                           [renderObjects]="true"
-                          [data]="device.value.info"
+                          [data]="dataResult.info"
                         ></cd-table-key-value>
                       }
-                      @if (device.value.info | pipeFunction: isEmpty) {
+                      @if (dataResult.info | pipeFunction: isEmpty) {
                         <cd-alert-panel
                           id="alert-device-info-unavailable"
                           type="info"
@@ -113,31 +115,31 @@
                       >SMART</a
                     >
                     <ng-template ngbNavContent>
-                      @if (device.value.smart?.attributes) {
+                      @if (dataResult.smart?.attributes) {
                         <cd-table
-                          [data]="device.value.smart.attributes.table"
+                          [data]="dataResult.smart.attributes.table"
                           updateSelectionOnRefresh="never"
                           [columns]="smartDataColumns"
                         ></cd-table>
                       }
-                      @if (device.value.smart?.scsi_error_counter_log) {
+                      @if (dataResult.smart?.scsi_error_counter_log) {
                         <cd-table-key-value
                           [renderObjects]="true"
-                          [data]="device.value.smart"
+                          [data]="dataResult.smart"
                           updateSelectionOnRefresh="never"
                         ></cd-table-key-value>
                       }
-                      @if (device.value.smart?.nvmeData) {
+                      @if (dataResult.smart?.nvmeData) {
                         <cd-table-key-value
                           [renderObjects]="true"
-                          [data]="device.value.smart.nvmeData"
+                          [data]="dataResult.smart.nvmeData"
                           updateSelectionOnRefresh="never"
                         ></cd-table-key-value>
                       }
                       @if (
-                        !device.value.smart?.attributes &&
-                        !device.value.smart?.nvmeData &&
-                        !device.value.smart?.scsi_error_counter_log
+                        !dataResult.smart?.attributes &&
+                        !dataResult.smart?.nvmeData &&
+                        !dataResult.smart?.scsi_error_counter_log
                       ) {
                         <cd-alert-panel
                           id="alert-device-smart-data-unavailable"

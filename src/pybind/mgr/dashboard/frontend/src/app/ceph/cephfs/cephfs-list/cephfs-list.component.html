@@ -25,7 +25,7 @@
     [columns]="columns"
     (fetchData)="loadFilesystems($event)"
     identifier="id"
-    forceIdentifier="true"
+    [forceIdentifier]="true"
     selectionType="single"
     [hasDetails]="true"
     (setExpandedRow)="setExpandedRow($event)"

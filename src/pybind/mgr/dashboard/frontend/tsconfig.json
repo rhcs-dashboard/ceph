@@ -30,7 +30,7 @@
     "allowJs": true
   },
   "angularCompilerOptions": {
-    "strictTemplates": false
+    "strictTemplates": true
   },
   "ts-node": {
     "compilerOptions": {

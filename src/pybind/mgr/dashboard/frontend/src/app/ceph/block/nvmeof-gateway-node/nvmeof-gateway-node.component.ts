@@ -83,7 +83,7 @@ export class NvmeofGatewayNodeComponent implements OnInit, OnDestroy, OnChanges 
   hosts: Host[] = [];
   isLoadingHosts = false;
   tableActions: CdTableAction[] = [];
-  selectionType: 'single' | 'multiClick' | 'none' = 'single';
+  selectionType: 'single' | 'multiClick' = 'single';
 
   selection = new CdTableSelection();
   icons = Icons;

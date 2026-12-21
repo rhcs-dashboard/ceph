@@ -55,7 +55,7 @@ export class InventoryDevicesComponent implements OnInit, OnDestroy {
   @Input() diskType = '';
 
   // Show filters for these columns, specify empty array to disable
-  @Input() filterColumns = [
+  @Input() filterColumns: (string | number)[] = [
     'hostname',
     'human_readable_type',
     'available',
@@ -65,7 +65,7 @@ export class InventoryDevicesComponent implements OnInit, OnDestroy {
   ];
 
   // Device table row selection type
-  @Input() selectionType: string = undefined;
+  @Input() selectionType: 'single' | 'multiClick' | 'singleRadio' = undefined;
 
   // Enable the shared cd-table search field (Physical Disks page).
   // Kept off by default so OSD device-selection flows stay filter-driven.

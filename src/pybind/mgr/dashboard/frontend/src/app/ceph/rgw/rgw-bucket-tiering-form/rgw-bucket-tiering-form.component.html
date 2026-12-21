@@ -12,19 +12,6 @@
 
   <ng-container *cdFormLoading="loading">
     <section cdsModalContent>
-      @if ((snapScheduleModuleStatus$ | async) === false) {
-        <cd-alert-panel
-          type="info"
-          spacingClass="mb-3"
-          i18n
-          class="align-items-center"
-          actionName="Enable"
-          (action)="enableSnapshotSchedule()"
-        >
-          In order to access the snapshot scheduler feature, the snap_scheduler module must be
-          enabled
-        </cd-alert-panel>
-      }
       @if (storageClassList?.length === 0 && isStorageClassFetched) {
         <cd-alert-panel
           type="info"
@@ -156,7 +143,7 @@
             <div class="cds-mb-4">
               All the tags must exist in the object's tag set for the rule to apply.
             </div>
-            @for (tags of tags.controls; track tags; let i = $index) {
+            @for (tag of tags.controls; track tag; let i = $index) {
               <ng-container formArrayName="tags">
                 <ng-container [formGroupName]="i">
                   <div
@@ -166,10 +153,7 @@
                     <div cdsCol>
                       <cds-text-label
                         labelInputID="Key"
-                        [invalid]="
-                          !tieringForm.controls['tags'].controls[i].controls['Key'].valid &&
-                          tieringForm.controls['tags'].controls[i].controls['Key'].dirty
-                        "
+                        [invalid]="!tag.controls['Key'].valid && tag.controls['Key'].dirty"
                         [invalidText]="tagKeyError"
                         i18n
                         >Name of the object key
@@ -179,10 +163,7 @@
                           placeholder="Enter name of the object key"
                           formControlName="Key"
                           i18n-placeholder
-                          [invalid]="
-                            tieringForm.controls['tags'].controls[i].controls['Key'].invalid &&
-                            tieringForm.controls['tags'].controls[i].controls['Key'].dirty
-                          "
+                          [invalid]="tag.controls['Key'].invalid && tag.controls['Key'].dirty"
                         />
                       </cds-text-label>
                       <ng-template #tagKeyError>
@@ -192,10 +173,7 @@
                     <div cdsCol>
                       <cds-text-label
                         labelInputID="Value"
-                        [invalid]="
-                          !tieringForm.controls['tags'].controls[i].controls['Value'].valid &&
-                          tieringForm.controls['tags'].controls[i].controls['Value'].dirty
-                        "
+                        [invalid]="!tag.controls['Value'].valid && tag.controls['Value'].dirty"
                         [invalidText]="tagValueError"
                         i18n
                         >Value of the tag
@@ -205,10 +183,7 @@
                           placeholder="Enter value of the tag"
                           formControlName="Value"
                           i18n-placeholder
-                          [invalid]="
-                            tieringForm.controls['tags'].controls[i].controls['Value'].invalid &&
-                            tieringForm.controls['tags'].controls[i].controls['Value'].dirty
-                          "
+                          [invalid]="tag.controls['Value'].invalid && tag.controls['Value'].dirty"
                         />
                       </cds-text-label>
                       <ng-template #tagValueError>

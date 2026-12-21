@@ -46,6 +46,10 @@ export class RbdConfigurationFormComponent implements OnInit {
   configurationType = RbdConfigurationType;
   sectionVisibility: { [key: string]: boolean } = {};
 
+  get configuration(): CdFormGroup {
+    return this.form.get('configuration') as CdFormGroup;
+  }
+
   constructor(
     public formatterService: FormatterService,
     public rbdConfigurationService: RbdConfigurationService

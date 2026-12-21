@@ -77,7 +77,7 @@ export class NvmeofSubsystemsStepOneComponent implements OnInit, TearsheetStep {
           : existingListeners?.listeners || [];
         const consumedHosts = new Set(listeners.map((l: any) => l.host_name));
         this.hosts = nvmeofGwNodes
-          .map((h) => ({ content: h.hostname, addr: h.addr }))
+          .map((h) => ({ content: h.hostname, addr: h.addr, selected: false }))
           .filter((h) => !consumedHosts.has(h.content));
       }
     );

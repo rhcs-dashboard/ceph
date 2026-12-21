@@ -94,7 +94,7 @@
       <cd-date-time-picker
         name="Start Date"
         helperText="The time zone is assumed to be UTC"
-        [control]="snapScheduleForm.get('startDate')"
+        [control]="startDate"
         [disabled]="isEdit"
       ></cd-date-time-picker>
       @if (snapScheduleForm.showError('startDate', formDir, 'required')) {
@@ -184,7 +184,7 @@
                 [label]="'Retention policy'"
                 [min]="1"
                 [invalid]="
-                  snapScheduleForm.controls['retentionPolicies'].controls[i].invalid &&
+                  retentionPolicies.controls[i].invalid &&
                   snapScheduleForm.controls['retentionPolicies'].dirty
                 "
                 [invalidText]="retentionPolicyError"
@@ -221,7 +221,7 @@
             </div>
           </div>
           <ng-template #retentionPolicyError>
-            @if (snapScheduleForm.controls['retentionPolicies'].controls[i].invalid) {
+            @if (retentionPolicies.controls[i].invalid) {
               <span
                 class="invalid-feedback"
                 i18n

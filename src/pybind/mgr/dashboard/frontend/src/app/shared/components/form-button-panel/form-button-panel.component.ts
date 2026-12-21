@@ -8,7 +8,7 @@ import {
   ViewChild,
   ChangeDetectionStrategy
 } from '@angular/core';
-import { UntypedFormGroup, NgForm } from '@angular/forms';
+import { UntypedFormGroup, NgForm, FormGroupDirective } from '@angular/forms';
 
 import { ActionLabelsI18n } from '~/app/shared/constants/app.constants';
 import { ModalService } from '~/app/shared/services/modal.service';
@@ -33,7 +33,7 @@ export class FormButtonPanelComponent implements OnInit {
   backActionEvent = new EventEmitter();
 
   @Input()
-  form: UntypedFormGroup | NgForm;
+  form: UntypedFormGroup | NgForm | FormGroupDirective;
   @Input()
   showSubmit = true;
   @Input()

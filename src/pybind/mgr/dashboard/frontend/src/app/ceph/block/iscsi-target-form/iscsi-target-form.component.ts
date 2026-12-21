@@ -1,5 +1,5 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { UntypedFormArray, UntypedFormControl, Validators } from '@angular/forms';
+import { FormArray, UntypedFormArray, UntypedFormControl, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -413,8 +413,8 @@ export class IscsiTargetFormComponent extends CdForm implements OnInit {
   }
 
   // Initiators
-  get initiators() {
-    return this.targetForm.get('initiators') as UntypedFormArray;
+  get initiators(): FormArray<CdFormGroup> {
+    return this.targetForm.get('initiators') as FormArray<CdFormGroup>;
   }
 
   addInitiator() {
@@ -555,8 +555,8 @@ export class IscsiTargetFormComponent extends CdForm implements OnInit {
   }
 
   // Groups
-  get groups() {
-    return this.targetForm.get('groups') as UntypedFormArray;
+  get groups(): FormArray<CdFormGroup> {
+    return this.targetForm.get('groups') as FormArray<CdFormGroup>;
   }
 
   addGroup() {

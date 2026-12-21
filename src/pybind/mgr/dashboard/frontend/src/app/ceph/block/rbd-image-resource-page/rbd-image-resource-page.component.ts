@@ -7,6 +7,7 @@ import { CdDatePipe } from '~/app/shared/pipes/cd-date.pipe';
 import { DimlessBinaryPipe } from '~/app/shared/pipes/dimless-binary.pipe';
 import { DimlessPipe } from '~/app/shared/pipes/dimless.pipe';
 import { RbdConfigurationService } from '~/app/shared/services/rbd-configuration.service';
+import { RbdFormResponseModel } from '../rbd-form/rbd-form-response.model';
 import { RbdFormModel } from '../rbd-form/rbd-form.model';
 import { RbdConfigurationEntry } from '~/app/shared/models/configuration';
 import { RbdImageResourceStateService } from '../../../shared/services/rbd-image-resource-state.service';
@@ -22,7 +23,7 @@ export class RbdImageResourcePageComponent implements OnInit, OnDestroy {
   private sub = new Subscription();
 
   section = '';
-  selection: RbdFormModel;
+  selection: RbdFormResponseModel;
   notFound = false;
   isOverviewLoading = true;
   overviewFields: OverviewField[] = [];
@@ -76,7 +77,7 @@ export class RbdImageResourcePageComponent implements OnInit, OnDestroy {
       return;
     }
 
-    this.selection = image;
+    this.selection = image as RbdFormResponseModel;
     this.enrichConfiguration(this.selection);
     this.overviewFields = this.buildOverviewFields(image);
     this.rbdDashboardUrl = `rbd-details?var-pool=${image.pool_name}&var-image=${image.name}`;

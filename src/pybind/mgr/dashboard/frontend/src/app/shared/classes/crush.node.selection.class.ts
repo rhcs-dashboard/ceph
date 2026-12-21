@@ -5,6 +5,7 @@ import _ from 'lodash';
 import { CrushNode } from '../models/crush-node';
 import { CrushFailureDomains } from '../models/erasure-code-profile';
 import { CdForm } from '../forms/cd-form';
+import { ListItem } from 'carbon-components-angular';
 
 export class CrushNodeSelectionClass extends CdForm {
   private nodes: CrushNode[] = [];
@@ -16,7 +17,7 @@ export class CrushNodeSelectionClass extends CdForm {
     device: AbstractControl;
   };
 
-  buckets: CrushNode[] = [];
+  buckets: Array<CrushNode & ListItem> = [];
   failureDomains: { [type: string]: CrushNode[] } = {};
   failureDomainKeys: string[] = [];
   devices: string[] = [];

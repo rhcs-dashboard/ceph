@@ -39,7 +39,7 @@ export class DateTimePickerComponent implements OnInit {
     time: string;
     ampm: string;
   };
-  date: { [key: number]: string }[] = [];
+  date: (string | Date)[] = [];
   time: string;
   ampm: string;
   sub: Subscription;
@@ -61,9 +61,7 @@ export class DateTimePickerComponent implements OnInit {
     if (!mom.isValid() || (!this.disabled && mom.isBefore(moment()))) {
       mom = moment();
     }
-    if (this.defaultDate) {
-      this.date.push([]);
-    } else {
+    if (!this.defaultDate) {
       this.date.push(mom.format('YYYY-MM-DD'));
     }
 

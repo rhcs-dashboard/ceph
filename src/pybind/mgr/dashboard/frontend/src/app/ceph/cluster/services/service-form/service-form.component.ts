@@ -9,7 +9,7 @@ import {
   ViewChild,
   ChangeDetectionStrategy
 } from '@angular/core';
-import { AbstractControl, UntypedFormControl, Validators } from '@angular/forms';
+import { AbstractControl, UntypedFormControl, Validators, FormControl } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { NgbTypeahead } from '@ng-bootstrap/ng-bootstrap';
@@ -140,9 +140,13 @@ export class ServiceFormComponent extends CdForm implements OnInit {
     { value: QatOptions.none, label: 'None' }
   ];
   open: boolean = false;
-  hostsAndLabels$: Observable<{ hosts: { content: string }[]; labels: { content: string }[] }>;
+  hostsAndLabels$: Observable<{ hosts: ListItem[]; labels: ListItem[] }>;
   currentCertificate: CephServiceCertificate = null;
   currentSpecCertificateSource: string = null;
+
+  formControlFor(controlName: string): FormControl {
+    return this.serviceForm.get(controlName) as FormControl;
+  }
 
   constructor(
     public actionLabels: ActionLabelsI18n,
@@ -771,8 +775,8 @@ export class ServiceFormComponent extends CdForm implements OnInit {
       labels: this.hostService.getLabels()
     }).pipe(
       map(({ hosts, labels }) => ({
-        hosts: hosts.map((host: Host) => ({ content: host['hostname'] })),
-        labels: labels.map((label: string) => ({ content: label }))
+        hosts: hosts.map((host: Host) => ({ content: host['hostname'], selected: false })),
+        labels: labels.map((label: string) => ({ content: label, selected: false }))
       }))
     );
     this.poolService.getList().subscribe((resp: Pool[]) => {

@@ -6,7 +6,7 @@ export type OverviewFieldStatusType = 'success' | 'warning' | 'danger' | 'info';
 export type OverviewFieldStatus = OverviewFieldStatusType | null | undefined;
 
 export interface OverviewStatusMeta {
-  icon: string;
+  icon: keyof typeof ICON_TYPE;
   textClass: string;
 }
 
@@ -35,7 +35,7 @@ const OVERVIEW_STATUS_MAP: Record<OverviewFieldStatusType, OverviewStatusMeta> =
   standalone: false
 })
 export class OverviewStatusPipe implements PipeTransform {
-  transform(status: OverviewFieldStatus): OverviewStatusMeta {
+  transform(status: OverviewFieldStatus | string): OverviewStatusMeta {
     const normalizedStatus: OverviewFieldStatusType =
       status === 'success' || status === 'warning' || status === 'danger' ? status : 'info';
 

@@ -24,6 +24,7 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import { LoadingStatus } from '~/app/shared/forms/cd-form';
 import { RgwUserAccountsService } from '~/app/shared/api/rgw-user-accounts.service';
+import { TextAreaJsonFormatterService } from '~/app/shared/services/text-area-json-formatter.service';
 
 describe('RgwBucketFormComponent', () => {
   let component: RgwBucketFormComponent;
@@ -62,6 +63,22 @@ describe('RgwBucketFormComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should format the bucket policy textarea on change', () => {
+    getPlacementTargetsSpy.and.returnValue(
+      observableOf({ zonegroup: 'default', placement_targets: [] })
+    );
+    enumerateSpy.and.returnValue(observableOf([]));
+    accountListSpy.and.returnValue(observableOf([]));
+    const formatSpy = spyOn(TestBed.inject(TextAreaJsonFormatterService), 'format');
+    fixture.detectChanges();
+    formatSpy.calls.reset();
+
+    const textArea = fixture.debugElement.query(By.css('#bucket_policy')).nativeElement;
+    textArea.dispatchEvent(new Event('change'));
+
+    expect(formatSpy).toHaveBeenCalledWith(component.bucketPolicyTextArea);
   });
 
   describe('bucketNameValidator', () => {

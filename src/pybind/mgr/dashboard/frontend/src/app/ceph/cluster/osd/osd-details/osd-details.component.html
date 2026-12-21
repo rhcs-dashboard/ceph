@@ -72,7 +72,7 @@
         @if (osd?.details) {
           <cd-table-performance-counter
             serviceType="osd"
-            [serviceId]="osd?.id"
+            [serviceId]="osd?.id?.toString()"
           >
           </cd-table-performance-counter>
         }

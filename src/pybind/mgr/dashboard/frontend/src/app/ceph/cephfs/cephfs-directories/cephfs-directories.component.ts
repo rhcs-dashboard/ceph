@@ -111,7 +111,8 @@ export class CephfsDirectoriesComponent implements OnInit, OnChanges {
     private treeViewService: TreeViewService
   ) {}
 
-  async selectNode(node: Node) {
+  async selectNode(selected: Node | Node[]) {
+    const node = _.castArray(selected)[0];
     this.selectedDir = this.getDirectory(node);
     if (node.id === '/') {
       return;

@@ -40,7 +40,7 @@ import { Icons } from '~/app/shared/enum/icons.enum';
 })
 export class SubmitButtonComponent implements OnInit {
   @Input()
-  form: UntypedFormGroup | NgForm;
+  form: UntypedFormGroup | NgForm | FormGroupDirective;
 
   @Input()
   type = 'submit';

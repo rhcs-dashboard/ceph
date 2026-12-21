@@ -95,8 +95,8 @@ export class SmbDomainSettingModalComponent extends CdForm implements OnInit {
     this.closeModal();
   }
 
-  get join_sources() {
-    return this.domainSettingsForm.get('join_sources') as FormArray;
+  get join_sources(): FormArray<FormGroup> {
+    return this.domainSettingsForm.get('join_sources') as FormArray<FormGroup>;
   }
 
   newJoinSource(joinSource?: JoinSource) {

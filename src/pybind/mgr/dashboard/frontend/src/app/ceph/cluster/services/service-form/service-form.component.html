@@ -14,7 +14,7 @@
   </cds-modal-header>
   <section
     cdsModalContent
-    hasForm="true"
+    [hasForm]="true"
   >
     <form
       #frm="ngForm"
@@ -84,7 +84,7 @@
             serviceForm.controls.service_type.invalid && serviceForm.controls.service_type.dirty
           "
           [invalidText]="invalidServiceTypeError"
-          (change)="onServiceTypeChange($event.target.value)"
+          (change)="onServiceTypeChange($any($event.target).value)"
         >
           <option
             i18n
@@ -392,7 +392,7 @@
             id="placement"
             formControlName="placement"
             label="Placement"
-            (change)="onPlacementChange($event.target.value)"
+            (change)="onPlacementChange($any($event.target).value)"
           >
             <option
               i18n
@@ -2269,14 +2269,13 @@
       size="md"
       [description]="description"
       (filesChange)="fileUpload($event, controlName)"
-      (removeFile)="clearText()"
     ></cds-file-uploader>
     <textarea
       cdsTextArea
       [id]="controlName"
       [theme]="'dark'"
       [placeholder]="placeholder"
-      [formControl]="serviceForm.controls[controlName]"
+      [formControl]="formControlFor(controlName)"
       cols="50"
       rows="5"
       [invalid]="

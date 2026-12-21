@@ -1,7 +1,7 @@
 <cds-clickable-tile (click)="tileClick.emit()">
   <div
     cdsStack="vertical"
-    gap="5"
+    [gap]="5"
   >
     <div>
       <p class="cds--type-heading-compact-01">{{ title }}</p>
@@ -9,7 +9,7 @@
     </div>
     <cd-icon
       [type]="icon"
-      size="24"
+      [size]="iconSize.size24"
     ></cd-icon>
   </div>
 </cds-clickable-tile>

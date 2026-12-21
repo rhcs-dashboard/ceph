@@ -1,3 +1,5 @@
+import { RgwRateLimitConfig } from './rgw-rate-limit';
+
 export interface Key {
   access_key: string;
   active: boolean;
@@ -89,6 +91,7 @@ export interface KeyRow {
 export type ExtendedRgwUser = RgwUser & {
   account?: { id?: string; name?: string; tenant?: string };
   managed_user_policies?: string[];
+  user_ratelimit?: RgwRateLimitConfig;
 };
 
 export const RGW_MAX_BUCKETS_MAP: Record<string, string> = {

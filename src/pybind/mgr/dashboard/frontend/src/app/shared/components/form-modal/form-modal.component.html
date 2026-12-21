@@ -30,7 +30,7 @@
           @if (field.type === 'text') {
             <cds-text-label
               [labelInputID]="field.name"
-              [invalid]="getError(field)"
+              [invalid]="!!getError(field)"
               [invalidText]="getError(field)"
               [cdRequiredField]="field?.required === true ? field.label : ''"
               i18n
@@ -42,14 +42,14 @@
                 [id]="field.name"
                 [name]="field.name"
                 [formControlName]="field.name"
-                [invalid]="getError(field)"
+                [invalid]="!!getError(field)"
                 autofocus
               />
             </cds-text-label>
           }
           @if (field.type === 'number') {
             <cds-number
-              [invalid]="getError(field)"
+              [invalid]="!!getError(field)"
               [invalidText]="getError(field)"
               [label]="field.label"
               [cdRequiredField]="field?.required === true ? field.label : ''"
@@ -61,7 +61,7 @@
           @if (field.type === 'binary') {
             <cds-text-label
               [labelInputID]="field.name"
-              [invalid]="getError(field)"
+              [invalid]="!!getError(field)"
               [invalidText]="getError(field)"
               [cdRequiredField]="field?.required === true ? field.label : ''"
               i18n
@@ -80,12 +80,9 @@
           @if (field.type === 'select') {
             <cds-select
               [label]="field.label"
-              [for]="field.name"
               [id]="field.name"
               [formControlName]="field.name"
-              [options]="field?.typeConfig?.options"
-              [placeholder]="field?.typeConfig?.placeholder"
-              [invalid]="getError(field)"
+              [invalid]="!!getError(field)"
               [invalidText]="getError(field)"
               [cdRequiredField]="field?.required === true ? field.label : ''"
               i18n
@@ -108,11 +105,10 @@
               type="multi"
               selectionFeedback="top-after-reopen"
               [label]="field.label"
-              [for]="field.name"
               [formControlName]="field.name"
               itemValueKey="content"
               [id]="field.name"
-              [invalid]="getError(field)"
+              [invalid]="!!getError(field)"
               [invalidText]="getError(field)"
               [appendInline]="false"
               cdDynamicInputCombobox

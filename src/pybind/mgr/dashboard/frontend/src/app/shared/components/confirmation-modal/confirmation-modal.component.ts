@@ -43,7 +43,7 @@ export class ConfirmationModalComponent extends BaseModal implements OnInit, OnD
     @Optional() @Inject('bodyData') public bodyData?: object,
     @Optional() @Inject('onCancel') public onCancel?: Function,
     @Optional() @Inject('bodyContext') public bodyContext?: object,
-    @Optional() @Inject('submitBtnType') public submitBtnType: string = 'primary',
+    @Optional() @Inject('submitBtnType') public submitBtnType: 'primary' | 'danger' = 'primary',
     @Optional() @Inject('showSubmit') public showSubmit = true,
     @Optional() @Inject('showCancel') public showCancel = true
   ) {

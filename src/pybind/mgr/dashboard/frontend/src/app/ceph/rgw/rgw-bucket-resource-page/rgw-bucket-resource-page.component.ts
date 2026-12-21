@@ -10,7 +10,7 @@ import { ActivatedRoute, ParamMap } from '@angular/router';
 
 import { Subscription } from 'rxjs';
 import { finalize } from 'rxjs/operators';
-import { ContentSwitcherOption } from 'carbon-components-angular';
+import { ContentSwitcherOption, SnippetType, TagType } from 'carbon-components-angular';
 
 import { RgwBucketService } from '~/app/shared/api/rgw-bucket.service';
 import { Bucket } from '../models/rgw-bucket';
@@ -52,8 +52,9 @@ export class RgwBucketResourcePageComponent implements OnInit, OnDestroy {
 
   lifecycleProgress: LifecycleProgress = { ...DEFAULT_LIFECYCLE_PROGRESS };
   lifecycleContentSwitcherSelectedIndex = 0;
-  lifecycleContentSwitcherSelectionMode = 'single' as const;
-  lifecycleProgressMap = new Map<string, { description: string; color: string }>([
+  readonly snippetType = SnippetType;
+  lifecycleContentSwitcherSelectionMode = 'automatic' as const;
+  lifecycleProgressMap = new Map<string, { description: string; color: TagType }>([
     ['UNINITIAL', { description: $localize`The process has not run yet`, color: 'cool-gray' }],
     ['PROCESSING', { description: $localize`The process is currently running`, color: 'cyan' }],
     ['COMPLETE', { description: $localize`The process has completed`, color: 'green' }]

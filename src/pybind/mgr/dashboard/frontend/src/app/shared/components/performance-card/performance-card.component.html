@@ -14,7 +14,7 @@
       @if (!prometheusEmptyState && !storageEmptyState) {
         <div
           cdsStack="horizontal"
-          gap="2"
+          [gap]="2"
         >
           <cd-time-picker
             [dropdownSize]="'sm'"

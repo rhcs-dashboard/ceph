@@ -1,5 +1,5 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { BaseModal } from 'carbon-components-angular';
+import { BaseModal, ListItem } from 'carbon-components-angular';
 import { FormControl, Validators } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { RgwRealmService } from '~/app/shared/api/rgw-realm.service';
@@ -117,8 +117,8 @@ export class RgwMultisiteImportComponent extends BaseModal implements OnInit {
     });
   }
 
-  multiSelector(event: ComboBoxItem[]) {
-    this.selectedHosts = event.map((host: ComboBoxItem) => host.content);
+  multiSelector(event: ListItem | ListItem[]) {
+    this.selectedHosts = _.castArray(event).map((host) => host.content);
   }
 
   onSubmit() {

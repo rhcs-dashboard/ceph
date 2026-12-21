@@ -16,7 +16,6 @@
     [extraFilterableColumns]="filters"
     identifier="fingerprint"
     [forceIdentifier]="true"
-    [customCss]="customCss"
     selectionType="single"
     [hasDetails]="true"
     (setExpandedRow)="setExpandedRow($event)"
@@ -37,10 +36,7 @@
         [hideEmpty]="true"
         [appendParentKey]="false"
         [data]="expandedRow"
-        [customCss]="customCss"
         [autoReload]="false"
-        [showMultiLineText]="true"
-        [multilineTextKeys]="multilineTextKeys"
       >
       </cd-table-key-value>
     } @else if (expandedRow?.alert_count > 1) {
@@ -53,8 +49,6 @@
         columnMode="flex"
         [toolHeader]="false"
         [hasDetails]="false"
-        [showMultiLineText]="true"
-        [multilineTextKeys]="multilineTextKeys"
         [scrollable]="false"
       >
       </cd-table>

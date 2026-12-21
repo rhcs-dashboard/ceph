@@ -52,6 +52,7 @@ import { MonitorService } from '~/app/shared/api/monitor.service';
 import { ModalCdsService } from '~/app/shared/services/modal-cds.service';
 import { Permissions } from '~/app/shared/models/permissions';
 import { FROM_STORAGE_CLASS } from './../../rgw/models/rgw-storage-class.model';
+import { ListItem } from 'carbon-components-angular';
 
 interface FormFieldDescription {
   externalFieldName: string;
@@ -152,6 +153,10 @@ export class PoolFormComponent extends CdForm implements OnInit {
 
   @ViewChild('ecOptimizationsDisableTpl', { static: true })
   ecOptimizationsDisableTpl: TemplateRef<any>;
+
+  get compression(): CdFormGroup {
+    return this.form.get('compression') as CdFormGroup;
+  }
 
   constructor(
     private dimlessBinaryPipe: DimlessBinaryPipe,
@@ -1291,8 +1296,8 @@ export class PoolFormComponent extends CdForm implements OnInit {
     }
   }
 
-  appSelection(events: SelectOption[]) {
-    this.data.applications.selected = events.map((e: SelectOption) => e.name);
+  appSelection(events: ListItem | ListItem[]) {
+    this.data.applications.selected = _.castArray(events).map((e) => e.name);
     this.form.get('name').updateValueAndValidity({ emitEvent: false, onlySelf: true });
   }
 

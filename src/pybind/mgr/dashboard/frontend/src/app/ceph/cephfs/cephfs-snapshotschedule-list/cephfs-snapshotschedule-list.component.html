@@ -17,7 +17,7 @@
 >
   <span
     class="fw-bold"
-    [ngbTooltip]="fullpathTpl"
+    [ngbTooltip]="fullpathForSelectionTpl"
     triggers="click:blur"
   >
     {{ row.pathForSelection?.split?.('@')?.[0] | path }}
@@ -52,7 +52,7 @@
       <cd-copy-2-clipboard-button
         [source]="row.pathForSelection?.split?.('@')?.[0]"
         [byId]="false"
-        [size]="lg"
+        size="lg"
         [text]="row.pathForSelection?.split?.('@')?.[0]"
       >
       </cd-copy-2-clipboard-button>

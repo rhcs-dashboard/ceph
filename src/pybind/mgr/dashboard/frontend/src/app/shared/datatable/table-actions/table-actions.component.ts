@@ -6,6 +6,7 @@ import {
   SimpleChanges,
   ChangeDetectionStrategy
 } from '@angular/core';
+import { ButtonType } from 'carbon-components-angular';
 
 import _ from 'lodash';
 
@@ -29,7 +30,7 @@ export class TableActionsComponent implements OnChanges, OnInit {
   @Input()
   tableActions: CdTableAction[];
   @Input()
-  dropDownOnlyBtnColor = 'primary';
+  dropDownOnlyBtnColor: ButtonType = 'primary';
   @Input()
   dropDownOnlyOffset = { x: 105, y: 0 };
   // Use this if you just want to display a drop down button,
@@ -133,7 +134,7 @@ export class TableActionsComponent implements OnChanges, OnInit {
    * @param {CdTableAction} action
    * @returns {Boolean}
    */
-  disableSelectionAction(action: CdTableAction): Boolean {
+  disableSelectionAction(action: CdTableAction): boolean {
     const disable = action.disable;
     if (disable) {
       return Boolean(disable(this.selection));

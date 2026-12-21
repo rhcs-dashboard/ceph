@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { NgForm, ValidatorFn, Validators } from '@angular/forms';
+import { FormGroupDirective, NgForm, ValidatorFn, Validators } from '@angular/forms';
 
 import { CdFormGroup } from '~/app/shared/forms/cd-form-group';
 
@@ -14,7 +14,7 @@ export class IscsiSettingComponent implements OnInit {
   @Input()
   settingsForm: CdFormGroup;
   @Input()
-  formDir: NgForm;
+  formDir: NgForm | FormGroupDirective;
   @Input()
   setting: string;
   @Input()

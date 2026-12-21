@@ -1,5 +1,5 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { Validators } from '@angular/forms';
+import { Validators, FormControl } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 
 import _ from 'lodash';
@@ -68,6 +68,14 @@ export class SilenceFormComponent {
 
   datetimeFormat = 'YYYY-MM-DD HH:mm';
   isNavigate = true;
+
+  get startsAtControl(): FormControl {
+    return this.form.get('startsAt') as FormControl;
+  }
+
+  get endsAtControl(): FormControl {
+    return this.form.get('endsAt') as FormControl;
+  }
 
   constructor(
     private router: Router,

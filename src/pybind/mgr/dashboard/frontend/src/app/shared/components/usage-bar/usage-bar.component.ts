@@ -104,6 +104,10 @@ export class UsageBarComponent implements OnInit {
     private dimlessBinaryPipe: DimlessBinaryPipe
   ) {}
 
+  get customLabelTemplate(): TemplateRef<any> {
+    return this.isCustomLabelTemplate ? (this.customLabel as TemplateRef<any>) : null;
+  }
+
   get isCustomLabelTemplate(): boolean {
     return this.customLabel instanceof TemplateRef;
   }

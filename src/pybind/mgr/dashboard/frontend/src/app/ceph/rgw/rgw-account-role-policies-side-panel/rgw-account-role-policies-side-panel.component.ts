@@ -9,6 +9,7 @@ import {
   signal,
   ViewEncapsulation
 } from '@angular/core';
+import { SnippetType } from 'carbon-components-angular';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { Validators } from '@angular/forms';
 import { combineLatest, Observable, of, Subscriber } from 'rxjs';
@@ -40,6 +41,7 @@ export interface PolicyPanelState {
   standalone: false
 })
 export class RgwAccountRolePoliciesSidePanelComponent {
+  readonly snippetType = SnippetType;
   readonly expanded = input(false);
   readonly accountId = input('');
   readonly roleName = input('');

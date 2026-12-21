@@ -10,8 +10,9 @@ import {
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { ComboBoxModule } from 'carbon-components-angular';
+import { ComboBoxModule, ListItem } from 'carbon-components-angular';
 import { NvmeofService, GroupsComboboxItem } from '~/app/shared/api/nvmeof.service';
+import _ from 'lodash';
 
 @Component({
   selector: 'cd-nvmeof-gateway-group-filter',
@@ -75,8 +76,8 @@ export class NvmeofGatewayGroupFilterComponent implements OnInit, OnDestroy {
       });
   }
 
-  onSelected(item: GroupsComboboxItem): void {
-    this.groupChange.emit(item.content);
+  onSelected(item: ListItem | ListItem[]): void {
+    this.groupChange.emit(_.castArray(item)[0]?.content);
   }
 
   onClear(): void {

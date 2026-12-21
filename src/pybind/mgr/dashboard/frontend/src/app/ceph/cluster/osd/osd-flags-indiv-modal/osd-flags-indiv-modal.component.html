@@ -32,13 +32,12 @@
             >
               <strong>{{ flag.name }}</strong>
               @if (flag.clusterWide) {
-                <cds-tag
+                <cds-tooltip
                   class="cds-ml-3"
-                  [cdsTooltip]="clusterWideTooltip"
-                  trigger="hover"
-                  i18n
-                  >Cluster-wide</cds-tag
+                  [description]="clusterWideTooltip"
                 >
+                  <cds-tag i18n>Cluster-wide</cds-tag>
+                </cds-tooltip>
               }
 
               <div class="cds-mt-4">
@@ -76,7 +75,6 @@
         <cd-submit-button
           (submitAction)="submitAction()"
           [form]="osdFlagsForm"
-          [submitText]="actionLabels.UPDATE"
         >
           {{ actionLabels.UPDATE }}</cd-submit-button
         >

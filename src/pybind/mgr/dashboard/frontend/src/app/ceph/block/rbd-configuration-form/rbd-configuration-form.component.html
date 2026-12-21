@@ -1,6 +1,6 @@
 <fieldset
-  #cfgFormGroup
-  [formGroup]="form.get('configuration')"
+  #cfgFormGroup="ngForm"
+  [formGroup]="configuration"
 >
   <legend i18n>RBD Configuration</legend>
 
@@ -29,8 +29,8 @@
             <cds-text-label
               [helperText]="option.description"
               [invalid]="
-                form.get('configuration').controls[option.name].invalid &&
-                form.get('configuration').controls[option.name].dirty
+                configuration.controls[option.name].invalid &&
+                configuration.controls[option.name].dirty
               "
               [invalidText]="formError"
             >
@@ -46,8 +46,8 @@
                       cdsText
                       [ngDataReady]="ngDataReady"
                       [invalid]="
-                        form.get('configuration').controls[option.name].invalid &&
-                        form.get('configuration').controls[option.name].dirty
+                        configuration.controls[option.name].invalid &&
+                        configuration.controls[option.name].dirty
                       "
                       cdMilliseconds
                     />
@@ -62,8 +62,8 @@
                       defaultUnit="b"
                       [ngDataReady]="ngDataReady"
                       [invalid]="
-                        form.get('configuration').controls[option.name].invalid &&
-                        form.get('configuration').controls[option.name].dirty
+                        configuration.controls[option.name].invalid &&
+                        configuration.controls[option.name].dirty
                       "
                       cdDimlessBinaryPerSecond
                     />
@@ -77,8 +77,8 @@
                       cdsText
                       [ngDataReady]="ngDataReady"
                       [invalid]="
-                        form.get('configuration').controls[option.name].invalid &&
-                        form.get('configuration').controls[option.name].dirty
+                        configuration.controls[option.name].invalid &&
+                        configuration.controls[option.name].dirty
                       "
                       cdIops
                     />
@@ -90,14 +90,14 @@
                   (click)="reset(option.name)"
                   data-toggle="button"
                 >
-                  @if (!form.get('configuration').get(option.name).disabled) {
+                  @if (!configuration.get(option.name).disabled) {
                     <svg
                       cdsIcon="close"
                       size="32"
                       class="cds--btn__icon"
                     ></svg>
                   } @else {
-                    @if (form.get('configuration').get(option.name).disabled) {
+                    @if (configuration.get(option.name).disabled) {
                       <svg
                         cdsIcon="reset"
                         size="32"

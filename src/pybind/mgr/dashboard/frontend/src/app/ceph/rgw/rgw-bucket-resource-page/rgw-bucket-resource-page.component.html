@@ -27,7 +27,7 @@
         <cd-rgw-bucket-tags-table
           [bucket]="selection"
           [owner]="owner"
-          (tagsUpdated)="updateBucketDetails(extractDetailsFromResponse.bind(this))"
+          (tagsUpdated)="updateBucketDetails()"
         ></cd-rgw-bucket-tags-table>
       }
 
@@ -64,7 +64,7 @@
           <cds-tab heading="Bucket Policy"
             ><cds-code-snippet
               class="cds-mt-5"
-              display="multi"
+              [display]="snippetType.multi"
             >
               {{ selection.bucket_policy | json }}
             </cds-code-snippet></cds-tab
@@ -103,7 +103,7 @@
               @if (lifecycleFormat === 'json') {
                 <cds-code-snippet
                   class="cds-mt-5 rgw-lifecycle-snippet"
-                  display="multi"
+                  [display]="snippetType.multi"
                   [maxCollapsedNumberOfRows]="0"
                 >
                   {{ selection.lifecycle | json }}
@@ -113,7 +113,7 @@
               @if (lifecycleFormat === 'xml') {
                 <cds-code-snippet
                   class="cds-mt-5 rgw-lifecycle-snippet"
-                  display="multi"
+                  [display]="snippetType.multi"
                   [maxCollapsedNumberOfRows]="0"
                 >
                   {{ selection.lifecycle | xml: { Rules: 'Rule' } | empty }}
@@ -159,7 +159,7 @@
               <cd-rgw-bucket-lifecycle-list
                 [bucket]="selection"
                 [showHeading]="false"
-                (updateBucketDetails)="updateBucketDetails(extractLifecycleDetails.bind(this))"
+                (updateBucketDetails)="updateBucketDetails()"
               ></cd-rgw-bucket-lifecycle-list>
             </section>
           </cds-tab>
@@ -175,7 +175,7 @@
             } @else {
               <cds-code-snippet
                 class="cds-mt-5"
-                display="multi"
+                [display]="snippetType.multi"
               >
                 {{ replicationData?.policy ?? null | json }}
               </cds-code-snippet>

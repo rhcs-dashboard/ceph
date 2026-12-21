@@ -43,9 +43,9 @@ export class CRUDTableComponent implements OnInit {
   selection = new CdTableSelection();
   expandedRow: { [key: string]: any } = {};
   modalRef: BaseModal;
-  tabs = {};
+  tabs: { name: string; url: string }[];
   resource: string;
-  modalState = {};
+  modalState: { authExportData?: string } = {};
 
   constructor(
     private authStorageService: AuthStorageService,

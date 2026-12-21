@@ -1,11 +1,11 @@
 <div
   cdsStack="vertical"
-  gap="4"
+  [gap]="4"
 >
   @for (stat of stats(); track stat.label) {
     <div
       cdsStack="vertical"
-      gap="1"
+      [gap]="1"
     >
       @if (stat.value !== null) {
         <span class="cds--type-heading-03">{{ stat.value }}</span>

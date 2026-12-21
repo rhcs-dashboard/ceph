@@ -195,7 +195,11 @@ export const ICON_TYPE = {
   chevronUp: 'chevron--up',
   folder: 'folder',
   userAccessLocked: 'user--access-locked',
-  userAdmin: 'user--admin'
+  userAdmin: 'user--admin',
+  ibmCloudBareMetalServer: 'ibm-cloud--bare-metal-server',
+  ibmCloudDedicatedHost: 'ibm-cloud--dedicated-host',
+  clusterIcon: 'web-services--cluster',
+  right: 'arrow--right'
 } as const;
 
 export const EMPTY_STATE_IMAGE = {

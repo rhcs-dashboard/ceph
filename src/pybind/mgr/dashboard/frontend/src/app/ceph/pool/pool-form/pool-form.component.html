@@ -211,15 +211,6 @@
                       At least one placement group is needed!
                     </span>
                   }
-                  @if (form.showError('pgNum', formDir, 'pgMax')) {
-                    <span
-                      class="invalid-feedback"
-                      i18n
-                    >
-                      The specified PG is out of range. A value from {{ getMinPgs() }} to
-                      {{ getMaxPgs() }} is allowed.
-                    </span>
-                  }
                 </ng-template>
                 <ng-template #calculationHelp>
                   <span>
@@ -854,11 +845,7 @@
               </cds-select>
               <ng-template #compressionModeHelperText>
                 <span>Policy used for compression algorithm. </span>
-                {{
-                  poolService.formTooltips.compressionModes[
-                    form.controls.compression.controls.mode.value
-                  ]
-                }}
+                {{ poolService.formTooltips.compressionModes[compression.controls.mode.value] }}
               </ng-template>
             </div>
           </div>
@@ -911,8 +898,8 @@
                     label="Minimum blob size"
                     [helperText]="'Chunks smaller than Minimum blob size are never compressed'"
                     [invalid]="
-                      form.controls.compression.controls.minBlobSize.invalid &&
-                      form.controls.compression.controls.minBlobSize.dirty
+                      compression.controls.minBlobSize.invalid &&
+                      compression.controls.minBlobSize.dirty
                     "
                     [invalidText]="minBlobSizeError"
                     formControlName="minBlobSize"
@@ -967,8 +954,8 @@
                     label="Maximum blob size"
                     [helperText]="'Chunks larger than Maximum Blob Size are broken into smaller blobs of size mentioned before being compressed.'"
                     [invalid]="
-                      form.controls.compression.controls.maxBlobSize.invalid &&
-                      form.controls.compression.controls.maxBlobSize.dirty
+                      compression.controls.maxBlobSize.invalid &&
+                      compression.controls.maxBlobSize.dirty
                     "
                     [invalidText]="maxBlobSizeError"
                     formControlName="maxBlobSize"
@@ -1024,14 +1011,13 @@
                     label="Ratio"
                     [helperText]="'The ratio of the size of the data chunk after compression relative to the original size must be at least this small in order to store the compressed version'"
                     [invalid]="
-                      form.controls.compression.controls.ratio.invalid &&
-                      form.controls.compression.controls.ratio.dirty
+                      compression.controls.ratio.invalid && compression.controls.ratio.dirty
                     "
                     [invalidText]="ratioError"
                     formControlName="ratio"
                     min="0"
                     max="1"
-                    step="0.1"
+                    [step]="0.1"
                     i18n-placeholder
                     i18n-helperText
                   >

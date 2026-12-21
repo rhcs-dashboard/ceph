@@ -19,7 +19,7 @@ export class IscsiTargetImageSettingsModalComponent implements OnInit {
   image: string;
   imagesSettings: any;
   api_version: number;
-  disk_default_controls: any;
+  disk_default_controls: Record<string, Record<string, any>>;
   disk_controls_limits: any;
   backstores: any;
   control: AbstractControl;

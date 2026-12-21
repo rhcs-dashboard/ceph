@@ -1,3 +1,4 @@
+import { ICON_TYPE } from '~/app/shared/enum/icons.enum';
 export interface CephServiceStatus {
   container_image_id: string;
   container_image_name: string;
@@ -23,7 +24,7 @@ export enum DaemonAction {
   REDEPLOY = 'redeploy'
 }
 
-export const CERTIFICATE_STATUS_ICON_MAP: Record<string, string> = {
+export const CERTIFICATE_STATUS_ICON_MAP: Record<string, keyof typeof ICON_TYPE> = {
   valid: 'success',
   expiring: 'warning',
   expiring_soon: 'warning',

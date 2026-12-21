@@ -5,7 +5,7 @@ class Table {
   columns: CdTableColumn[];
   columnMode: string;
   toolHeader: boolean;
-  selectionType: string;
+  selectionType: 'single' | 'multiClick' | 'singleRadio';
 }
 
 export class CrudMetadata {

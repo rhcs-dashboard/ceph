@@ -10,7 +10,7 @@ import { Icons } from '~/app/shared/enum/icons.enum';
 })
 export class RgwSyncMetadataInfoComponent {
   icons = Icons;
-  align = 'top';
+  align = 'top' as const;
   @Input()
   metadataSyncInfo: any = {};
 

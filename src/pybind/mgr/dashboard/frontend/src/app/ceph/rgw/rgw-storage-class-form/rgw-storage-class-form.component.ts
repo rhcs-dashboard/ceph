@@ -108,6 +108,7 @@ export class RgwStorageClassFormComponent extends CdForm implements OnInit {
   glacierStorageClassDetails: S3Glacier;
   allowReadThrough: boolean = false;
   TIER_TYPE = TIER_TYPE;
+  aclFieldType = AclFieldType;
   TIER_TYPE_DISPLAY = TIER_TYPE_DISPLAY;
   storageClassOptions: TypeOption[];
   helpTextLabels: TextLabels;

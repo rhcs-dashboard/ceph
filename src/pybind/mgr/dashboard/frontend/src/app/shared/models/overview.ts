@@ -2,12 +2,13 @@ import { ChartTabularData, GaugeChartOptions } from '@carbon/charts-angular';
 import { HealthCheck, HealthSnapshotMap, PgStateCount } from './health.interface';
 import { CompressionStats, HardwareNameMapping, HardwareSummary } from '../enum/hardware.enum';
 import _ from 'lodash';
+import { ICON_TYPE } from '../enum/icons.enum';
 
 // Types
 type ResileincyHealthType = {
   title: string;
   description: string;
-  icon: string;
+  icon: keyof typeof ICON_TYPE;
   severity: ResiliencyState;
 };
 
@@ -32,13 +33,13 @@ export interface OverviewStat {
 
 export type CapacityThreshold = 'high' | 'critical' | null;
 
-export const HealthIconMap = {
+export const HealthIconMap: Record<string, keyof typeof ICON_TYPE> = {
   HEALTH_OK: 'success',
   HEALTH_WARN: 'warningAltFilled',
   HEALTH_ERR: 'error'
 };
 
-export const SeverityIconMap = {
+export const SeverityIconMap: Record<number, keyof typeof ICON_TYPE> = {
   0: 'success',
   1: 'warningAltFilled',
   2: 'error',
@@ -55,7 +56,7 @@ export type Severity = 0 | 1 | 2;
 export type Health = {
   message: string;
   title: string;
-  icon: string;
+  icon: keyof typeof ICON_TYPE;
 };
 
 // Interfaces
@@ -63,41 +64,41 @@ export type Health = {
 export interface HealthDisplayVM {
   title: string;
   message: string;
-  icon: string;
+  icon: keyof typeof ICON_TYPE;
 }
 
 export interface HealthCardCheckVM {
   name: string;
   description: string;
-  icon: string;
+  icon: keyof typeof ICON_TYPE;
 }
 
 export interface HealthCardSubStateVM {
   value: string;
-  severity: string;
+  severity: keyof typeof ICON_TYPE;
 }
 
 export interface HardwareStatusCount {
-  icon: string;
+  icon: keyof typeof ICON_TYPE;
   count: number;
 }
 
 export interface HardwareRowVM {
   key: string;
   label: string;
-  icon: string;
+  icon: keyof typeof ICON_TYPE;
   severity: Severity;
   statusCounts: HardwareStatusCount[];
 }
 
 export interface HardwareCardVM {
   sections: HardwareRowVM[][];
-  overallSeverity: string;
+  overallSeverity: keyof typeof ICON_TYPE;
 }
 
 export interface HealthCardVM {
   fsid: string;
-  overallSystemSev: string;
+  overallSystemSev: keyof typeof ICON_TYPE;
 
   incidents: number;
   checks: HealthCardCheckVM[];
@@ -342,7 +343,7 @@ export function getHealthChecksAndIncidents(checksObj: Record<string, HealthChec
     checks.push({
       name,
       description: check?.summary?.message ?? '',
-      icon: HealthIconMap[check?.severity] ?? ''
+      icon: HealthIconMap[check?.severity]
     });
   }
 
@@ -564,7 +565,7 @@ export function buildHealthCardVM(d: HealthSnapshotMap): HealthCardVM {
   };
 }
 
-const HARDWARE_ICON_MAP: Record<string, string> = {
+const HARDWARE_ICON_MAP: Record<string, keyof typeof ICON_TYPE> = {
   memory: 'dataEnrichment',
   storage: 'vmdkDisk',
   processors: 'chip',

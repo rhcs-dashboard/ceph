@@ -25,7 +25,7 @@ export class StatefulTabDirective implements OnInit {
     }
   }
 
-  @HostListener('navChange', ['$event'])
+  @HostListener('navChange', ['$any($event)'])
   onNavChange(event: NgbNavChangeEvent) {
     // Store the current active tab identifier in the local storage.
     if (this.cdStatefulTab && event.nextId) {

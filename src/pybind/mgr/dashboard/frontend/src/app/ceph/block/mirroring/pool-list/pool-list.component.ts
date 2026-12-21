@@ -24,6 +24,7 @@ import { TaskWrapperService } from '~/app/shared/services/task-wrapper.service';
 import { PoolEditPeerModalComponent } from '../pool-edit-peer-modal/pool-edit-peer-modal.component';
 import { ModalCdsService } from '~/app/shared/services/modal-cds.service';
 import { DeletionImpact } from '~/app/shared/enum/delete-confirmation-modal-impact.enum';
+import { CdTableColumn } from '~/app/shared/models/cd-table-column';
 
 const BASE_URL = '/block/mirroring';
 @Component({
@@ -48,7 +49,7 @@ export class PoolListComponent implements OnInit, OnDestroy {
   selection = new CdTableSelection();
 
   data: [];
-  columns: {};
+  columns: CdTableColumn[];
 
   tableStatus = new TableStatusViewCache();
 

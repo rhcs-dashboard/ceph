@@ -32,7 +32,7 @@
       [total]="row.info.bytes_quota"
       [used]="row.info.bytes_used"
       [title]="row.name"
-      decimals="2"
+      [decimals]="2"
     ></cd-usage-bar>
   } @else {
     @if (row.info?.bytes_pcent === 'undefined') {

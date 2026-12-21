@@ -12,6 +12,7 @@ import { Subscription } from 'rxjs';
 import { RbdMirroringService } from '~/app/shared/api/rbd-mirroring.service';
 import { TableStatusViewCache } from '~/app/shared/classes/table-status-view-cache';
 import { CephShortVersionPipe } from '~/app/shared/pipes/ceph-short-version.pipe';
+import { CdTableColumn } from '~/app/shared/models/cd-table-column';
 
 @Component({
   selector: 'cd-mirroring-daemons',
@@ -27,7 +28,7 @@ export class DaemonListComponent implements OnInit, OnDestroy {
   subs: Subscription;
 
   data: [];
-  columns: {};
+  columns: CdTableColumn[];
 
   tableStatus = new TableStatusViewCache();
 

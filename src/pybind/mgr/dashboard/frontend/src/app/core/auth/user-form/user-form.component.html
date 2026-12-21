@@ -174,7 +174,7 @@
               </cd-helper>
             }
             <cd-date-time-picker
-              [control]="userForm.get('pwdExpirationDate')"
+              [control]="pwdExpirationDateControl"
               placeHolder="Password expiration date"
               [hasTime]="false"
               [defaultDate]="passwordexp"
@@ -322,7 +322,7 @@
 
 <ng-template #popContent>
   <cd-date-time-picker
-    [control]="userForm.get('pwdExpirationDate')"
+    [control]="pwdExpirationDateControl"
     [hasTime]="false"
   ></cd-date-time-picker>
 </ng-template>

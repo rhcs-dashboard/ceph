@@ -20,10 +20,13 @@
       <span>{{ node?.name }}</span>
       &nbsp;
       <cds-tag
-        [class]="{
-          'tag-success': ['logged_in'].includes(node?.status),
-          'tag-danger': ['logged_out'].includes(node?.status)
-        }"
+        [class]="
+          node?.status === 'logged_in'
+            ? 'tag-success'
+            : node?.status === 'logged_out'
+              ? 'tag-danger'
+              : ''
+        "
       >
         {{ node?.status }}
       </cds-tag>

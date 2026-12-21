@@ -1,4 +1,5 @@
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Permissions } from '~/app/shared/models/permissions';
 
 @Component({
   selector: 'cd-multi-cluster-details',

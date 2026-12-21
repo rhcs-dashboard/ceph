@@ -6,6 +6,7 @@ import {
   Output,
   ChangeDetectionStrategy
 } from '@angular/core';
+import { ButtonSize } from 'carbon-components-angular';
 
 import { detect } from 'detect-browser';
 
@@ -37,7 +38,7 @@ export class Copy2ClipboardButtonComponent {
 
   // Size of the button
   @Input()
-  size = 'md';
+  size: ButtonSize = 'md';
 
   // Optional: Adds text to the left of copy icon
   @Input()

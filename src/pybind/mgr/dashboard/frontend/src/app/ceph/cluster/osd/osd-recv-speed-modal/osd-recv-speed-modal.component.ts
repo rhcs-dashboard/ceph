@@ -26,7 +26,10 @@ export class OsdRecvSpeedModalComponent implements OnInit {
   permissions: Permissions;
 
   priorities: any[] = [];
-  priorityAttrs = {};
+  priorityAttrs: Record<
+    string,
+    { text: string; desc: string; patternHelpText: string; maxValue: number; minValue: number }
+  > = {};
 
   constructor(
     public activeModal: NgbActiveModal,

@@ -295,14 +295,14 @@
 
 <ng-template #popStart>
   <cd-date-time-picker
-    [control]="form.get('startsAt')"
+    [control]="startsAtControl"
     [hasSeconds]="false"
   ></cd-date-time-picker>
 </ng-template>
 
 <ng-template #popEnd>
   <cd-date-time-picker
-    [control]="form.get('endsAt')"
+    [control]="endsAtControl"
     [hasSeconds]="false"
   ></cd-date-time-picker>
 </ng-template>

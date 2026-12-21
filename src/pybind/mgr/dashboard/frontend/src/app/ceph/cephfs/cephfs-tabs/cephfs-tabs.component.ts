@@ -6,6 +6,8 @@ import {
   OnDestroy,
   ChangeDetectionStrategy
 } from '@angular/core';
+import { CephfsDetailComponent } from '../cephfs-detail/cephfs-detail.component';
+import { CephfsClientsComponent } from '../cephfs-clients/cephfs-clients.component';
 
 import _ from 'lodash';
 import { Subscription, timer } from 'rxjs';
@@ -33,13 +35,13 @@ export class CephfsTabsComponent implements OnChanges, OnDestroy {
 
   // Client tab
   id: number;
-  clients: Record<string, any> = {
+  clients: CephfsClientsComponent['clients'] = {
     data: [],
     status: new TableStatusViewCache(ViewCacheStatus.ValueNone)
   };
 
   // Details tab
-  details: Record<string, any> = {
+  details: CephfsDetailComponent['data'] = {
     standbys: '',
     pools: [],
     ranks: [],
@@ -122,7 +124,7 @@ export class CephfsTabsComponent implements OnChanges, OnDestroy {
     const data = _.cloneDeep(this.data); // Forces update of tab tables on tab switch
     // Clients tab
     this.clients = data?.clients;
-    this.clients.status = new TableStatusViewCache(this.clients?.status);
+    this.clients.status = new TableStatusViewCache(data?.clients?.status);
     // Details tab
     this.details = {
       standbys: data.standbys,

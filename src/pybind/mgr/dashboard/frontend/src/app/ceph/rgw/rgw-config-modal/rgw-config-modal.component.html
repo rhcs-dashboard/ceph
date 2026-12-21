@@ -341,7 +341,7 @@
                         type="file"
                         id="token"
                         formControlName="token"
-                        (change)="fileUpload($event.target.files, 'token')"
+                        (change)="fileUpload($any($event.target).files, 'token')"
                       />
                       <cd-help-text>
                         <span i18n

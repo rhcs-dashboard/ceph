@@ -1,4 +1,5 @@
 import { CephServiceSpec } from './service.interface';
+import { ListItem } from 'carbon-components-angular';
 
 export interface NvmeofGateway {
   version: string;
@@ -104,8 +105,7 @@ export const HOST_TYPE = {
   SPECIFIC: 'specific'
 };
 
-export interface ListenerItem {
-  content: string;
+export interface ListenerItem extends ListItem {
   addr: string;
 }
 

@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { UntypedFormControl, NgForm } from '@angular/forms';
+import { FormGroupDirective, NgForm, UntypedFormControl } from '@angular/forms';
 
 import _ from 'lodash';
 
@@ -21,7 +21,7 @@ export class ConfigOptionComponent implements OnInit {
   @Input()
   optionsForm: CdFormGroup = new CdFormGroup({});
   @Input()
-  optionsFormDir: NgForm = new NgForm([], []);
+  optionsFormDir: NgForm | FormGroupDirective = new NgForm([], []);
   @Input()
   optionsFormGroupName = '';
   @Input()

@@ -68,7 +68,7 @@
             [data]="selectedDir.snapshots"
             [columns]="snapshot.columns"
             identifier="name"
-            forceIdentifier="true"
+            [forceIdentifier]="true"
             selectionType="single"
             (updateSelection)="snapshot.updateSelection($event)"
           >

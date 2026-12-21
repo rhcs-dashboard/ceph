@@ -72,7 +72,7 @@ export class RgwBucketFormComponent extends CdForm implements OnInit, AfterViewC
   action: string;
   resource: string;
   zonegroup: string;
-  placementTargets: object[] = [];
+  placementTargets: { name: string; description: string }[] = [];
   isVersioningAlreadyEnabled = false;
   isMfaDeleteAlreadyEnabled = false;
   initialVersioningStatus: string | null = null;

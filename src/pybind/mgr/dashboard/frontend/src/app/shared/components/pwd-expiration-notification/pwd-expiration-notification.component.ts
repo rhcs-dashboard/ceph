@@ -12,7 +12,7 @@ import { AuthStorageService } from '~/app/shared/services/auth-storage.service';
   standalone: false
 })
 export class PwdExpirationNotificationComponent implements OnInit, OnDestroy {
-  alertType: string;
+  alertType: 'danger' | 'warning';
   expirationDays: number;
   pwdExpirationSettings: CdPwdExpirationSettings;
   displayNotification = false;

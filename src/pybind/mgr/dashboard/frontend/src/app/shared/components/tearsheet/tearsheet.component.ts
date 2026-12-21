@@ -88,7 +88,7 @@ export class TearsheetComponent implements OnInit, AfterViewInit, OnDestroy, OnC
   @Input() headerTestId?: string;
 
   /** Merged step form values for consumers that bind `(submitRequested)="onSubmit($event)"`. */
-  @Output() submitRequested = new EventEmitter<Record<string, unknown>>();
+  @Output() submitRequested = new EventEmitter<any>();
   @Output() closeRequested = new EventEmitter<void>();
   @Output() stepChanged = new EventEmitter<{ current: number }>();
   @Output() validateStep = new EventEmitter<{ step: number }>();

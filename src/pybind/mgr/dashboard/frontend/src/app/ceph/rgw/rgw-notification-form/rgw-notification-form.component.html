@@ -184,7 +184,7 @@
 >
   <h6 i18n>{{ typeLabels[type] }}</h6>
 
-  <div [formGroup]="notificationForm.get('filter')">
+  <div [formGroup]="filterGroup">
     <div [formArrayName]="type">
       @for (group of controls.controls; track group; let i = $index) {
         <div [formGroupName]="i">

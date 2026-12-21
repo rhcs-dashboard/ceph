@@ -175,7 +175,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, OnDestr
    * prevent triggering fetchData when initializing the table.
    */
   @Input()
-  autoReload = 5000;
+  autoReload: number | boolean = 5000;
 
   // Which row property is unique for a row. If the identifier is not specified in any
   // column, then the property name of the first column is used. Defaults to 'id'.
@@ -250,13 +250,13 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, OnDestr
    * Use to change the colour layer you want to render the table at
    */
   @Input()
-  layer: number;
+  layer: 0 | 1 | 2;
 
   /**
    * Use to render table with a different theme than default one
    */
   @Input()
-  theme: string;
+  theme: 'white' | 'g10' | 'g90' | 'g100' | '';
 
   /**
    * Use to make the expandable row scrollable with max-height
@@ -384,6 +384,10 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, OnDestr
     return this.selectionType === 'single' || this.selectionType === 'singleRadio';
   }
 
+  get headerTitleTemplate(): TemplateRef<any> {
+    return this.isHeaderTitleString ? null : (this._headerTitle as TemplateRef<any>);
+  }
+
   get headerTitle(): string | TemplateRef<any> {
     return this._headerTitle;
   }
@@ -413,6 +417,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, OnDestr
   private _localColumns: CdTableColumn[];
 
   model: TableModel = new TableModel();
+  readonly emptyToolbarModel = new TableModel();
 
   set tableColumns(value: CdTableColumn[]) {
     // In case a name is not provided set it to the prop name if present or an empty string
@@ -763,7 +768,11 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, OnDestr
       this._subscriptions.add(loadingSubscription);
     }
 
-    if (_.isInteger(this.autoReload) && this.autoReload > 0) {
+    if (
+      typeof this.autoReload === 'number' &&
+      _.isInteger(this.autoReload) &&
+      this.autoReload > 0
+    ) {
       this.reloadSubscriber = this.timerService
         .get(() => of(0), this.autoReload)
         .subscribe(() => {

@@ -33,7 +33,7 @@ export class GatewayGroupQueryHandlerService implements OnDestroy {
           return;
         }
         this.groupSelectionCleared = false;
-        this.onGroupSelection({ content: group }, false);
+        this.onGroupSelection({ content: group, selected: true }, false);
       } else if (hasGroupParam) {
         if (!this.group && this.groupSelectionCleared) {
           return;
@@ -57,7 +57,7 @@ export class GatewayGroupQueryHandlerService implements OnDestroy {
 
   onGroupChange(group: string | null): void {
     if (group) {
-      this.onGroupSelection({ content: group });
+      this.onGroupSelection({ content: group, selected: true });
     } else {
       this.onGroupClear();
     }

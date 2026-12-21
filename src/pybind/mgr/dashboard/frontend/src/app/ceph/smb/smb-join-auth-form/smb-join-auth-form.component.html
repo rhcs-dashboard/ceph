@@ -35,7 +35,7 @@
         />
       </cds-text-label>
       <ng-template #jaError>
-        @if (form.showError('authId', form, 'required')) {
+        @if (form.showError('authId', formDir, 'required')) {
           <span
             class="invalid-feedback"
             i18n
@@ -63,7 +63,7 @@
         />
       </cds-text-label>
       <ng-template #usernameError>
-        @if (form.showError('username', form, 'required')) {
+        @if (form.showError('username', formDir, 'required')) {
           <span
             class="invalid-feedback"
             i18n
@@ -91,7 +91,7 @@
         />
       </cds-password-label>
       <ng-template #passwordError>
-        @if (form.showError('password', form, 'required')) {
+        @if (form.showError('password', formDir, 'required')) {
           <span
             class="invalid-feedback"
             i18n

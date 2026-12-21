@@ -129,7 +129,7 @@
       <div
         class="overview-pg-side-panel-rw cds-mb-4"
         cdsStack="horizontal"
-        gap="4"
+        [gap]="4"
       >
         @for (data of health?.pgs?.io; track $index; let isLast = $last) {
           <div

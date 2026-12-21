@@ -9,7 +9,7 @@ import {
   OnDestroy,
   ChangeDetectionStrategy
 } from '@angular/core';
-import { FormArray, FormControl, Validators } from '@angular/forms';
+import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs';
 import { SmbService } from '~/app/shared/api/smb.service';
@@ -166,12 +166,12 @@ export class SmbUsersgroupsFormComponent extends CdForm implements OnInit, OnDes
       });
   }
 
-  get users(): FormArray {
-    return this.form.get('users') as FormArray;
+  get users(): FormArray<FormGroup> {
+    return this.form.get('users') as FormArray<FormGroup>;
   }
 
-  get groups(): FormArray {
-    return this.form.get('groups') as FormArray;
+  get groups(): FormArray<FormGroup> {
+    return this.form.get('groups') as FormArray<FormGroup>;
   }
 
   newUser(user?: User): CdFormGroup {

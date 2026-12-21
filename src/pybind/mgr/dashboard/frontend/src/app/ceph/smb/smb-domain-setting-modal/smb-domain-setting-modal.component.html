@@ -63,8 +63,8 @@
                         i18n-label
                         formControlName="ref"
                         [invalid]="
-                          domainSettingsForm.controls?.join_sources.controls[i].invalid &&
-                          domainSettingsForm.controls?.join_sources.controls[i].controls.ref.dirty
+                          join_sources.controls[i].invalid &&
+                          join_sources.controls[i].controls.ref.dirty
                         "
                         [invalidText]="joinSourceError"
                       >

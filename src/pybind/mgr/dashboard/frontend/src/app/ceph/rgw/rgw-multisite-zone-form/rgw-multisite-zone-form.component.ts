@@ -34,8 +34,8 @@ export class RgwMultisiteZoneFormComponent extends CdForm implements OnInit {
   users: any;
   placementTargets: any;
   zoneInfo: RgwZone;
-  poolList: object[] = [];
-  storageClassList: object[] = [];
+  poolList: { poolname: string }[] = [];
+  storageClassList: { key: string; value: any }[] = [];
   disableDefault: boolean = false;
   disableMaster: boolean = false;
   isMetadataSync: boolean = false;
@@ -195,7 +195,7 @@ export class RgwMultisiteZoneFormComponent extends CdForm implements OnInit {
         this.info.data?.parent || this.info.parent
           ? (this.info.data?.parentNode || this.info.parent.data)?.placement_targets
           : [];
-      this.rgwZoneService.getPoolNames().subscribe((pools: object[]) => {
+      this.rgwZoneService.getPoolNames().subscribe((pools: { poolname: string }[]) => {
         this.poolList = pools;
       });
       this.multisiteZoneForm.get('zoneName').setValue(this.info.data.name);

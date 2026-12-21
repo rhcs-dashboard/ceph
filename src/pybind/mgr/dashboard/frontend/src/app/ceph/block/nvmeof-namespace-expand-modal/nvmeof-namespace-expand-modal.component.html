@@ -60,7 +60,7 @@
           "
           [invalidText]="sizeErrorRef"
           [min]="minSize"
-          required
+          [required]="true"
           modal-primary-focus
         ></cds-number>
         <ng-template #sizeErrorRef>
@@ -75,8 +75,8 @@
       #validationErrors
       let-control="control"
     >
-      @for (err of control.errors | keyvalue; track err.key) {
-        <span class="invalid-feedback">{{ INVALID_TEXTS[err.key] }}</span>
+      @for (errorKey of errorKeys(control); track errorKey) {
+        <span class="invalid-feedback">{{ INVALID_TEXTS[errorKey] }}</span>
       }
     </ng-template>
   </section>

@@ -37,7 +37,7 @@
           />
         </cds-text-label>
         <ng-template #pipeIdError>
-          @if (pipeForm.showError('pipe_id', formDir, 'required')) {
+          @if (pipeForm.showError('pipe_id', frm, 'required')) {
             <span class="invalid-feedback">
               <ng-container i18n> This field is required. </ng-container>
             </span>
@@ -137,7 +137,6 @@
     [label]="name"
     type="multi"
     selectionFeedback="top-after-reopen"
-    [for]="formControl"
     [formControlName]="formControl"
     [helperText]="'Pipe need to be associated with atleast one zone'"
     i18n-helperText

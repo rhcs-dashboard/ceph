@@ -1,10 +1,12 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
-  UntypedFormArray,
+  FormGroupDirective,
+  NgForm,
   UntypedFormBuilder,
   UntypedFormControl,
-  NgForm,
-  Validators
+  Validators,
+  FormArray,
+  UntypedFormGroup
 } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import _ from 'lodash';
@@ -40,7 +42,7 @@ export class RgwMultisiteZonegroupFormComponent implements OnInit {
   zonegroupList: RgwZonegroup[] = [];
   zonegroupNames: string[];
   isMaster = false;
-  placementTargets: UntypedFormArray;
+  placementTargets: FormArray<UntypedFormGroup>;
   newZonegroupName: string;
   zonegroupZoneNames: string[];
   labelsOption: Array<SelectOption> = [];
@@ -113,7 +115,9 @@ export class RgwMultisiteZonegroupFormComponent implements OnInit {
       const fg = this.addPlacementTarget();
       fg.patchValue(placementTarget);
     });
-    this.placementTargets = this.multisiteZonegroupForm.get('placementTargets') as UntypedFormArray;
+    this.placementTargets = this.multisiteZonegroupForm.get(
+      'placementTargets'
+    ) as FormArray<UntypedFormGroup>;
     this.realmList =
       this.multisiteInfo[0] !== undefined && this.multisiteInfo[0].hasOwnProperty('realms')
         ? this.multisiteInfo[0]['realms']
@@ -282,7 +286,9 @@ export class RgwMultisiteZonegroupFormComponent implements OnInit {
   }
 
   addPlacementTarget() {
-    this.placementTargets = this.multisiteZonegroupForm.get('placementTargets') as UntypedFormArray;
+    this.placementTargets = this.multisiteZonegroupForm.get(
+      'placementTargets'
+    ) as FormArray<UntypedFormGroup>;
     const fg = new CdFormGroup({
       placement_id: new UntypedFormControl('', {
         validators: [Validators.required]
@@ -299,11 +305,13 @@ export class RgwMultisiteZonegroupFormComponent implements OnInit {
   }
 
   removePlacementTarget(index: number) {
-    this.placementTargets = this.multisiteZonegroupForm.get('placementTargets') as UntypedFormArray;
+    this.placementTargets = this.multisiteZonegroupForm.get(
+      'placementTargets'
+    ) as FormArray<UntypedFormGroup>;
     this.placementTargets.removeAt(index);
   }
 
-  showError(index: number, control: string, formDir: NgForm, x: string) {
+  showError(index: number, control: string, formDir: NgForm | FormGroupDirective, x: string) {
     return (<any>this.multisiteZonegroupForm.controls.placementTargets).controls[index].showError(
       control,
       formDir,

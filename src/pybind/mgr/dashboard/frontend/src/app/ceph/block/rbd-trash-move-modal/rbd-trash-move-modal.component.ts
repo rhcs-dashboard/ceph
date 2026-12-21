@@ -1,4 +1,5 @@
 import { Component, Inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { FormControl } from '@angular/forms';
 
 import { BaseModal } from 'carbon-components-angular';
 import moment from 'moment';
@@ -28,6 +29,10 @@ export class RbdTrashMoveModalComponent extends BaseModal implements OnInit {
   moveForm: CdFormGroup;
   pattern: string;
   setExpirationDate = false;
+
+  get expiresAtControl(): FormControl {
+    return this.moveForm.get('expiresAt') as FormControl;
+  }
 
   constructor(
     private rbdService: RbdService,

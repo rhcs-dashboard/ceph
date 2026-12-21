@@ -50,7 +50,7 @@
         />
       </cds-text-label>
       <ng-template #usersgroupsError>
-        @if (form.showError('usersGroupsId', form, 'required')) {
+        @if (form.showError('usersGroupsId', formDir, 'required')) {
           <span
             class="invalid-feedback"
             i18n
@@ -88,7 +88,7 @@
     }
 
     <!-- Users -->
-    @for (_ of users.controls; track _; let i = $index) {
+    @for (user of users.controls; track user; let i = $index) {
       <ng-container formArrayName="users">
         <ng-container [formGroupName]="i">
           <div
@@ -102,20 +102,14 @@
               <cds-text-label
                 for="name"
                 i18n
-                [invalid]="
-                  form.controls['users'].controls[i].controls.name.invalid &&
-                  form.controls['users'].controls[i].controls.name.dirty
-                "
+                [invalid]="user.controls.name.invalid && user.controls.name.dirty"
                 [invalidText]="usersNameError"
                 >Username
                 <input
                   cdsText
                   type="text"
                   formControlName="name"
-                  [invalid]="
-                    form.controls['users'].controls[i].controls.name.invalid &&
-                    form.controls['users'].controls[i].controls.name.dirty
-                  "
+                  [invalid]="user.controls.name.invalid && user.controls.name.dirty"
                 />
               </cds-text-label>
               <ng-template #usersNameError>
@@ -133,10 +127,7 @@
               <cds-password-label
                 for="password"
                 i18n
-                [invalid]="
-                  form.controls['users'].controls[i].controls.password.invalid &&
-                  form.controls['users'].controls[i].controls.password.dirty
-                "
+                [invalid]="user.controls.password.invalid && user.controls.password.dirty"
                 [invalidText]="usersPasswordError"
                 >Password
                 <input
@@ -144,10 +135,7 @@
                   type="password"
                   label="Password"
                   formControlName="password"
-                  [invalid]="
-                    form.controls['users'].controls[i].controls.password.invalid &&
-                    form.controls['users'].controls[i].controls.password.dirty
-                  "
+                  [invalid]="user.controls.password.invalid && user.controls.password.dirty"
                 />
               </cds-password-label>
               <ng-template #usersPasswordError>

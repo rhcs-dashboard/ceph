@@ -77,7 +77,7 @@ describe('NvmeofGatewayGroupFilterComponent', () => {
   it('should emit groupChange when a group is selected', () => {
     fixture.detectChanges();
     const emitSpy = jest.spyOn(component.groupChange, 'emit');
-    component.onSelected({ content: 'grp2' });
+    component.onSelected({ content: 'grp2', selected: true });
     expect(emitSpy).toHaveBeenCalledWith('grp2');
   });
 

@@ -122,7 +122,7 @@ export class DimlessBinaryDirective implements OnInit {
     return size;
   }
 
-  @HostListener('blur', ['$event.target.value'])
+  @HostListener('blur', ['$any($event.target).value'])
   onBlur(value: string) {
     this.setValue(value);
   }

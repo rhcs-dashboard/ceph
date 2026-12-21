@@ -85,7 +85,9 @@
         </div>
         @if (isTierMatch(TIER_TYPE.CLOUD_TIER, TIER_TYPE.GLACIER)) {
           <div cdsCol>
-            <ng-container *ngTemplateOutlet="storageClassField"></ng-container>
+            <ng-container
+              *ngTemplateOutlet="storageClassField; context: { formDir: formDir }"
+            ></ng-container>
           </div>
         }
         @if (isTierMatch(TIER_TYPE.LOCAL)) {
@@ -127,7 +129,9 @@
         }
       </div>
       @if (isTierMatch(TIER_TYPE.LOCAL)) {
-        <ng-container *ngTemplateOutlet="storageClassField"></ng-container>
+        <ng-container
+          *ngTemplateOutlet="storageClassField; context: { formDir: formDir }"
+        ></ng-container>
         <div class="form-item clipboard">
           <cd-alert-panel
             type="info"
@@ -237,7 +241,6 @@
                     storageClassForm.showError('target_endpoint', formDir, 'invalidURL') ||
                     storageClassForm.showError('target_endpoint', formDir, 'required')
                   "
-                  [invalidText]="endpointError"
                 />
               </cds-text-label>
               <ng-template #endpointError>
@@ -397,7 +400,6 @@
               formControlName="allow_read_through"
               cdOptionalField="Allow Read Through"
               i18n
-              (change)="onAllowReadThroughChange($event)"
               >Allow Read Through
               <cd-help-text>{{ helpTextLabels?.allowReadThroughText }}</cd-help-text>
             </cds-checkbox>
@@ -459,7 +461,7 @@
                   -- Select the glacier restore storage class --
                 </option>
                 <option
-                  [ngValue]="standard"
+                  value="Standard"
                   i18n
                 >
                   Standard
@@ -502,13 +504,13 @@
                   -- Select the glacier restore tier type --
                 </option>
                 <option
-                  [ngValue]="standard"
+                  value="Standard"
                   i18n
                 >
                   Standard
                 </option>
                 <option
-                  [ngValue]="expedited"
+                  value="Expedited"
                   i18n
                 >
                   Expedited
@@ -654,7 +656,9 @@
                               <cds-text-label
                                 labelInputID="source_id"
                                 i18n
-                                [helperText]="getAclHelperText(acl.get('type')?.value, 'source')"
+                                [helperText]="
+                                  getAclHelperText(acl.get('type')?.value, aclFieldType.Source)
+                                "
                                 [invalid]="
                                   acl.get('source_id')?.invalid && acl.get('source_id')?.touched
                                 "
@@ -668,20 +672,11 @@
                                         : ''
                                 "
                               >
-                                {{ getAclLabel('source', acl.get('type')?.value) }}
+                                {{ getAclLabel(aclFieldType.Source, acl.get('type')?.value) }}
                                 <input
                                   cdsText
                                   type="text"
                                   formControlName="source_id"
-                                  [invalidText]="
-                                    acl.get('source_id')?.errors?.['required']
-                                      ? 'This field is required.'
-                                      : acl.get('source_id')?.errors?.['email']
-                                        ? 'Please enter a valid email address.'
-                                        : acl.get('source_id')?.errors?.['invalidUrl']
-                                          ? 'Please enter a valid URL.'
-                                          : ''
-                                  "
                                 />
                               </cds-text-label>
                             </div>
@@ -690,7 +685,7 @@
                                 labelInputID="dest_id"
                                 i18n
                                 [helperText]="
-                                  getAclHelperText(acl.get('type')?.value, 'destination')
+                                  getAclHelperText(acl.get('type')?.value, aclFieldType.Destination)
                                 "
                                 [invalid]="
                                   acl.get('dest_id')?.invalid && acl.get('dest_id')?.touched
@@ -705,20 +700,11 @@
                                         : ''
                                 "
                               >
-                                {{ getAclLabel('destination', acl.get('type')?.value) }}
+                                {{ getAclLabel(aclFieldType.Destination, acl.get('type')?.value) }}
                                 <input
                                   cdsText
                                   type="text"
                                   formControlName="dest_id"
-                                  [invalidText]="
-                                    acl.get('dest_id')?.errors?.['required']
-                                      ? 'This field is required.'
-                                      : acl.get('dest_id')?.errors?.['email']
-                                        ? 'Please enter a valid email address.'
-                                        : acl.get('dest_id')?.errors?.['invalidUrl']
-                                          ? 'Please enter a valid URL.'
-                                          : ''
-                                  "
                                 />
                               </cds-text-label>
                             </div>
@@ -731,7 +717,7 @@
                               <cds-icon-button
                                 kind="primary"
                                 size="sm"
-                                (click)="addAcls(acls, i)"
+                                (click)="addAcls()"
                               >
                                 <svg
                                   cdsIcon="add"
@@ -827,6 +813,7 @@
 
 <ng-template
   #storageClassField
+  let-formDir="formDir"
   [formGroup]="storageClassForm"
 >
   <cds-text-label

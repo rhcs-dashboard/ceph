@@ -54,7 +54,7 @@
         } @else if (policyState.document) {
           <div class="policies-panel-snippet">
             <cds-code-snippet
-              display="multi"
+              [display]="snippetType.multi"
               [wrapText]="true"
               [maxCollapsedNumberOfRows]="0"
               copyButtonDescription="Copy policy document"

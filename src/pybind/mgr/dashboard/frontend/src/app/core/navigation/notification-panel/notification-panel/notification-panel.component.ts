@@ -20,10 +20,10 @@ export class NotificationPanelComponent {
   private notificationService = inject(NotificationService);
 
   @HostListener('document:click', ['$event.target'])
-  onClickOutside(target: HTMLElement): void {
+  onClickOutside(target: EventTarget): void {
     if (
       !this.elementRef.nativeElement.contains(target) &&
-      !target.closest('[data-testid="header-notification-icon"]')
+      !(target as HTMLElement).closest('[data-testid="header-notification-icon"]')
     ) {
       this.notificationService.setPanelState(false);
     }

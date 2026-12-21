@@ -28,7 +28,7 @@ const AlertIcon = {
   error: 'error',
   warning: 'warning',
   success: 'success'
-};
+} as const;
 
 @Component({
   selector: 'cd-overview-alerts-card',

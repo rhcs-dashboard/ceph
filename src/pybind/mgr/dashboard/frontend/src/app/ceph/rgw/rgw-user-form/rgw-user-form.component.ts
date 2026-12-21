@@ -37,6 +37,7 @@ import { RgwUserAccountsService } from '~/app/shared/api/rgw-user-accounts.servi
 import { Account } from '../models/rgw-user-accounts';
 import { ACCOUNT_ROOT, ManagedPolicyArnMap, ManagedPolicyName } from '../utils/constants';
 import { ComboBoxItem } from '~/app/shared/models/combo-box.model';
+import { ListItem } from 'carbon-components-angular';
 
 @Component({
   selector: 'cd-rgw-user-form',
@@ -336,9 +337,10 @@ export class RgwUserFormComponent extends CdForm implements OnInit {
     });
   }
 
-  multiSelector(event: ComboBoxItem[]) {
+  multiSelector(event: ListItem | ListItem[]) {
+    const selectedItems = _.castArray(event);
     this.managedPolicies.forEach((policy) => {
-      policy.selected = !!event.find((selected) => selected.name === policy.name);
+      policy.selected = !!selectedItems.find((selected) => selected.name === policy.name);
     });
   }
 

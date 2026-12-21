@@ -26,21 +26,19 @@
         !connectionVerified &&
         connectionMessage !== 'Connection refused'
       ) {
-        <cds-inline-notification
-          kind="error"
-          title=""
-          [subtitle]="connectionMessage"
+        <cd-alert-panel
+          type="error"
+          [showTitle]="false"
+          >{{ connectionMessage }}</cd-alert-panel
         >
-        </cds-inline-notification>
       }
 
       @if (connectionVerified !== undefined && connectionVerified) {
-        <cds-inline-notification
-          kind="success"
-          title=""
-          [subtitle]="connectionMessage"
+        <cd-alert-panel
+          type="success"
+          [showTitle]="false"
+          >{{ connectionMessage }}</cd-alert-panel
         >
-        </cds-inline-notification>
       }
 
       <div
@@ -231,7 +229,7 @@
           >
             <div
               cdsStack="vertical"
-              gap="3"
+              [gap]="3"
             >
               <textarea
                 cdsTextArea
@@ -241,7 +239,7 @@
               ></textarea>
               <input
                 type="file"
-                (change)="fileUpload($event.target.files, 'ssl_cert')"
+                (change)="fileUpload($any($event.target).files, 'ssl_cert')"
               />
             </div>
           </cds-text-label>

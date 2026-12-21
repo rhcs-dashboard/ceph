@@ -26,7 +26,7 @@
               id="selectedRealm"
               formControlName="selectedRealm"
               name="selectedRealm"
-              (change)="onRealmChange($event.target.value)"
+              (change)="onRealmChange($any($event.target).value)"
             >
               <option
                 ngValue=""
@@ -210,11 +210,7 @@
           <div>
             <legend>Placement targets</legend>
             <ng-container formArrayName="placementTargets">
-              @for (
-                item of placementTargets.controls;
-                track trackByFn(index, item);
-                let index = $index
-              ) {
+              @for (item of placementTargets.controls; track trackByFn(index); let index = $index) {
                 <div>
                   <div
                     class="card"

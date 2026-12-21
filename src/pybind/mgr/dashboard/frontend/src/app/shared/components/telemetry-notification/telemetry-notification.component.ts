@@ -19,7 +19,7 @@ import { TelemetryNotificationService } from '~/app/shared/services/telemetry-no
 })
 export class TelemetryNotificationComponent implements OnInit, OnDestroy {
   displayNotification = false;
-  notificationSeverity = 'info';
+  notificationSeverity: 'info' | 'warning' | 'danger' = 'info';
   private visibilitySubscription: Subscription;
 
   constructor(

@@ -9,13 +9,13 @@ export class XmlPipe implements PipeTransform {
   constructor(private jsonToXmlService: JsonToXmlService) {}
 
   transform(
-    value: string,
+    value: string | Record<string, unknown>,
     replaceKey: Record<string, string> = {},
     valueFormat: string = 'json'
   ): string {
     if (valueFormat === 'json') {
-      value = this.jsonToXmlService.format(value, replaceKey);
+      return this.jsonToXmlService.format(value, replaceKey);
     }
-    return value;
+    return value as string;
   }
 }

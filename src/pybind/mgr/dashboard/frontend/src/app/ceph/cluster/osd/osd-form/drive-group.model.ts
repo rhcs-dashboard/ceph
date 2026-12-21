@@ -4,7 +4,7 @@ import { CdTableColumnFiltersChange } from '~/app/shared/models/cd-table-column-
 import { FormatterService } from '~/app/shared/services/formatter.service';
 
 export class DriveGroup {
-  spec: Object;
+  spec: Record<string, any>;
 
   // Map from filter column prop to device selection attribute name
   private deviceSelectionAttrs: {

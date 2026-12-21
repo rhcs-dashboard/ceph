@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { NgForm } from '@angular/forms';
+import { FormGroupDirective, NgForm } from '@angular/forms';
 
 import { CdFormGroup } from '~/app/shared/forms/cd-form-group';
 
@@ -11,7 +11,7 @@ import { CdFormGroup } from '~/app/shared/forms/cd-form-group';
 })
 export class RgwAccountRolePolicyFieldsComponent {
   @Input() formGroup: CdFormGroup;
-  @Input() formDir: NgForm;
+  @Input() formDir: NgForm | FormGroupDirective;
   @Input() fieldId = '';
   @Input() nameReadonly = false;
   @Input() showUniqueNameError = false;

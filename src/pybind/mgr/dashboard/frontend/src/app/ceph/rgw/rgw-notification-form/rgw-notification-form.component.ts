@@ -102,6 +102,10 @@ export class RgwNotificationFormComponent extends CdForm implements OnInit {
     return controls;
   }
 
+  get filterGroup(): FormGroup {
+    return this.notificationForm.get('filter') as FormGroup;
+  }
+
   constructor(
     @Inject('bucket') public bucket: Bucket,
     @Optional() @Inject('selectedNotification') public selectedNotification: TopicConfiguration,

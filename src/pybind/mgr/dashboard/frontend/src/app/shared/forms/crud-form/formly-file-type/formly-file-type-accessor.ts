@@ -5,8 +5,8 @@ import { NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
   selector: 'input[type=file]',
   // eslint-disable-next-line
   host: {
-    '(change)': 'onChange($event.target.files)',
-    '(input)': 'onChange($event.target.files)',
+    '(change)': 'onChange($any($event.target).files)',
+    '(input)': 'onChange($any($event.target).files)',
     '(blur)': 'onTouched()'
   },
   providers: [

@@ -183,10 +183,7 @@
                     label="Standalone user access resources"
                     i18n-label
                     [formControlName]="i"
-                    [invalid]="
-                      smbForm.controls.joinSources.controls[i].invalid &&
-                      smbForm.controls.joinSources.controls[i].dirty
-                    "
+                    [invalid]="joinSources.controls[i].invalid && joinSources.controls[i].dirty"
                     [invalidText]="ugError"
                   >
                     <option
@@ -459,9 +456,8 @@
                           i18n-helperText
                           cdrequiredField
                           [invalid]="
-                            smbForm?.controls['public_addrs']?.controls[i]?.controls?.address
-                              ?.invalid &&
-                            smbForm?.controls['public_addrs']?.controls[i]?.controls?.address?.dirty
+                            public_addrs.controls[i].controls.address.invalid &&
+                            public_addrs.controls[i].controls.address.dirty
                           "
                           [invalidText]="addressError"
                           >Address
@@ -471,10 +467,8 @@
                             formControlName="address"
                             placeholder="192.168.4.51/24"
                             [invalid]="
-                              smbForm?.controls['public_addrs'].controls[i].controls?.address
-                                ?.invalid &&
-                              smbForm?.controls['public_addrs']?.controls[i]?.controls?.address
-                                ?.dirty
+                              public_addrs.controls[i].controls.address.invalid &&
+                              public_addrs.controls[i].controls.address.dirty
                             "
                           />
                         </cds-text-label>

@@ -17,6 +17,7 @@ import { Host } from '../models/host.interface';
 import { OrchestratorStatus } from '../models/orchestrator.interface';
 import { HostService } from './host.service';
 import { OrchestratorService } from './orchestrator.service';
+import { ListItem } from 'carbon-components-angular';
 
 export type SetupState = {
   hasGatewayGroups: boolean;
@@ -28,10 +29,8 @@ export const DEFAULT_MAX_NAMESPACE_PER_SUBSYSTEM = 512;
 
 export type GatewayGroup = CephServiceSpec;
 
-export type GroupsComboboxItem = {
-  content: string;
+export type GroupsComboboxItem = ListItem & {
   serviceName?: string;
-  selected?: boolean;
 };
 
 type NvmeofRequest = {
@@ -179,12 +178,14 @@ export class NvmeofService {
       if (isGatewayList && group?.spec?.group && group?.service_name) {
         gwGrpList.push({
           content: group.spec.group,
-          serviceName: group.service_name
+          serviceName: group.service_name,
+          selected: false
         });
       } else {
         if (group?.spec?.group) {
           gwGrpList.push({
-            content: group.spec.group
+            content: group.spec.group,
+            selected: false
           });
         }
       }

@@ -3,7 +3,6 @@
     [data]="subsystems"
     [columns]="columns"
     columnMode="flex"
-    selectionType="none"
     identifier="nqn"
     [forceIdentifier]="true"
     [serverSide]="false"
@@ -24,7 +23,7 @@
 >
   <div
     cdsStack="horizontal"
-    gap="4"
+    [gap]="4"
   >
     @if (row.auth === authType.NO_AUTH) {
       <cd-icon type="warning"></cd-icon>

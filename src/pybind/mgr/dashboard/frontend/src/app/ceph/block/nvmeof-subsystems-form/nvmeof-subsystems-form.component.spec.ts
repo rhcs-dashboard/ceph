@@ -156,7 +156,7 @@ describe('NvmeofSubsystemsFormComponent', () => {
     });
 
     it('should call createListeners when listenerMode is manual and listeners are provided', () => {
-      const listeners = [{ content: 'host1', addr: '10.0.0.1' }];
+      const listeners = [{ content: 'host1', addr: '10.0.0.1', selected: false }];
       const payload: SubsystemPayload = {
         nqn: 'test-nqn',
         gw_group: mockGroupName,
@@ -186,7 +186,7 @@ describe('NvmeofSubsystemsFormComponent', () => {
         addedHosts: [],
         hostType: HOST_TYPE.ALL,
         subsystemDchapKey: '',
-        listeners: [{ content: 'host1', addr: '10.0.0.1' }],
+        listeners: [{ content: 'host1', addr: '10.0.0.1', selected: false }],
         authType: AUTHENTICATION.Unidirectional,
         hostDchapKeyList: [],
         listenerMode: 'auto-fetch',

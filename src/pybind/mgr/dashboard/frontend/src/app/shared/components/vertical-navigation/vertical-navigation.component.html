@@ -13,7 +13,7 @@
   />
   <div class="overflow-auto">
     <ul class="nav flex-column nav-pills">
-      @for (item of filteredItems; track trackByFn($index, item)) {
+      @for (item of filteredItems; track trackByFn(item)) {
         <li class="nav-item">
           @if (item === '') {
             <a

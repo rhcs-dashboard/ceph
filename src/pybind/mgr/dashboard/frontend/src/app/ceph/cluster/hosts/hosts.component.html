@@ -114,16 +114,14 @@
 <ng-template #maintenanceConfirmTpl>
   @for (msg of errorMessage; track msg; let last = $last) {
     <div>
-      @if (!last || errorMessage.length === '1') {
+      @if (!last || errorMessage.length === 1) {
         <ul>
           <li i18n>{{ msg }}</li>
         </ul>
       }
     </div>
   }
-  @if (showSubmit) {
-    <ng-container i18n>Are you sure you want to continue?</ng-container>
-  }
+  <ng-container i18n>Are you sure you want to continue?</ng-container>
 </ng-template>
 
 <ng-template

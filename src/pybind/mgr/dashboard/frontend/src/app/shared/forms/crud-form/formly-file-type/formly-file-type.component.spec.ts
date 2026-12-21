@@ -22,7 +22,7 @@ describe('FormlyFileTypeComponent', () => {
     const field = {
       key: 'file',
       type: 'file',
-      templateOptions: {},
+      props: {},
       get formControl() {
         return formControl;
       }

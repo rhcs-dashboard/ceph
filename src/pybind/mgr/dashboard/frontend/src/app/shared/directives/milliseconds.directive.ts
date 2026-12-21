@@ -28,7 +28,7 @@ export class MillisecondsDirective implements OnInit {
     }
   }
 
-  @HostListener('blur', ['$event.target.value'])
+  @HostListener('blur', ['$any($event.target).value'])
   onUpdate(value: string) {
     this.setValue(value);
   }

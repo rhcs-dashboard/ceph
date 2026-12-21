@@ -6,7 +6,14 @@ import {
   TemplateRef,
   ChangeDetectionStrategy
 } from '@angular/core';
-import { UntypedFormArray, UntypedFormControl, NgForm, Validators } from '@angular/forms';
+import {
+  FormArray,
+  FormGroupDirective,
+  NgForm,
+  UntypedFormControl,
+  UntypedFormGroup,
+  Validators
+} from '@angular/forms';
 
 import _ from 'lodash';
 import validator from 'validator';
@@ -35,7 +42,7 @@ export class NfsFormClientComponent implements OnInit {
   nfsSquash: any[] = [];
   nfsAccessType: any[] = [];
   icons = Icons;
-  clientsFormArray: UntypedFormArray;
+  clientsFormArray: FormArray<UntypedFormGroup>;
 
   constructor(private nfsService: NfsService) {}
 
@@ -46,7 +53,7 @@ export class NfsFormClientComponent implements OnInit {
       const fg = this.addClient();
       fg.patchValue(client);
     });
-    this.clientsFormArray = this.form.get('clients') as UntypedFormArray;
+    this.clientsFormArray = this.form.get('clients') as FormArray<UntypedFormGroup>;
   }
 
   getNoAccessTypeDescr() {
@@ -92,7 +99,7 @@ export class NfsFormClientComponent implements OnInit {
   }
 
   addClient() {
-    this.clientsFormArray = this.form.get('clients') as UntypedFormArray;
+    this.clientsFormArray = this.form.get('clients') as FormArray<UntypedFormGroup>;
 
     const fg = new CdFormGroup({
       addresses: new UntypedFormControl('', {
@@ -110,16 +117,16 @@ export class NfsFormClientComponent implements OnInit {
   }
 
   removeClient(index: number) {
-    this.clientsFormArray = this.form.get('clients') as UntypedFormArray;
+    this.clientsFormArray = this.form.get('clients') as FormArray<UntypedFormGroup>;
     this.clientsFormArray.removeAt(index);
   }
 
-  showError(index: number, control: string, formDir: NgForm, x: string) {
+  showError(index: number, control: string, formDir: NgForm | FormGroupDirective, x: string) {
     return (<any>this.form.controls.clients).controls[index].showError(control, formDir, x);
   }
 
   getValue(index: number, control: string) {
-    this.clientsFormArray = this.form.get('clients') as UntypedFormArray;
+    this.clientsFormArray = this.form.get('clients') as FormArray<UntypedFormGroup>;
     const client = this.clientsFormArray.at(index) as CdFormGroup;
     return client.getValue(control);
   }

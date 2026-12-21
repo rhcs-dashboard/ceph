@@ -64,12 +64,12 @@ export class DynamicInputComboboxDirective implements OnInit, OnDestroy {
       });
   }
 
-  @HostListener('search', ['$event'])
+  @HostListener('search', ['$any($event)'])
   onInput(event: string) {
     if (event.length > 1) this.searchSubject.next(event);
   }
 
-  @HostListener('selected', ['$event'])
+  @HostListener('selected', ['$any($event)'])
   onSelected(event: ComboBoxItem[]) {
     this.selectedItems = event;
   }

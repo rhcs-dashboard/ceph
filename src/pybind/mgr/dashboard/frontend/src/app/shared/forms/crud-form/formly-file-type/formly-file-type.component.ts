@@ -1,5 +1,5 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { FieldType } from '@ngx-formly/core';
+import { FieldType, FieldTypeConfig } from '@ngx-formly/core';
 
 @Component({
   selector: 'cd-formly-file-type',
@@ -8,4 +8,4 @@ import { FieldType } from '@ngx-formly/core';
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
-export class FormlyFileTypeComponent extends FieldType {}
+export class FormlyFileTypeComponent extends FieldType<FieldTypeConfig> {}

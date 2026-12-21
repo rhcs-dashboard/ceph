@@ -50,6 +50,14 @@ export class SmartListComponent implements OnInit, OnChanges {
 
   isEmpty = _.isEmpty;
 
+  isErrorResult(result: SmartDataResult | SmartErrorResult): result is SmartErrorResult {
+    return 'error' in result;
+  }
+
+  asDataResult(result: SmartDataResult | SmartErrorResult): SmartDataResult {
+    return result as SmartDataResult;
+  }
+
   constructor(
     private osdService: OsdService,
     private hostService: HostService

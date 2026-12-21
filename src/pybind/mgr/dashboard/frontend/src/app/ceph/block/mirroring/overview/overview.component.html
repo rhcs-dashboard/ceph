@@ -63,10 +63,9 @@
               [cdsButton]="action.buttonKind"
               [title]="action.name"
               (click)="action.click($event)"
-              [disabled]="action.disable()"
+              [disabled]="action.disable(selection)"
               [attr.aria-label]="action.name"
               [attr.data-testid]="action.name"
-              [preserveFragment]="action.preserveFragment ? '' : null"
             >
               <span i18n>{{ action.name }}</span>
               <svg

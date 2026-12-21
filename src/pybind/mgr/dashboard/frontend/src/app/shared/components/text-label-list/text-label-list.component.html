@@ -10,7 +10,7 @@
         type="text"
         [placeholder]="placeholder"
         [value]="value"
-        (input)="onInputChange($index, $event.target.value)"
+        (input)="onInputChange($index, $any($event.target).value)"
       />
       @if ($index > 0) {
         <cds-icon-button

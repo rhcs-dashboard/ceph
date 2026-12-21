@@ -10,7 +10,7 @@ import { Icons } from '~/app/shared/enum/icons.enum';
 })
 export class RgwSyncDataInfoComponent {
   icons = Icons;
-  align = 'top';
+  align = 'top' as const;
   @Input()
   zone: any = {};
   constructor() {}

@@ -17,7 +17,7 @@
   >
     <span [ngClass]="{'text-wrap': textWrap}">{{codes}}</span>
     <cd-copy-2-clipboard-button
-      [source]="codes"
+      [source]="codes[0]"
     [byId]="false"></cd-copy-2-clipboard-button>
   </pre>
 }

@@ -40,7 +40,7 @@
           >
             <cd-icon
               type="success"
-              [size]="icons.size20"
+              [size]="iconSize.size20"
             >
             </cd-icon>
             The cluster control plane is ready.
@@ -54,7 +54,7 @@
           >
             <cd-icon
               type="ibmCloudBareMetalServer"
-              [size]="icons.size20"
+              [size]="iconSize.size20"
             >
             </cd-icon>
             Add storage to begin using your cluster.
@@ -88,16 +88,16 @@
         >
           <div
             cdsStack="horizontal"
-            gap="4"
+            [gap]="4"
           >
             <cd-icon
               type="ibmCloudDedicatedHost"
-              [size]="icons.size20"
+              [size]="iconSize.size20"
             >
             </cd-icon>
             <div
               cdsStack="vertical"
-              gap="1"
+              [gap]="1"
             >
               <span
                 class="cds--type-heading-compact-01"
@@ -118,17 +118,17 @@
 
           <div
             cdsStack="horizontal"
-            gap="4"
+            [gap]="4"
           >
             <cd-icon
               type="vmdkDisk"
-              [size]="icons.size20"
+              [size]="iconSize.size20"
             >
             </cd-icon>
 
             <div
               cdsStack="vertical"
-              gap="1"
+              [gap]="1"
             >
               <span
                 class="cds--type-heading-compact-01"
@@ -150,17 +150,17 @@
 
           <div
             cdsStack="horizontal"
-            gap="4"
+            [gap]="4"
           >
             <cd-icon
               type="clusterIcon"
-              [size]="icons.size20"
+              [size]="iconSize.size20"
             >
             </cd-icon>
 
             <div
               cdsStack="vertical"
-              gap="1"
+              [gap]="1"
             >
               <span
                 class="cds--type-heading-compact-01"
@@ -202,9 +202,9 @@
           >
             Add storage
             <cd-icon
-              [cdsIcon]="icons.add"
-              [size]="icons.size20"
-              class="cds--btn__icon"
+              type="add"
+              [size]="iconSize.size20"
+              customClass="cds--btn__icon"
             >
             </cd-icon>
           </button>
@@ -217,9 +217,9 @@
           >
             View cluster overview
             <cd-icon
-              [cdsIcon]="icons.right"
-              [size]="icons.size20"
-              class="cds--btn__icon"
+              type="right"
+              [size]="iconSize.size20"
+              customClass="cds--btn__icon"
             >
             </cd-icon>
           </button>

@@ -150,8 +150,8 @@ export class RgwBucketTieringFormComponent extends CdForm implements OnInit {
     }
   }
 
-  get tags() {
-    return this.tieringForm.get('tags') as FormArray;
+  get tags(): FormArray<FormGroup> {
+    return this.tieringForm.get('tags') as FormArray<FormGroup>;
   }
 
   addTags(key?: string, value?: string) {

@@ -103,6 +103,10 @@ export class NfsFormComponent extends CdForm implements OnInit {
     );
   };
 
+  get fsal(): CdFormGroup {
+    return this.nfsForm.get('fsal') as CdFormGroup;
+  }
+
   constructor(
     private authStorageService: AuthStorageService,
     private nfsService: NfsService,

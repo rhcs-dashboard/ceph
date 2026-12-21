@@ -10,7 +10,7 @@ import _ from 'lodash';
 export class TrimDirective {
   constructor(private ngControl: NgControl) {}
 
-  @HostListener('input', ['$event.target.value'])
+  @HostListener('input', ['$any($event.target).value'])
   onInput(value: string) {
     this.setValue(value);
   }

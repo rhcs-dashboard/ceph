@@ -315,7 +315,8 @@ export class IscsiTargetDetailsComponent implements OnChanges, OnInit {
     return value;
   }
 
-  onNodeSelected(node: Node) {
+  onNodeSelected(selected: Node | Node[]) {
+    const node = _.castArray(selected)[0];
     if (node.id) {
       this.title = node?.value?.name;
       const tempData = this.metadata[node.id] || {};

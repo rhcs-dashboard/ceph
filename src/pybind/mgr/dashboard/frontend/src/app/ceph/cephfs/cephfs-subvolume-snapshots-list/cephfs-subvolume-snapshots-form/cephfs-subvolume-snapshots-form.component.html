@@ -113,7 +113,6 @@
               id="subVolumeName"
               name="subVolumeName"
               formControlName="subVolumeName"
-              (registerOnChange)="resetValidators(selection.value)"
             >
               @for (subVolume of subVolumes; track subVolume) {
                 <option [value]="subVolume.name">

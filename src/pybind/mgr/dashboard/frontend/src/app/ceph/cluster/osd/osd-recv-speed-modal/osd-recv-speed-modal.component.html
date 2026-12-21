@@ -26,7 +26,7 @@
               class="form-select"
               formControlName="priority"
               id="priority"
-              (change)="onPriorityChange($event.target.value)"
+              (change)="onPriorityChange($any($event.target).value)"
             >
               @for (priority of priorities; track priority) {
                 <option [value]="priority.name">

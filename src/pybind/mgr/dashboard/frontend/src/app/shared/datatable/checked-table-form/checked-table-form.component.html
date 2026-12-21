@@ -25,11 +25,7 @@
       (checkedChange)="onClickCellCheckbox(row.scope, column.prop, $event)"
       i18n
     >
-      <span
-        class="datatable-permissions-scope-cell-label custom-control-label"
-        for="scope_{{ row.scope }}"
-        >{{ value }}</span
-      >
+      <span class="datatable-permissions-scope-cell-label custom-control-label">{{ value }}</span>
     </cds-checkbox>
   </div>
 </ng-template>
@@ -47,10 +43,7 @@
       (checkedChange)="onClickCellCheckbox(row.scope, column.prop, $event)"
       i18n
     >
-      <span
-        class="custom-control-label"
-        [for]="row.scope + '-' + column.prop"
-      ></span>
+      <span class="custom-control-label"></span>
     </cds-checkbox>
   </div>
 </ng-template>
@@ -66,11 +59,9 @@
       (checkedChange)="onClickHeaderCheckbox(column.prop, $event)"
       i18n
     >
-      <span
-        class="datatable-permissions-header-cell-label custom-control-label"
-        for="header_{{ column.prop }}"
-        >{{ column.name }}</span
-      >
+      <span class="datatable-permissions-header-cell-label custom-control-label">{{
+        column.name
+      }}</span>
     </cds-checkbox>
   </div>
 </ng-template>

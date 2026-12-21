@@ -75,15 +75,12 @@
         <div class="cds--col-lg-14 cds--col-md-7 cds--col-sm-3">
           <div
             cdsStack="horizontal"
-            gap="3"
+            [gap]="3"
           >
-            <cd-icon
-              [type]="entry.expanded ? 'chevronUp' : 'chevronDown'"
-              size="16"
-            ></cd-icon>
+            <cd-icon [type]="entry.expanded ? 'chevronUp' : 'chevronDown'"></cd-icon>
             <div
               cdsStack="vertical"
-              gap="2"
+              [gap]="2"
             >
               <span
                 class="cds--type-label-01"
@@ -105,7 +102,6 @@
             >
               <cd-icon
                 type="trash"
-                size="16"
                 class="cds--btn__icon"
               ></cd-icon>
             </cds-icon-button>
@@ -130,7 +126,7 @@
           </div>
           <div
             cdsStack="horizontal"
-            gap="3"
+            [gap]="3"
             class="path-definition-row"
           >
             @for (level of entry.levels; track $index; let lvl = $index) {

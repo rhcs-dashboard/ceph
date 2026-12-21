@@ -12,8 +12,8 @@ export class SidePanelComponent {
   @Input() headerText = '';
   @Input() overlay = true;
   @Input() size: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full' = 'lg';
-  @Input() layer: number;
-  @Input() theme: string;
+  @Input() layer: 0 | 1 | 2;
+  @Input() theme: 'white' | 'g10' | 'g90' | 'g100' | '';
   @Input() showCloseButton = true;
   // Disable the default content padding when the projected content manages its own layout.
   @Input() contentPadding = true;

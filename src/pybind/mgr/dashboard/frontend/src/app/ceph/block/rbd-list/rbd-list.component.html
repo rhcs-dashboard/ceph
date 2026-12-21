@@ -9,7 +9,7 @@
   [searchableObjects]="true"
   [serverSide]="true"
   [count]="count"
-  forceIdentifier="true"
+  [forceIdentifier]="true"
   selectionType="single"
   [hasDetails]="false"
   [status]="tableStatus"
@@ -197,7 +197,7 @@
         [total]="row.size"
         [used]="row.disk_usage"
         [title]="row.name"
-        decimals="2"
+        [decimals]="2"
       >
       </cd-usage-bar>
     }

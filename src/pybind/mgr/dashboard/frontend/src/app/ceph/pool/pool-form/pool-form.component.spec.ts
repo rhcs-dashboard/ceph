@@ -559,22 +559,34 @@ describe('PoolFormComponent', () => {
 
       // Test that valid app names work
       component.appSelection([
-        { name: 'validApp', selected: true, description: 'validApp', enabled: true }
+        {
+          content: 'validApp',
+          name: 'validApp',
+          selected: true,
+          description: 'validApp',
+          enabled: true
+        }
       ]);
       expect(component.data.applications.selected).toStrictEqual(['validApp']);
 
       // Test multiple selections
       component.appSelection([
-        { name: 'rbd', selected: true, description: 'rbd', enabled: true },
-        { name: 'rgw', selected: true, description: 'rgw', enabled: true },
-        { name: 'cephfs', selected: true, description: 'cephfs', enabled: true }
+        { content: 'rbd', name: 'rbd', selected: true, description: 'rbd', enabled: true },
+        { content: 'rgw', name: 'rgw', selected: true, description: 'rgw', enabled: true },
+        { content: 'cephfs', name: 'cephfs', selected: true, description: 'cephfs', enabled: true }
       ]);
       expect(component.data.applications.selected).toStrictEqual(['rbd', 'rgw', 'cephfs']);
 
       // Test that app names with SelectOption objects are normalized to strings
       component.appSelection([
-        { name: 'testApp', selected: true, description: 'testApp', enabled: true },
-        { name: 'rbd', selected: true, description: 'rbd', enabled: true }
+        {
+          content: 'testApp',
+          name: 'testApp',
+          selected: true,
+          description: 'testApp',
+          enabled: true
+        },
+        { content: 'rbd', name: 'rbd', selected: true, description: 'rbd', enabled: true }
       ]);
       expect(component.data.applications.selected).toStrictEqual(['testApp', 'rbd']);
     });
@@ -728,27 +740,29 @@ describe('PoolFormComponent', () => {
 
     it('adds all predefined and a custom applications to the application metadata array', () => {
       // Test adding applications one by one
-      component.appSelection([{ name: 'rgw', selected: true, description: 'rgw', enabled: true }]);
+      component.appSelection([
+        { content: 'rgw', name: 'rgw', selected: true, description: 'rgw', enabled: true }
+      ]);
       expect(component.data.applications.selected).toEqual(['rgw']);
 
       component.appSelection([
-        { name: 'rbd', selected: true, description: 'rbd', enabled: true },
-        { name: 'rgw', selected: true, description: 'rgw', enabled: true }
+        { content: 'rbd', name: 'rbd', selected: true, description: 'rbd', enabled: true },
+        { content: 'rgw', name: 'rgw', selected: true, description: 'rgw', enabled: true }
       ]);
       expect(component.data.applications.selected).toEqual(['rbd', 'rgw']);
 
       component.appSelection([
-        { name: 'cephfs', selected: true, description: 'cephfs', enabled: true },
-        { name: 'rbd', selected: true, description: 'rbd', enabled: true },
-        { name: 'rgw', selected: true, description: 'rgw', enabled: true }
+        { content: 'cephfs', name: 'cephfs', selected: true, description: 'cephfs', enabled: true },
+        { content: 'rbd', name: 'rbd', selected: true, description: 'rbd', enabled: true },
+        { content: 'rgw', name: 'rgw', selected: true, description: 'rgw', enabled: true }
       ]);
       expect(component.data.applications.selected).toEqual(['cephfs', 'rbd', 'rgw']);
 
       component.appSelection([
-        { name: 'cephfs', selected: true, description: 'cephfs', enabled: true },
-        { name: 'ownApp', selected: true, description: 'ownApp', enabled: true },
-        { name: 'rbd', selected: true, description: 'rbd', enabled: true },
-        { name: 'rgw', selected: true, description: 'rgw', enabled: true }
+        { content: 'cephfs', name: 'cephfs', selected: true, description: 'cephfs', enabled: true },
+        { content: 'ownApp', name: 'ownApp', selected: true, description: 'ownApp', enabled: true },
+        { content: 'rbd', name: 'rbd', selected: true, description: 'rbd', enabled: true },
+        { content: 'rgw', name: 'rgw', selected: true, description: 'rgw', enabled: true }
       ]);
       expect(component.data.applications.selected).toEqual(['cephfs', 'ownApp', 'rbd', 'rgw']);
     });
@@ -756,46 +770,48 @@ describe('PoolFormComponent', () => {
     it('only allows 4 apps to be added to the array', () => {
       // Set 4 apps
       component.appSelection([
-        { name: 'd', selected: true, description: 'd', enabled: true },
-        { name: 'c', selected: true, description: 'c', enabled: true },
-        { name: 'b', selected: true, description: 'b', enabled: true },
-        { name: 'a', selected: true, description: 'a', enabled: true }
+        { content: 'd', name: 'd', selected: true, description: 'd', enabled: true },
+        { content: 'c', name: 'c', selected: true, description: 'c', enabled: true },
+        { content: 'b', name: 'b', selected: true, description: 'b', enabled: true },
+        { content: 'a', name: 'a', selected: true, description: 'a', enabled: true }
       ]);
       expect(component.data.applications.selected).toEqual(['d', 'c', 'b', 'a']);
 
       component.appSelection([
-        { name: 'd', selected: true, description: 'd', enabled: true },
-        { name: 'c', selected: true, description: 'c', enabled: true },
-        { name: 'b', selected: true, description: 'b', enabled: true },
-        { name: 'a', selected: true, description: 'a', enabled: true },
-        { name: 'e', selected: true, description: 'e', enabled: true }
+        { content: 'd', name: 'd', selected: true, description: 'd', enabled: true },
+        { content: 'c', name: 'c', selected: true, description: 'c', enabled: true },
+        { content: 'b', name: 'b', selected: true, description: 'b', enabled: true },
+        { content: 'a', name: 'a', selected: true, description: 'a', enabled: true },
+        { content: 'e', name: 'e', selected: true, description: 'e', enabled: true }
       ]);
       expect(component.data.applications.selected.length).toBeGreaterThanOrEqual(4);
     });
 
     it('can remove apps', () => {
       component.appSelection([
-        { name: 'a', selected: true, description: 'a', enabled: true },
-        { name: 'b', selected: true, description: 'b', enabled: true },
-        { name: 'c', selected: true, description: 'c', enabled: true },
-        { name: 'd', selected: true, description: 'd', enabled: true }
+        { content: 'a', name: 'a', selected: true, description: 'a', enabled: true },
+        { content: 'b', name: 'b', selected: true, description: 'b', enabled: true },
+        { content: 'c', name: 'c', selected: true, description: 'c', enabled: true },
+        { content: 'd', name: 'd', selected: true, description: 'd', enabled: true }
       ]);
       expect(component.data.applications.selected).toEqual(['a', 'b', 'c', 'd']);
 
       component.appSelection([
-        { name: 'a', selected: true, description: 'a', enabled: true },
-        { name: 'b', selected: true, description: 'b', enabled: true },
-        { name: 'd', selected: true, description: 'd', enabled: true }
+        { content: 'a', name: 'a', selected: true, description: 'a', enabled: true },
+        { content: 'b', name: 'b', selected: true, description: 'b', enabled: true },
+        { content: 'd', name: 'd', selected: true, description: 'd', enabled: true }
       ]);
       expect(component.data.applications.selected).toEqual(['a', 'b', 'd']);
 
       component.appSelection([
-        { name: 'b', selected: true, description: 'b', enabled: true },
-        { name: 'd', selected: true, description: 'd', enabled: true }
+        { content: 'b', name: 'b', selected: true, description: 'b', enabled: true },
+        { content: 'd', name: 'd', selected: true, description: 'd', enabled: true }
       ]);
       expect(component.data.applications.selected).toEqual(['b', 'd']);
 
-      component.appSelection([{ name: 'b', selected: true, description: 'b', enabled: true }]);
+      component.appSelection([
+        { content: 'b', name: 'b', selected: true, description: 'b', enabled: true }
+      ]);
       expect(component.data.applications.selected).toEqual(['b']);
 
       component.appSelection([]);
@@ -804,18 +820,18 @@ describe('PoolFormComponent', () => {
 
     it('does not remove any app that is not in the array', () => {
       component.appSelection([
-        { name: 'a', selected: true, description: 'a', enabled: true },
-        { name: 'b', selected: true, description: 'b', enabled: true },
-        { name: 'c', selected: true, description: 'c', enabled: true },
-        { name: 'd', selected: true, description: 'd', enabled: true }
+        { content: 'a', name: 'a', selected: true, description: 'a', enabled: true },
+        { content: 'b', name: 'b', selected: true, description: 'b', enabled: true },
+        { content: 'c', name: 'c', selected: true, description: 'c', enabled: true },
+        { content: 'd', name: 'd', selected: true, description: 'd', enabled: true }
       ]);
       expect(component.data.applications.selected).toEqual(['a', 'b', 'c', 'd']);
 
       component.appSelection([
-        { name: 'a', selected: true, description: 'a', enabled: true },
-        { name: 'b', selected: true, description: 'b', enabled: true },
-        { name: 'c', selected: true, description: 'c', enabled: true },
-        { name: 'd', selected: true, description: 'd', enabled: true }
+        { content: 'a', name: 'a', selected: true, description: 'a', enabled: true },
+        { content: 'b', name: 'b', selected: true, description: 'b', enabled: true },
+        { content: 'c', name: 'c', selected: true, description: 'c', enabled: true },
+        { content: 'd', name: 'd', selected: true, description: 'd', enabled: true }
       ]);
       expect(component.data.applications.selected).toEqual(['a', 'b', 'c', 'd']);
     });

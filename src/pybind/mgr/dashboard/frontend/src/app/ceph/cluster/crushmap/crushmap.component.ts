@@ -9,6 +9,7 @@ import {
 
 import { TreeViewComponent } from 'carbon-components-angular';
 import { Node } from '~/app/shared/models/carbon-tree-node';
+import _ from 'lodash';
 import { Observable, Subscription } from 'rxjs';
 
 import { CrushRuleService } from '~/app/shared/api/crush-rule.service';
@@ -161,7 +162,8 @@ export class CrushmapComponent implements OnDestroy, OnInit {
     }
   }
 
-  onNodeSelected(node: Node) {
+  onNodeSelected(selected: Node | Node[]) {
+    const node = _.castArray(selected)[0];
     if (node.id !== undefined) {
       const { name, type, status, ...remain } = this.metadataKeyMap[Number(node.id)];
       this.metadata = remain;

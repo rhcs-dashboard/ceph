@@ -1,13 +1,3 @@
-<ng-template #nametpl>
-  <div cdstabledata>
-    <span title="{{ cluster }}">
-      <a href="#">
-        {{ cluster }}
-      </a>
-    </span>
-  </div>
-</ng-template>
-
 @if (managedByConfig$ | async; as managedByConfig) {
   @if (isMultiCluster && managedByConfig['MANAGED_BY_CLUSTERS'].length === 0) {
     <div class="container-fluid h-100 p-4">
@@ -186,8 +176,8 @@
                         max: queriesResults['TOTAL_CLUSTERS_CAPACITY'][0][1],
                         current: queriesResults['TOTAL_USED_CAPACITY'][0][1]
                       }"
-                      lowThreshold=".95"
-                      highThreshold=".99"
+                      [lowThreshold]="0.95"
+                      [highThreshold]="0.99"
                     >
                     </cd-dashboard-pie>
                   </ng-container>
@@ -212,7 +202,7 @@
                     <cd-dashboard-area-chart
                       chartTitle="Capacity"
                       [labelsArray]="capacityLabels"
-                      isMultiCluster="true"
+                      [isMultiCluster]="true"
                       dataUnits="B"
                       [dataArray]="capacityValues"
                       [truncateLabel]="true"
@@ -223,9 +213,9 @@
                     <cd-dashboard-area-chart
                       chartTitle="IOPS"
                       [labelsArray]="iopsLabels"
-                      isMultiCluster="true"
+                      [isMultiCluster]="true"
                       dataUnits=""
-                      decimals="0"
+                      [decimals]="0"
                       [dataArray]="iopsValues"
                       [truncateLabel]="true"
                     >
@@ -235,9 +225,9 @@
                     <cd-dashboard-area-chart
                       chartTitle="Throughput"
                       [labelsArray]="throughputLabels"
-                      isMultiCluster="true"
+                      [isMultiCluster]="true"
                       dataUnits="B/s"
-                      decimals="2"
+                      [decimals]="2"
                       [dataArray]="throughputValues"
                       [truncateLabel]="true"
                     >
@@ -279,7 +269,7 @@
                         chartTitle="Capacity"
                         [labelsArray]="poolCapacityLabels"
                         dataUnits="B"
-                        isMultiCluster="true"
+                        [isMultiCluster]="true"
                         [dataArray]="poolCapacityValues"
                         [truncateLabel]="true"
                       >
@@ -290,8 +280,8 @@
                         chartTitle="IOPS"
                         [labelsArray]="poolIOPSLabels"
                         dataUnits=""
-                        decimals="0"
-                        isMultiCluster="true"
+                        [decimals]="0"
+                        [isMultiCluster]="true"
                         [dataArray]="poolIOPSValues"
                         [truncateLabel]="true"
                       >
@@ -302,8 +292,8 @@
                         chartTitle="Client Throughput"
                         [labelsArray]="poolThroughputLabels"
                         dataUnits="B/s"
-                        decimals="2"
-                        isMultiCluster="true"
+                        [decimals]="2"
+                        [isMultiCluster]="true"
                         [dataArray]="poolThroughputValues"
                         [truncateLabel]="true"
                       >
@@ -323,7 +313,6 @@
                 class="mx-auto d-block"
                 [isActive]="true"
                 [overlay]="false"
-                size="lg"
               ></cds-loading>
               <p
                 class="text-center mt-3"

@@ -174,7 +174,10 @@
             <div cdsCol>
               <!-- Max buckets -->
               <ng-container
-                *ngTemplateOutlet="accountMaxValueTemplate; context: { formControl: 'max_buckets' }"
+                *ngTemplateOutlet="
+                  accountMaxValueTemplate;
+                  context: { formDir: formDir, formControl: 'max_buckets' }
+                "
               ></ng-container>
             </div>
           </div>
@@ -191,7 +194,10 @@
             <div cdsCol>
               <!-- Max users -->
               <ng-container
-                *ngTemplateOutlet="accountMaxValueTemplate; context: { formControl: 'max_users' }"
+                *ngTemplateOutlet="
+                  accountMaxValueTemplate;
+                  context: { formDir: formDir, formControl: 'max_users' }
+                "
               ></ng-container>
             </div>
           </div>
@@ -208,7 +214,10 @@
             <div cdsCol>
               <!-- Max roles -->
               <ng-container
-                *ngTemplateOutlet="accountMaxValueTemplate; context: { formControl: 'max_roles' }"
+                *ngTemplateOutlet="
+                  accountMaxValueTemplate;
+                  context: { formDir: formDir, formControl: 'max_roles' }
+                "
               ></ng-container>
             </div>
           </div>
@@ -225,7 +234,10 @@
             <div cdsCol>
               <!-- Max group -->
               <ng-container
-                *ngTemplateOutlet="accountMaxValueTemplate; context: { formControl: 'max_groups' }"
+                *ngTemplateOutlet="
+                  accountMaxValueTemplate;
+                  context: { formDir: formDir, formControl: 'max_groups' }
+                "
               ></ng-container>
             </div>
           </div>
@@ -247,7 +259,7 @@
               <ng-container
                 *ngTemplateOutlet="
                   accountMaxValueTemplate;
-                  context: { formControl: 'max_access_keys' }
+                  context: { formDir: formDir, formControl: 'max_access_keys' }
                 "
               ></ng-container>
             </div>
@@ -271,6 +283,7 @@
               *ngTemplateOutlet="
                 quotaTemplate;
                 context: {
+                  formDir: formDir,
                   formControl: {
                     enabled: 'account_quota_enabled',
                     unlimitedSize: 'account_quota_max_size_unlimited',
@@ -290,6 +303,7 @@
               *ngTemplateOutlet="
                 quotaTemplate;
                 context: {
+                  formDir: formDir,
                   formControl: {
                     enabled: 'bucket_quota_enabled',
                     unlimitedSize: 'bucket_quota_max_size_unlimited',
@@ -322,10 +336,9 @@
 >
   <cds-select
     [formControlName]="formControl"
-    [name]="formControl"
     [id]="formControl"
     label="{{ formControl.split('_')[1] | upperFirst }} mode"
-    (change)="onModeChange($event.target.value, formControl)"
+    (change)="onModeChange($any($event.target).value, formControl)"
     [helperText]="getHelperTextForMode(formControl)"
   >
     <option value="0">Unlimited</option>
@@ -336,13 +349,13 @@
 
 <ng-template
   #accountMaxValueTemplate
+  let-formDir="formDir"
   let-formControl="formControl"
   [formGroup]="accountForm"
 >
   @if (accountForm.get(formControl + '_mode').value == '1') {
     <cds-number
       [id]="formControl"
-      [name]="formControl"
       formControlName="{{ formControl }}"
       label="Maximum {{ formControl.replace('max_', '').replace('_', ' ') }}"
       [min]="1"
@@ -354,10 +367,7 @@
   }
 
   @if (accountForm.get(formControl + '_mode').value != '1') {
-    <cds-text-label
-      label="Maximum {{ formControl.replace('max_', '').replace('_', ' ') }}"
-      for="{{ formControl }}_disabled"
-    >
+    <cds-text-label labelInputID="{{ formControl }}_disabled">
       Maximum {{ formControl.replace('max_', '').replace('_', ' ') }}
       <input
         cdsText
@@ -389,6 +399,7 @@
 
 <ng-template
   #quotaTemplate
+  let-formDir="formDir"
   let-quotaType="quotaType"
   let-formControl="formControl"
   [formGroup]="accountForm"
@@ -440,8 +451,7 @@
         ) {
           <div class="input-wrapper">
             <cds-text-label
-              [label]="formControl.maxSize"
-              [for]="formControl.maxSize"
+              [labelInputID]="formControl.maxSize"
               [invalid]="
                 !accountForm.controls[formControl.maxSize].valid &&
                 accountForm.controls[formControl.maxSize].dirty
@@ -488,8 +498,7 @@
         ) {
           <div class="input-wrapper">
             <cds-text-label
-              [label]="formControl.maxObjects"
-              [for]="formControl.maxObjects"
+              [labelInputID]="formControl.maxObjects"
               [invalid]="
                 !accountForm.controls[formControl.maxObjects].valid &&
                 accountForm.controls[formControl.maxObjects].dirty

@@ -1,7 +1,6 @@
-export interface ComboBoxContent {
-  content: string;
-  selected?: boolean;
-}
+import { ListItem } from 'carbon-components-angular';
+
+export type ComboBoxContent = ListItem;
 
 export interface BindAddrValue {
   hostname: ComboBoxContent | string;

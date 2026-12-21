@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { combineLatest } from 'rxjs';
 
-import { UntypedFormControl, Validators } from '@angular/forms';
+import { AbstractControl, UntypedFormControl, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NvmeofService, NamespaceUpdateRequest } from '~/app/shared/api/nvmeof.service';
 import { ActionLabelsI18n } from '~/app/shared/constants/app.constants';
@@ -41,6 +41,10 @@ export class NvmeofNamespaceExpandModalComponent implements OnInit {
 
   @ViewChild(FormButtonPanelComponent)
   formButtonPanel: FormButtonPanelComponent;
+
+  errorKeys(control: AbstractControl): string[] {
+    return Object.keys(control?.errors ?? {});
+  }
 
   constructor(
     public actionLabels: ActionLabelsI18n,

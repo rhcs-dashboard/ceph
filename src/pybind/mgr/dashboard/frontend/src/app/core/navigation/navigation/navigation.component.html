@@ -27,7 +27,7 @@
           [title]="currentClusterName"
           data-testid="selected-cluster"
         >
-          @for (cluster of clustersMap | keyvalue; track trackByFn($index, cluster)) {
+          @for (cluster of clustersMap | keyvalue; track trackByFn(cluster)) {
             <cds-header-item
               (click)="onClusterSelection(cluster.value)"
               [class.disabled]="cluster.value.cluster_connection_status === 1"
@@ -117,7 +117,7 @@
       >
         <!-- Overview -->
         <cds-sidenav-item
-          route="/overview"
+          [route]="['/overview']"
           [useRouter]="true"
           title="Overview"
           i18n-title
@@ -142,7 +142,7 @@
               size="20"
             ></svg>
             <cds-sidenav-item
-              route="/multi-cluster/overview"
+              [route]="['/multi-cluster/overview']"
               title="Overview"
               i18n-title
               [useRouter]="true"
@@ -150,7 +150,7 @@
               ><span i18n>Overview</span></cds-sidenav-item
             >
             <cds-sidenav-item
-              route="/multi-cluster/manage-clusters"
+              [route]="['/multi-cluster/manage-clusters']"
               title="Manage clusters"
               i18n-title
               [useRouter]="true"
@@ -178,7 +178,7 @@
             ></svg>
             @if (permissions.pool.read) {
               <cds-sidenav-item
-                route="/pool"
+                [route]="['/pool']"
                 [useRouter]="true"
                 title="Pools"
                 i18n-title
@@ -188,7 +188,7 @@
             }
             @if (permissions.hosts.read) {
               <cds-sidenav-item
-                route="/hosts"
+                [route]="['/hosts']"
                 [useRouter]="true"
                 title="Hosts"
                 i18n-title
@@ -198,7 +198,7 @@
             }
             @if (permissions.osd.read) {
               <cds-sidenav-item
-                route="/osd"
+                [route]="['/osd']"
                 [useRouter]="true"
                 title="OSDs"
                 i18n-title
@@ -208,7 +208,7 @@
             }
             @if (permissions.hosts.read) {
               <cds-sidenav-item
-                route="/inventory"
+                [route]="['/inventory']"
                 [useRouter]="true"
                 title="Physical disks"
                 i18n-title
@@ -218,7 +218,7 @@
             }
             @if (permissions.osd.read) {
               <cds-sidenav-item
-                route="/crush-map"
+                [route]="['/crush-map']"
                 [useRouter]="true"
                 title="CRUSH map"
                 i18n-title
@@ -228,7 +228,7 @@
             }
             @if (permissions.monitor.read) {
               <cds-sidenav-item
-                route="/monitor"
+                [route]="['/monitor']"
                 [useRouter]="true"
                 title="Monitors"
                 i18n-title
@@ -255,7 +255,7 @@
             ></svg>
             @if (permissions.rbdImage.read && enabledFeature.rbd) {
               <cds-sidenav-item
-                route="/block/rbd"
+                [route]="['/block/rbd']"
                 [useRouter]="true"
                 title="Images"
                 i18n-title
@@ -265,7 +265,7 @@
             }
             @if (permissions.rbdMirroring.read && enabledFeature.mirroring) {
               <cds-sidenav-item
-                route="/block/mirroring"
+                [route]="['/block/mirroring']"
                 [useRouter]="true"
                 title="Mirroring"
                 i18n-title
@@ -288,7 +288,7 @@
             }
             @if (permissions.iscsi.read && enabledFeature.iscsi) {
               <cds-sidenav-item
-                route="/block/iscsi"
+                [route]="['/block/iscsi']"
                 [useRouter]="true"
                 title="iSCSI"
                 i18n-title
@@ -297,7 +297,7 @@
               >
             }
             <cds-sidenav-item
-              route="/block/nvmeof"
+              [route]="['/block/nvmeof']"
               [useRouter]="true"
               title="NVMe/TCP"
               i18n-title
@@ -319,7 +319,7 @@
               size="20"
             ></svg>
             <cds-sidenav-item
-              route="/rgw/overview"
+              [route]="['/rgw/overview']"
               title="Overview"
               i18n-title
               [useRouter]="true"
@@ -327,7 +327,7 @@
               ><span i18n>Overview</span></cds-sidenav-item
             >
             <cds-sidenav-item
-              route="/rgw/user"
+              [route]="['/rgw/user']"
               title="User management"
               i18n-title
               [useRouter]="true"
@@ -335,7 +335,7 @@
               ><span i18n>User management</span></cds-sidenav-item
             >
             <cds-sidenav-item
-              route="/rgw/bucket"
+              [route]="['/rgw/bucket']"
               title="Buckets"
               i18n-title
               [useRouter]="true"
@@ -343,7 +343,7 @@
               ><span i18n>Buckets</span></cds-sidenav-item
             >
             <cds-sidenav-item
-              route="/rgw/destination"
+              [route]="['/rgw/destination']"
               [useRouter]="true"
               title="Notification destination"
               i18n-title
@@ -351,7 +351,7 @@
               ><span i18n>Notification destination</span></cds-sidenav-item
             >
             <cds-sidenav-item
-              route="/rgw/storage-class"
+              [route]="['/rgw/storage-class']"
               title="Storage class"
               i18n-title
               [useRouter]="true"
@@ -359,7 +359,7 @@
               ><span i18n>Storage class</span></cds-sidenav-item
             >
             <cds-sidenav-item
-              route="/rgw/multisite"
+              [route]="['/rgw/multisite']"
               title="Multi-site"
               i18n-title
               [useRouter]="true"
@@ -367,7 +367,7 @@
               ><span i18n>Multi-site</span></cds-sidenav-item
             >
             <cds-sidenav-item
-              route="/rgw/daemon"
+              [route]="['/rgw/daemon']"
               title="Gateways"
               i18n-title
               [useRouter]="true"
@@ -376,7 +376,7 @@
             >
             @if (permissions.nfs.read && enabledFeature.nfs) {
               <cds-sidenav-item
-                route="/rgw/nfs"
+                [route]="['/rgw/nfs']"
                 [useRouter]="true"
                 title="NFS"
                 i18n-title
@@ -386,7 +386,7 @@
             }
             @if (permissions?.smb?.read) {
               <cds-sidenav-item
-                [route]="smbRgwRoute"
+                [route]="[smbRgwRoute]"
                 [useRouter]="true"
                 title="SMB"
                 i18n-title
@@ -395,7 +395,7 @@
               >
             }
             <cds-sidenav-item
-              route="/rgw/configuration"
+              [route]="['/rgw/configuration']"
               [useRouter]="true"
               title="Configuration"
               i18n-title
@@ -422,7 +422,7 @@
             ></svg>
             @if (permissions.cephfs.read && enabledFeature.cephfs) {
               <cds-sidenav-item
-                route="/cephfs/fs"
+                [route]="['/cephfs/fs']"
                 [useRouter]="true"
                 title="File systems"
                 i18n-title
@@ -432,7 +432,7 @@
             }
             @if (permissions.cephfs.read && enabledFeature.cephfs) {
               <cds-sidenav-item
-                route="/cephfs/mirroring"
+                [route]="['/cephfs/mirroring']"
                 [useRouter]="true"
                 title="Mirroring"
                 i18n-title
@@ -442,7 +442,7 @@
             }
             @if (permissions.nfs.read && enabledFeature.nfs) {
               <cds-sidenav-item
-                route="/cephfs/nfs"
+                [route]="['/cephfs/nfs']"
                 [useRouter]="true"
                 title="NFS"
                 i18n-title
@@ -452,7 +452,7 @@
             }
             @if (permissions?.smb?.read) {
               <cds-sidenav-item
-                route="/cephfs/smb"
+                [route]="['/cephfs/smb']"
                 [useRouter]="true"
                 title="SMB"
                 i18n-title
@@ -476,7 +476,7 @@
             ></svg>
             @if (permissions.log.read) {
               <cds-sidenav-item
-                route="/logs"
+                [route]="['/logs']"
                 [useRouter]="true"
                 title="Logs"
                 i18n-title
@@ -486,7 +486,7 @@
             }
             @if (permissions.prometheus.read) {
               <cds-sidenav-item
-                route="/monitoring"
+                [route]="['/monitoring']"
                 [useRouter]="true"
                 title="Alerts"
                 i18n-title
@@ -523,7 +523,7 @@
             ></svg>
             @if (permissions.hosts.read) {
               <cds-sidenav-item
-                route="/services/"
+                [route]="['/services/']"
                 [useRouter]="true"
                 title="Services"
                 i18n-title
@@ -533,7 +533,7 @@
             }
             @if (permissions.configOpt.read) {
               <cds-sidenav-item
-                route="/upgrade"
+                [route]="['/upgrade']"
                 [useRouter]="true"
                 title="Upgrade"
                 i18n-title
@@ -543,7 +543,7 @@
             }
             @if (permissions.configOpt.read) {
               <cds-sidenav-item
-                route="/ceph-users"
+                [route]="['/ceph-users']"
                 [useRouter]="true"
                 title="Ceph users"
                 i18n-title
@@ -553,7 +553,7 @@
             }
             @if (permissions.configOpt.read) {
               <cds-sidenav-item
-                route="/mgr-modules"
+                [route]="['/mgr-modules']"
                 [useRouter]="true"
                 title="Manager modules"
                 i18n-title
@@ -563,7 +563,7 @@
             }
             @if (permissions.configOpt.read) {
               <cds-sidenav-item
-                route="/configuration"
+                [route]="['/configuration']"
                 [useRouter]="true"
                 title="Configuration"
                 i18n-title

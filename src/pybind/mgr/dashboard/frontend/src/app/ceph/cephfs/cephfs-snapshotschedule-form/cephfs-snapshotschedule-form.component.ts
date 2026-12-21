@@ -203,6 +203,10 @@ export class CephfsSnapshotscheduleFormComponent
       });
   }
 
+  get startDate(): FormControl {
+    return this.snapScheduleForm.get('startDate') as FormControl;
+  }
+
   get retentionPolicies() {
     return this.snapScheduleForm.get('retentionPolicies') as FormArray;
   }
