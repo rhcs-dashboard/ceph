@@ -134,7 +134,11 @@ class JwtManager(object):
 
     @classmethod
     def decode(cls, message, secret):
-        oauth2_sso_protocol = mgr.SSO_DB.protocol == AuthType.OAUTH2
+        if mgr.SSO_DB.protocol == AuthType.OAUTH2:
+            from .oauth2 import OAuth2
+            payload = OAuth2.verify_token(message)
+            payload['username'] = payload['sub']
+            return payload
         split_message = message.split(".")
         base64_header = split_message[0]
         base64_message = split_message[1]
@@ -142,23 +146,19 @@ class JwtManager(object):
 
         decoded_header = decode_jwt_segment(base64_header)
 
-        if decoded_header['alg'] != cls.JWT_ALGORITHM and not oauth2_sso_protocol:
+        if decoded_header['alg'] != cls.JWT_ALGORITHM:
             raise InvalidAlgorithmError()
 
-        incoming_secret = ''
-        if decoded_header['alg'] == cls.JWT_ALGORITHM:
-            incoming_secret = base64.urlsafe_b64encode(hmac.new(
-                bytes(secret, 'UTF-8'),
-                msg=bytes(base64_header + "." + base64_message, 'UTF-8'),
-                digestmod=hashlib.sha256
-            ).digest()).decode('UTF-8').replace("=", "")
+        incoming_secret = base64.urlsafe_b64encode(hmac.new(
+            bytes(secret, 'UTF-8'),
+            msg=bytes(base64_header + "." + base64_message, 'UTF-8'),
+            digestmod=hashlib.sha256
+        ).digest()).decode('UTF-8').replace("=", "")
 
-        if base64_secret != incoming_secret and not oauth2_sso_protocol:
+        if not hmac.compare_digest(base64_secret, incoming_secret):
             raise InvalidTokenError()
 
         decoded_message = decode_jwt_segment(base64_message)
-        if oauth2_sso_protocol:
-            decoded_message['username'] = decoded_message['sub']
         now = int(time.time())
         if decoded_message['exp'] < now:
             raise ExpiredSignatureError()

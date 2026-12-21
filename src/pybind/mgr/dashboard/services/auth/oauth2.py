@@ -1,15 +1,21 @@
 
+import base64
 import importlib
 import json
 import logging
 import time
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional, Type
 from urllib.parse import quote
 
 import cherrypy
 import requests
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import ec, padding, rsa
+from cryptography.hazmat.primitives.asymmetric.utils import encode_dss_signature
 
 from ... import mgr
+from ...exceptions import ExpiredSignatureError, InvalidAlgorithmError, InvalidTokenError
 from ...services.auth import BaseAuth, SSOAuth, decode_jwt_segment
 from ...tools import prepare_url_prefix
 from ..access_control import Role, User, UserAlreadyExists
@@ -21,11 +27,28 @@ except ModuleNotFoundError:
 
 logger = logging.getLogger(__name__)
 
+JWT_HASHES = {
+    'RS256': hashes.SHA256, 'RS384': hashes.SHA384, 'RS512': hashes.SHA512,
+    'ES256': hashes.SHA256, 'ES384': hashes.SHA384, 'ES512': hashes.SHA512,
+}
+EC_CURVES: Dict[str, Type[ec.EllipticCurve]] = {
+    'P-256': ec.SECP256R1, 'P-384': ec.SECP384R1, 'P-521': ec.SECP521R1,
+}
+JWKS_REFRESH_INTERVAL = 60
+
+
+def _b64_to_int(value: str) -> int:
+    return int.from_bytes(base64.urlsafe_b64decode(value + '=='), 'big')
+
 
 class OAuth2(SSOAuth):
     LOGIN_URL = 'auth/oauth2/login'
     LOGOUT_URL = 'auth/oauth2/logout'
     sso = True
+
+    _jwks: Dict[str, Any] = {}
+    _jwks_issuer: Optional[str] = None
+    _jwks_fetched_at = 0.0
 
     class OAuth2Config(BaseAuth.Config):
         roles_path: str
@@ -77,13 +100,13 @@ class OAuth2(SSOAuth):
         except AttributeError:
             pass
         try:
-            return decode_jwt_segment(cherrypy.request.jwt.split(".")[1])
+            return cls.verify_token(cherrypy.request.jwt)
         except AttributeError:
             return {}
 
     @classmethod
     def set_token_payload(cls, token):
-        cherrypy.request.jwt_payload = decode_jwt_segment(token.split(".")[1])
+        cherrypy.request.jwt_payload = cls.verify_token(token)
 
     @classmethod
     def get_user_roles(cls):
@@ -114,11 +137,15 @@ class OAuth2(SSOAuth):
         return user_roles
 
     @classmethod
-    def get_user(cls, token: str) -> User:
+    def get_user(cls, token: str) -> Optional[User]:
         try:
             return cherrypy.request.user
         except AttributeError:
-            cls.set_token_payload(token)
+            try:
+                cls.set_token_payload(token)
+            except (InvalidTokenError, InvalidAlgorithmError, ExpiredSignatureError):
+                logger.debug('Rejected OAuth2 token')
+                return None
             cls._create_user()
         return cherrypy.request.user
 
@@ -160,30 +187,118 @@ class OAuth2(SSOAuth):
             raise cherrypy.HTTPError(500, 'Failed to verify session')
 
     @classmethod
-    def get_issuer_url(cls) -> Optional[str]:
+    def get_oauth2_proxy_spec(cls) -> Dict:
         if mgr.get_module_option_ex('orchestrator', 'orchestrator') != 'cephadm':
-            return None
+            return {}
         from ..orchestrator import OrchClient
         orch = OrchClient.instance()
         if not orch.available():
-            return None
+            return {}
         services, _ = orch.services.list(service_type='oauth2-proxy')
         for service in services:
-            issuer = service.get('spec', {}).get('oidc_issuer_url')
-            if issuer:
-                return issuer.rstrip('/')
-        return None
+            spec = service.get('spec', {})
+            if spec.get('oidc_issuer_url'):
+                return spec
+        return {}
 
     @classmethod
-    def get_openid_config(cls, iss):
-        msg = 'Failed to logout: could not contact IDP'
+    def get_issuer_url(cls) -> Optional[str]:
+        issuer = cls.get_oauth2_proxy_spec().get('oidc_issuer_url')
+        return issuer.rstrip('/') if issuer else None
+
+    @classmethod
+    def _get_json(cls, url: str, msg: str) -> Dict:
         try:
-            response = requests.get(f'{iss}/.well-known/openid-configuration', timeout=10)
+            response = requests.get(url, timeout=10)
         except requests.exceptions.RequestException:
             raise cherrypy.HTTPError(500, message=msg)
         if response.status_code != 200:
             raise cherrypy.HTTPError(500, message=msg)
         return json.loads(response.text)
+
+    @classmethod
+    def get_openid_config(cls, iss, msg='Failed to logout: could not contact IDP'):
+        return cls._get_json(f'{iss}/.well-known/openid-configuration', msg)
+
+    @classmethod
+    def _load_jwks(cls, issuer: str):
+        msg = 'Failed to verify session: could not contact IDP'
+        jwks_uri = cls.get_openid_config(issuer, msg).get('jwks_uri')
+        if not jwks_uri:
+            raise InvalidTokenError()
+        keys = cls._get_json(jwks_uri, msg).get('keys', [])
+        cls._jwks = {key['kid']: key for key in keys if 'kid' in key}
+        cls._jwks_issuer = issuer
+        cls._jwks_fetched_at = time.time()
+
+    @classmethod
+    def _get_signing_key(cls, issuer: str, kid: Optional[str]) -> Dict:
+        if cls._jwks_issuer != issuer or (
+                kid not in cls._jwks
+                and time.time() - cls._jwks_fetched_at > JWKS_REFRESH_INTERVAL):
+            cls._load_jwks(issuer)
+        if kid is None:
+            if len(cls._jwks) == 1:
+                return next(iter(cls._jwks.values()))
+            raise InvalidTokenError()
+        try:
+            return cls._jwks[kid]
+        except KeyError:
+            raise InvalidTokenError()
+
+    @staticmethod
+    def _verify_signature(jwk: Dict, alg: str, signing_input: bytes, signature: bytes):
+        digest = JWT_HASHES[alg]()
+        if alg.startswith('RS') and jwk.get('kty') == 'RSA':
+            rsa_key = rsa.RSAPublicNumbers(
+                _b64_to_int(jwk['e']), _b64_to_int(jwk['n'])).public_key()
+            rsa_key.verify(signature, signing_input, padding.PKCS1v15(), digest)
+        elif alg.startswith('ES') and jwk.get('kty') == 'EC' and jwk.get('crv') in EC_CURVES:
+            curve = EC_CURVES[jwk['crv']]()
+            ec_key = ec.EllipticCurvePublicNumbers(
+                _b64_to_int(jwk['x']), _b64_to_int(jwk['y']), curve).public_key()
+            half = len(signature) // 2
+            der = encode_dss_signature(int.from_bytes(signature[:half], 'big'),
+                                       int.from_bytes(signature[half:], 'big'))
+            ec_key.verify(der, signing_input, ec.ECDSA(digest))
+        else:
+            raise InvalidAlgorithmError()
+
+    @classmethod
+    def verify_token(cls, token: str) -> Dict:
+        spec = cls.get_oauth2_proxy_spec()
+        issuer = (spec.get('oidc_issuer_url') or '').rstrip('/')
+        client_id = spec.get('client_id')
+        if not issuer or not client_id:
+            raise InvalidTokenError()
+        try:
+            header_b64, payload_b64, signature_b64 = token.split('.')
+            header = decode_jwt_segment(header_b64)
+            payload = decode_jwt_segment(payload_b64)
+            signature = base64.urlsafe_b64decode(signature_b64 + '==')
+        except (ValueError, TypeError):
+            raise InvalidTokenError()
+        alg = header.get('alg')
+        if alg not in JWT_HASHES:
+            raise InvalidAlgorithmError()
+        jwk = cls._get_signing_key(issuer, header.get('kid'))
+        try:
+            cls._verify_signature(jwk, alg, f'{header_b64}.{payload_b64}'.encode(), signature)
+        except (InvalidSignature, KeyError, ValueError):
+            raise InvalidTokenError()
+        if str(payload.get('iss', '')).rstrip('/') != issuer:
+            raise InvalidTokenError()
+        audience = payload.get('aud', [])
+        if isinstance(audience, str):
+            audience = [audience]
+        if client_id not in audience and payload.get('azp') != client_id:
+            raise InvalidTokenError()
+        exp = payload.get('exp')
+        if not isinstance(exp, (int, float)) or time.time() > exp:
+            raise ExpiredSignatureError()
+        if 'sub' not in payload:
+            raise InvalidTokenError()
+        return payload
 
     @classmethod
     def get_login_redirect_url(cls, token) -> str:
