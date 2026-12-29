@@ -109,6 +109,19 @@ describe('OverviewStorageService', () => {
   });
 
   describe('getTimeUntilFull', () => {
+    it('should query remaining capacity rather than total capacity', () => {
+      const promSpy = jest
+        .spyOn(service['prom'], 'getPrometheusQueryData')
+        .mockReturnValue(of({ result: [] }) as any);
+
+      service.getTimeUntilFull().subscribe();
+
+      expect(promSpy).toHaveBeenCalledWith({
+        params:
+          '(sum(ceph_osd_stat_bytes) - sum(ceph_osd_stat_bytes_used)) / (sum(rate(ceph_osd_stat_bytes_used[7d])) * 86400)'
+      });
+    });
+
     it('should return N/A when days is Infinity', (done) => {
       jest
         .spyOn(service['prom'], 'getPrometheusQueryData')
