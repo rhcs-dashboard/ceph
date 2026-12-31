@@ -202,7 +202,9 @@ sum of their internal values or to a comma-separated list of their CLI values.
        Set automatically when the image is created with
        ``rbd create --data-pool``, or with ``rbd_default_data_pool``, naming
        another pool. Images that keep their data in an erasure-coded pool
-       need it, because the image metadata must stay in a replicated pool.
+       without optimizations need it, because the image metadata must then
+       stay in a replicated pool. See
+       :ref:`rados_ops_erasure_coding_overwrites`.
    * - Operations
      - 256
      -

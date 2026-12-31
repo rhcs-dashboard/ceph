@@ -500,10 +500,16 @@ use to detect bitrot and other corruption.
 There is no downside to enabling EC overwrites, so it is best practice to
 routinely do so.
 
-RBD and CephFS are not fully supported in erasure-coded pools. Instead,
-you must instruct them and their clients to store their data in an EC
-pool and their metadata in a replicated pool. For RBD, this means using the
-erasure-coded pool as the ``--data-pool`` during image creation:
+Since Umbrella, RBD can store both the data and the metadata of an image in
+one erasure-coded pool, if the pool allows overwrites and has optimizations
+enabled (see :ref:`rados_ops_erasure_coding_optimizations`). Such a pool has
+the ``supports_omap`` flag, which the Monitors set once
+``require_osd_release`` is ``umbrella`` or later. Initialize the pool for RBD
+and create images in it as in a replicated pool.
+
+In an erasure-coded pool without optimizations, RBD can store only the data of
+an image. The metadata must be in a replicated pool. Use the erasure-coded pool
+as the ``--data-pool`` during image creation:
 
 .. prompt:: bash #
 
@@ -630,8 +636,9 @@ Erasure-coded pools and cache tiering
 
 Erasure-coded pools require more resources than replicated pools and
 lack some of the functionality supported by replicated pools (for example, omap
-is not supported by default). To overcome these limitations, one can set up a
-`cache tier <../cache-tiering>`_ before setting up the erasure-coded pool.
+is not supported unless optimizations are enabled). To overcome these
+limitations, one can set up a `cache tier <../cache-tiering>`_ before setting
+up the erasure-coded pool.
 
 For example, if the pool *hot-storage* is made of fast storage, the following commands
 will place the *hot-storage* pool as a tier of *ecpool* in *writeback*
